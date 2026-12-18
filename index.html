@@ -14,668 +14,490 @@
   <link rel="icon" type="image/svg+xml" href="assets/icon-color.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --blue: #1F3A93;
-      --teal: #2DD4BF;
-      --teal-dk: #1B9AAA;
-      --night: #0B1430;
-      --night-2: #111F4B;
-      --line: #D5DCE8;
-      --white: #FFFFFF;
-      --bg-soft: #F6F8FC;
-      --text: #101A38;
-      --muted: #4A5878;
-      --radius: 14px;
+      --bg-paper: #FAFAF7;
+      --bg-surface: #FFFFFF;
+      --bg-ink: #0F172A;
+      --ink: #0F172A;
+      --ink-muted: #475569;
+      --rule: #D8DEE9;
+      --cobalt: #1F3A93;
+      --cobalt-hover: #162B6E;
+      --teal: #0F766E;
+      --teal-tint: #F0FDFA;
+      --teal-bright: #2DD4BF;
+      --fs-xs: 0.875rem;
+      --fs-sm: 0.9375rem;
+      --fs-base: 1rem;
+      --fs-lg: 1.25rem;
+      --fs-xl: clamp(1.5rem, 2.8vw, 2.125rem);
+      --fs-2xl: clamp(2rem, 4.1vw, 3.125rem);
+      --radius: 8px;
+      --font-sans: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; overflow-x: hidden; }
+    html { scroll-behavior: smooth; overflow-x: hidden; font-size: 16px; }
     body {
-      font-family: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      color: var(--text);
-      background: var(--white);
-      line-height: 1.55;
+      font-family: var(--font-sans);
+      font-size: var(--fs-base);
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--bg-paper);
       overflow-x: hidden;
     }
-    .container {
-      width: 100%;
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 24px;
+    ::selection { background: var(--cobalt); color: var(--bg-surface); }
+    :focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
+    .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
     /* Header */
     header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
+      z-index: 40;
+      background: var(--bg-paper);
+      border-bottom: 1px solid var(--rule);
     }
     .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 70px;
-      gap: 12px;
+      min-height: 74px;
+      gap: 16px;
     }
-    .brand-link {
-      display: inline-flex;
-      align-items: center;
-      text-decoration: none;
-      flex-shrink: 0;
-    }
-    .brand-link img { height: 34px; width: auto; display: block; }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
+    .brand-link { display: inline-flex; align-items: center; text-decoration: none; flex-shrink: 0; }
+    .brand-link img { height: 32px; width: auto; display: block; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
     .nav-links a {
       text-decoration: none;
-      color: var(--text);
+      color: var(--ink);
       font-weight: 600;
-      font-size: 14px;
+      font-size: var(--fs-sm);
       white-space: nowrap;
     }
-    .nav-links a:hover { color: var(--blue); }
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .lang-pill {
+    .nav-links a:hover { color: var(--cobalt); text-decoration: underline; text-underline-offset: 4px; }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .lang-switch {
       display: inline-flex;
       align-items: center;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 3px;
-      background: var(--bg-soft);
-      font-size: 12px;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      background: var(--bg-surface);
+      overflow: hidden;
+      font-size: var(--fs-xs);
       font-weight: 700;
     }
-    .lang-pill span, .lang-pill a {
-      padding: 6px 10px;
-      border-radius: 999px;
+    .lang-switch span, .lang-switch a {
+      padding: 10px 12px;
       text-decoration: none;
-      line-height: 1;
+      line-height: 1.4;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
     }
-    .lang-pill span.active {
-      background: var(--blue);
-      color: var(--white);
-    }
-    .lang-pill a { color: var(--muted); }
-    .lang-pill a:hover { color: var(--blue); }
+    .lang-switch span.active { background: var(--ink); color: var(--bg-surface); }
+    .lang-switch a { color: var(--ink-muted); }
+    .lang-switch a:hover { color: var(--cobalt); }
 
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 44px;
-      padding: 12px 20px;
-      border-radius: 10px;
+      min-height: 46px;
+      padding: 12px 22px;
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
       font-weight: 700;
-      font-size: 14px;
+      font-size: var(--fs-sm);
+      line-height: 1.35;
       text-decoration: none;
       cursor: pointer;
-      border: none;
-      transition: transform 0.15s ease, background 0.15s ease;
-      text-align: center;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
-    .btn-primary {
-      background: var(--blue);
-      color: var(--white);
-      box-shadow: 0 8px 20px rgba(31, 58, 147, 0.22);
-    }
-    .btn-primary:hover { background: #182E76; transform: translateY(-1px); }
-    .btn-accent {
-      background: var(--teal);
-      color: var(--night);
-      box-shadow: 0 8px 20px rgba(45, 212, 191, 0.28);
-    }
-    .btn-accent:hover { background: #22C3AE; transform: translateY(-1px); }
-    .btn-outline {
-      background: transparent;
-      color: var(--white);
-      border: 1.5px solid rgba(213, 220, 232, 0.45);
-    }
-    .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
-    .btn-soft {
-      background: var(--bg-soft);
-      color: var(--blue);
-      border: 1px solid var(--line);
+    .btn-primary { background: var(--cobalt); color: var(--bg-surface); }
+    .btn-primary:hover { background: var(--cobalt-hover); }
+    .btn-secondary { background: var(--bg-surface); color: var(--ink); border-color: var(--rule); }
+    .btn-secondary:hover { border-color: var(--ink); }
+    .text-link {
+      font-weight: 700;
+      font-size: var(--fs-sm);
+      color: var(--cobalt);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 4px;
     }
 
-    /* Mobile quick nav strip */
     .mobile-strip {
       display: none;
-      border-bottom: 1px solid var(--line);
-      background: var(--white);
+      border-top: 1px solid var(--rule);
+      background: var(--bg-surface);
       overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
     .mobile-strip::-webkit-scrollbar { display: none; }
-    .mobile-strip-inner {
-      display: flex;
-      gap: 8px;
-      padding: 10px 16px;
-      width: max-content;
-    }
+    .mobile-strip-inner { display: flex; gap: 16px; padding: 10px 18px; width: max-content; }
     .mobile-strip a {
       text-decoration: none;
-      font-size: 12.5px;
+      font-size: var(--fs-xs);
       font-weight: 600;
-      color: var(--text);
-      background: var(--bg-soft);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 7px 14px;
+      color: var(--ink);
+      padding: 6px 2px;
       white-space: nowrap;
     }
 
     /* Hero */
-    .hero {
-      background: linear-gradient(155deg, var(--night) 0%, #132252 68%, #1A2F73 100%);
-      color: var(--white);
-      padding: 68px 0 64px;
-    }
+    .hero { padding: 64px 0 72px; border-bottom: 1px solid var(--rule); }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.95fr;
-      gap: 40px;
-      align-items: center;
-    }
-    .eyebrow {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(45, 212, 191, 0.14);
-      border: 1px solid rgba(45, 212, 191, 0.4);
-      color: var(--teal);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 16px;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: start;
     }
     h1 {
-      font-size: clamp(28px, 4vw, 46px);
-      line-height: 1.14;
+      font-size: var(--fs-2xl);
+      line-height: 1.12;
       font-weight: 800;
-      margin-bottom: 16px;
-      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
     }
-    h1 span { color: var(--teal); }
+    h1 span { color: var(--cobalt); }
     .hero p.lead {
-      font-size: 16px;
-      color: #D5DCE8;
-      margin-bottom: 24px;
-      max-width: 560px;
+      font-size: var(--fs-lg);
+      line-height: 1.5;
+      color: var(--ink-muted);
+      margin-bottom: 28px;
+      max-width: 58ch;
     }
-    .hero-actions {
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 22px; }
+    .sla-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .hero-micro {
-      font-size: 12.5px;
-      color: #B8C4DF;
-      margin-bottom: 24px;
-    }
-    .trust-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 22px;
+      gap: 10px 24px;
       padding-top: 18px;
-      border-top: 1px solid rgba(213, 220, 232, 0.18);
-      font-size: 13px;
-      color: #D5DCE8;
-      font-weight: 500;
-    }
-    .trust-item { display: inline-flex; align-items: center; gap: 8px; }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--teal);
-      flex-shrink: 0;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      line-height: 1.4;
+      color: var(--ink-muted);
     }
 
-    /* Visual Guide #1: Pipeline Diagram */
-    .pipeline-card {
-      background: #0F1B40;
-      border: 1px solid rgba(213, 220, 232, 0.2);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 24px 48px rgba(4, 9, 24, 0.45);
+    /* Interactive Spec Panel (Visual Guide #1) */
+    .spec-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      overflow: hidden;
     }
-    .pipeline-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(213, 220, 232, 0.14);
-    }
-    .badge-live {
-      font-size: 11px;
-      font-weight: 700;
-      background: var(--teal);
-      color: var(--night);
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .pipe-nodes {
+    .spec-tabs {
       display: grid;
-      gap: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg-paper);
     }
-    .pipe-node {
-      background: #17275A;
-      border: 1px solid rgba(213, 220, 232, 0.16);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-    .pipe-node.core {
-      background: #113C46;
-      border-color: rgba(45, 212, 191, 0.45);
-    }
-    .pipe-label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
+    .spec-tab {
+      border: none;
+      border-right: 1px solid var(--rule);
+      background: transparent;
+      padding: 14px 12px;
+      min-height: 48px;
+      font-family: var(--font-sans);
+      font-size: var(--fs-xs);
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      line-height: 1.35;
+      color: var(--ink-muted);
+      cursor: pointer;
+      text-align: left;
+    }
+    .spec-tab:last-child { border-right: none; }
+    .spec-tab[aria-selected="true"] {
+      background: var(--bg-surface);
+      color: var(--cobalt);
+      box-shadow: inset 0 -2px 0 var(--cobalt);
+    }
+    .spec-body { padding: 24px; display: grid; gap: 16px; }
+    .spec-stage {
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 14px 16px;
+      background: var(--bg-paper);
+    }
+    .spec-stage.verified {
+      background: var(--teal-tint);
+      border-color: var(--teal);
+    }
+    .spec-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      font-weight: 600;
       color: var(--teal);
       margin-bottom: 6px;
     }
-    .pipe-node strong {
+    .spec-stage strong {
       display: block;
-      font-size: 14px;
-      color: var(--white);
+      font-size: var(--fs-sm);
+      color: var(--ink);
       margin-bottom: 4px;
     }
-    .pipe-node span {
-      display: block;
-      font-size: 12.5px;
-      color: #D5DCE8;
+    .spec-stage code, .spec-stage p {
+      font-size: var(--fs-xs);
+      line-height: 1.5;
+      color: var(--ink-muted);
     }
-    .pipe-arrow {
-      display: flex;
-      justify-content: center;
-      color: var(--teal);
-      line-height: 1;
+    .spec-stage code {
+      display: block;
+      font-family: var(--font-mono);
+      color: var(--ink);
+      word-break: break-word;
     }
 
     /* Sections */
-    section { padding: 68px 0; }
-    .bg-soft { background: var(--bg-soft); }
-    .section-head {
-      max-width: 680px;
-      margin-bottom: 36px;
-    }
+    section { padding: 72px 0; border-bottom: 1px solid var(--rule); }
+    .surface-white { background: var(--bg-surface); }
+    .section-head { max-width: 68ch; margin-bottom: 40px; }
     h2 {
-      font-size: clamp(23px, 3vw, 34px);
-      font-weight: 800;
-      color: var(--night);
-      margin-bottom: 10px;
+      font-size: var(--fs-xl);
       line-height: 1.2;
-    }
-    .section-head p { color: var(--muted); font-size: 15px; }
-
-    /* Visual Guide #2: 3 High-Margin Pillars */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-    .card {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .pillar-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: #EBF0FF;
-      color: var(--blue);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
       font-weight: 800;
-      font-size: 14px;
+      color: var(--ink);
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
     }
-    .card h3 {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--blue);
-      margin-bottom: 8px;
-    }
-    .card p { font-size: 13.8px; color: var(--muted); margin-bottom: 14px; }
-    .card ul {
-      list-style: none;
-      display: grid;
-      gap: 9px;
-      font-size: 13.5px;
-    }
-    .card li { position: relative; padding-left: 20px; }
-    .card li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: var(--teal-dk);
-      font-weight: 800;
-    }
-    .card-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--blue);
-      text-decoration: none;
-    }
-    .card-link:hover { color: var(--teal-dk); }
+    .section-head p { font-size: var(--fs-base); color: var(--ink-muted); }
 
-    /* Visual Guide #3: Comparison Matrix */
-    .compare-wrap {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      overflow: hidden;
-    }
-    .compare-row {
+    /* Editorial Index Rows (Visual Guide #2 — anti-3-card-slop) */
+    .index-list { border-top: 1px solid var(--ink); }
+    .index-row {
       display: grid;
-      grid-template-columns: 1.1fr 1fr 1.15fr;
-      border-bottom: 1px solid var(--line);
+      grid-template-columns: 0.9fr 1.25fr 0.65fr;
+      gap: 28px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: start;
     }
-    .compare-row:last-child { border-bottom: none; }
-    .compare-head {
-      background: var(--night);
-      color: var(--white);
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .compare-cell {
-      padding: 16px 20px;
-      font-size: 13.5px;
-      display: flex;
-      align-items: center;
-    }
-    .compare-cell.label { font-weight: 700; color: var(--night); background: #FAFBFD; }
-    .compare-head .compare-cell.label { background: transparent; color: #B8C4DF; }
-    .compare-cell.good {
-      background: #F0FDFA;
-      color: #0F3D3A;
+    .index-left h3 { font-size: var(--fs-lg); font-weight: 800; color: var(--ink); margin-bottom: 6px; }
+    .index-tag {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--teal);
       font-weight: 600;
     }
-    .compare-head .compare-cell.good {
-      background: #134E4A;
-      color: var(--teal);
-    }
+    .index-mid p { font-size: var(--fs-sm); color: var(--ink-muted); margin-bottom: 12px; }
+    .index-mid ul { list-style: none; display: grid; gap: 6px; font-size: var(--fs-sm); }
+    .index-mid li { position: relative; padding-left: 18px; }
+    .index-mid li::before { content: "→"; position: absolute; left: 0; color: var(--cobalt); font-weight: 700; }
+    .index-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; text-align: right; }
+    .index-price { font-family: var(--font-mono); font-size: var(--fs-sm); font-weight: 600; color: var(--ink); }
 
-    /* Visual Guide #4: Connected 3-Step Timeline */
+    /* Comparison Ledger */
+    .ledger {
+      background: var(--bg-surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.15fr;
+      border-bottom: 1px solid var(--rule);
+    }
+    .ledger-row:last-child { border-bottom: none; }
+    .ledger-head { background: var(--bg-ink); color: var(--bg-surface); font-weight: 700; }
+    .ledger-cell { padding: 16px 20px; font-size: var(--fs-xs); line-height: 1.5; }
+    .ledger-cell.col-key { font-weight: 700; color: var(--ink); background: var(--bg-paper); }
+    .ledger-head .ledger-cell.col-key { background: var(--bg-ink); color: var(--bg-surface); }
+    .ledger-cell.col-good { background: var(--teal-tint); font-weight: 600; color: var(--ink); }
+    .ledger-head .ledger-cell.col-good { background: var(--cobalt); color: var(--bg-surface); }
+
+    /* Timeline */
     .timeline {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      position: relative;
+      border-top: 2px solid var(--cobalt);
     }
-    .step-card {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 24px;
-      position: relative;
+    .t-step {
+      padding: 24px 24px 24px 0;
+      border-right: 1px solid var(--rule);
+      padding-left: 24px;
     }
-    .step-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--blue);
-      color: var(--white);
-      font-weight: 800;
-      font-size: 15px;
-      margin-bottom: 14px;
+    .t-step:first-child { padding-left: 0; }
+    .t-step:last-child { border-right: none; }
+    .t-meta {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      color: var(--cobalt);
+      margin-bottom: 10px;
     }
-    .step-time {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--teal-dk);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 6px;
-    }
-    .step-card h3 { font-size: 17px; color: var(--night); margin-bottom: 8px; }
-    .step-card p { font-size: 13.5px; color: var(--muted); }
+    .t-step h3 { font-size: var(--fs-lg); font-weight: 700; margin-bottom: 8px; }
+    .t-step p { font-size: var(--fs-sm); color: var(--ink-muted); }
 
-    /* ROI Calculator */
-    .roi-box {
-      background: var(--night);
-      color: var(--white);
-      border-radius: 18px;
+    /* ROI Module */
+    .roi-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
       padding: 36px;
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
-      gap: 32px;
+      gap: 36px;
       align-items: center;
     }
-    .roi-box h2 { color: var(--white); }
-    .roi-box p { color: #D5DCE8; font-size: 14.5px; }
-    .roi-controls { display: grid; gap: 18px; margin-top: 20px; }
+    .roi-controls { display: grid; gap: 20px; margin-top: 22px; }
     .field label {
       display: flex;
       justify-content: space-between;
-      gap: 10px;
-      font-size: 13.5px;
-      font-weight: 600;
-      margin-bottom: 8px;
-      color: #D5DCE8;
-    }
-    .field input[type="range"] {
-      width: 100%;
-      height: 8px;
-      accent-color: var(--teal);
-      cursor: pointer;
-    }
-    .roi-result {
-      background: #132252;
-      border: 1px solid rgba(45, 212, 191, 0.35);
-      border-radius: 14px;
-      padding: 26px;
-      text-align: center;
-    }
-    .roi-result span.label { display: block; font-size: 13px; color: #D5DCE8; margin-bottom: 8px; }
-    .roi-amount {
-      font-size: clamp(26px, 3.4vw, 38px);
-      font-weight: 800;
-      color: var(--teal);
+      gap: 12px;
+      font-size: var(--fs-xs);
+      font-weight: 700;
       margin-bottom: 10px;
     }
-    .roi-note { font-size: 12.5px; color: #B8C4DF; margin-bottom: 18px; }
+    .field input[type="range"] { width: 100%; height: 10px; accent-color: var(--cobalt); cursor: pointer; }
+    .roi-output-box {
+      background: var(--bg-paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .roi-kicker {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--teal);
+      font-weight: 600;
+      display: block;
+    }
+    .roi-amount {
+      font-family: var(--font-mono);
+      font-size: clamp(1.625rem, 3vw, 2.25rem);
+      font-weight: 700;
+      color: var(--cobalt);
+      margin: 10px 0;
+    }
+    .roi-note { font-size: var(--fs-xs); color: var(--ink-muted); margin-bottom: 20px; }
 
-    /* Pricing (3 tiers) */
-    .pricing-grid {
+    /* Pricing Architectural Grid */
+    .pricing-ledger {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      align-items: stretch;
-    }
-    .price-card {
-      background: var(--white);
-      border: 1px solid var(--line);
+      border: 1px solid var(--rule);
       border-radius: var(--radius);
-      padding: 26px;
+      overflow: hidden;
+      background: var(--bg-surface);
+    }
+    .p-col {
+      padding: 30px 26px;
+      border-right: 1px solid var(--rule);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 20px;
     }
-    .price-card.featured {
-      border: 2px solid var(--blue);
-      box-shadow: 0 14px 34px rgba(31, 58, 147, 0.12);
+    .p-col:last-child { border-right: none; }
+    .p-col.featured { background: var(--cobalt); color: var(--bg-surface); }
+    .p-tag {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      color: var(--teal);
+      margin-bottom: 8px;
+      display: block;
     }
-    .price-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--blue);
-      background: #EBF0FF;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    .price-value { font-size: 26px; font-weight: 800; color: var(--night); margin: 8px 0 4px; }
-    .price-sub { font-size: 13px; color: var(--teal-dk); font-weight: 700; margin-bottom: 16px; }
-    .price-card ul {
-      list-style: none;
-      display: grid;
-      gap: 9px;
-      margin-bottom: 22px;
-      font-size: 13.5px;
-    }
-    .price-card li { position: relative; padding-left: 20px; }
-    .price-card li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: var(--teal-dk);
-      font-weight: 800;
-    }
+    .p-col.featured .p-tag { color: var(--teal-bright); }
+    .p-col h3 { font-size: var(--fs-lg); font-weight: 800; margin-bottom: 12px; }
+    .p-price { font-family: var(--font-mono); font-size: 1.625rem; font-weight: 700; margin-bottom: 4px; }
+    .p-sub { font-size: var(--fs-xs); font-weight: 600; color: var(--ink-muted); margin-bottom: 18px; }
+    .p-col.featured .p-sub { color: #CBD5E1; }
+    .p-col ul { list-style: none; display: grid; gap: 10px; font-size: var(--fs-xs); line-height: 1.5; }
+    .p-col li { position: relative; padding-left: 18px; }
+    .p-col li::before { content: "✓"; position: absolute; left: 0; color: var(--teal); font-weight: 800; }
+    .p-col.featured li::before { color: var(--teal-bright); }
+    .p-col.featured .btn { background: var(--bg-surface); color: var(--cobalt); }
+    .p-col.featured .btn:hover { background: var(--bg-paper); }
 
-    /* Focused Contact Form Builder */
-    .contact-box {
-      background: linear-gradient(135deg, var(--night) 0%, #182C6B 100%);
-      color: var(--white);
-      border-radius: 18px;
-      padding: 40px;
+    /* FAQ + Contact */
+    .faq-list { border-top: 1px solid var(--rule); margin-top: 40px; }
+    .faq-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 36px;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 24px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .faq-row h4 { font-size: var(--fs-sm); font-weight: 700; }
+    .faq-row p { font-size: var(--fs-sm); color: var(--ink-muted); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 40px;
       align-items: start;
     }
-    .contact-box h2 { color: var(--white); }
-    .contact-box p { color: #D5DCE8; font-size: 14.5px; margin-bottom: 16px; }
     .contact-form {
-      background: var(--white);
-      color: var(--text);
-      border-radius: 14px;
-      padding: 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 28px;
       display: grid;
-      gap: 14px;
-    }
-    .contact-form label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--night);
-    }
-    .contact-form input, .contact-form select, .contact-form textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 8px;
-      border: 1.5px solid var(--line);
-      font-family: inherit;
-      font-size: 14px;
-      color: var(--text);
-      background: var(--white);
-    }
-    .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus {
-      outline: 2px solid var(--teal);
-      border-color: transparent;
-    }
-    .form-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .form-actions .btn { flex: 1 1 auto; }
-    .direct-mail {
-      font-size: 12.5px;
-      color: var(--muted);
-      text-align: center;
-    }
-    .direct-mail a { color: var(--blue); font-weight: 700; }
-
-    /* FAQ */
-    .faq-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-top: 32px;
-    }
-    .faq-item {
-      background: var(--bg-soft);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 20px;
-    }
-    .faq-item h4 { font-size: 14.5px; font-weight: 700; color: var(--night); margin-bottom: 6px; }
-    .faq-item p { font-size: 13.5px; color: var(--muted); }
-
-    footer {
-      background: var(--night);
-      color: #B8C4DF;
-      padding: 38px 0;
-      font-size: 13px;
-    }
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
       gap: 16px;
     }
-    .footer-inner img { height: 32px; width: auto; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-    .footer-links a { color: var(--teal); text-decoration: none; font-weight: 600; }
+    .contact-form label { display: block; font-size: var(--fs-xs); font-weight: 700; margin-bottom: 6px; }
+    .contact-form input, .contact-form select, .contact-form textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--rule);
+      font-family: var(--font-sans);
+      font-size: var(--fs-sm);
+      color: var(--ink);
+      background: var(--bg-paper);
+    }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .form-actions .btn { flex: 1 1 auto; }
+    .direct-mail { font-size: var(--fs-xs); color: var(--ink-muted); }
+    .direct-mail a { color: var(--cobalt); font-weight: 700; }
+
+    footer { background: var(--bg-ink); color: #CBD5E1; padding: 40px 0; font-size: var(--fs-xs); }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+    .footer-inner img { height: 30px; width: auto; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+    .footer-links a { color: var(--teal-bright); text-decoration: none; font-weight: 600; }
 
     @media (max-width: 960px) {
-      .hero-grid, .grid-3, .timeline, .roi-box, .pricing-grid, .contact-box, .faq-grid {
+      .hero-grid, .index-row, .timeline, .roi-panel, .pricing-ledger, .faq-row, .contact-grid {
         grid-template-columns: 1fr;
       }
-      .compare-row {
-        grid-template-columns: 1fr;
-      }
-      .compare-head { display: none; }
-      .compare-cell.label { border-bottom: 1px solid var(--line); }
+      .index-right { align-items: flex-start; text-align: left; }
+      .ledger-row { grid-template-columns: 1fr; }
+      .ledger-head { display: none; }
+      .t-step { padding: 20px 0; border-right: none; border-bottom: 1px solid var(--rule); }
+      .t-step:last-child { border-bottom: none; }
+      .p-col { border-right: none; border-bottom: 1px solid var(--rule); }
+      .p-col:last-child { border-bottom: none; }
     }
-
     @media (max-width: 768px) {
       .container { padding: 0 18px; }
       .nav-links { display: none; }
       .mobile-strip { display: block; }
-      .nav-cta { padding: 10px 14px; font-size: 12.5px; }
-      .brand-link img { height: 28px; }
-      .hero { padding: 34px 0 40px; }
-      .eyebrow { font-size: 11px; margin-bottom: 12px; }
-      h1 { font-size: 27px; margin-bottom: 12px; }
-      .hero p.lead { font-size: 14.5px; margin-bottom: 18px; }
+      .brand-link img { height: 26px; }
+      .nav-cta { padding: 10px 14px; }
+      .hero { padding: 36px 0 44px; }
       .hero-actions .btn { width: 100%; }
-      .hero-micro { margin-bottom: 18px; }
       section { padding: 48px 0; }
-      .roi-box, .contact-box { padding: 24px 20px; }
+      .roi-panel, .contact-form { padding: 22px 18px; }
     }
   </style>
 </head>
@@ -688,24 +510,24 @@
     </a>
     <nav class="nav-links" aria-label="Principal">
       <a href="#soluciones">Soluciones</a>
-      <a href="#comparacion">Diferencial</a>
+      <a href="#comparacion">Criterios</a>
       <a href="#proceso">Proceso</a>
       <a href="#planes">Planes</a>
     </nav>
     <div class="nav-right">
-      <div class="lang-pill" aria-label="Idioma">
+      <div class="lang-switch" aria-label="Idioma">
         <span class="active">ES</span>
         <a href="en/" hreflang="en">EN</a>
       </div>
       <a class="btn btn-primary nav-cta" href="#contacto">Diagnóstico</a>
     </div>
   </div>
-  <nav class="mobile-strip" aria-label="Navegación rápida">
+  <nav class="mobile-strip" aria-label="Secciones">
     <div class="mobile-strip-inner">
       <a href="#soluciones">Soluciones</a>
-      <a href="#comparacion">Por qué Tensor</a>
-      <a href="#proceso">Cómo funciona</a>
-      <a href="#calculadora">Calculadora ROI</a>
+      <a href="#comparacion">Diferencial</a>
+      <a href="#proceso">7 días</a>
+      <a href="#calculadora">ROI</a>
       <a href="#planes">Planes COP</a>
     </div>
   </nav>
@@ -715,327 +537,311 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="eyebrow">Ingeniería de IA para operaciones · Colombia</span>
         <h1>Automatiza facturas, cartera y ventas conectadas a tu <span>ERP</span></h1>
         <p class="lead">
-          Construimos sistemas a medida que extraen facturas PDF o XML hacia Siigo y Alegra, reactivan cotizaciones dormidas y atienden citas sobre la API oficial de WhatsApp.
+          Ingeniería de software e IA en Colombia para extraer facturas PDF/XML hacia Siigo o Alegra, reactivar cotizaciones dormidas y atender citas por API oficial de WhatsApp.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-accent" href="#contacto">Solicitar diagnóstico gratis</a>
-          <a class="btn btn-outline" href="#proceso">Ver proceso en 7 días</a>
+          <a class="btn btn-primary" href="#contacto">Solicitar diagnóstico gratis</a>
+          <a class="text-link" href="#proceso">Ver entrega en 7 días hábiles →</a>
         </div>
-        <p class="hero-micro">Respuesta en menos de 24 h · Entrega garantizada en 7 días hábiles</p>
-        <div class="trust-strip">
-          <span class="trust-item"><span class="dot"></span> API Oficial de Meta</span>
-          <span class="trust-item"><span class="dot"></span> Cumplimiento Ley 1581</span>
-          <span class="trust-item"><span class="dot"></span> Integración con Siigo, Alegra y CRM</span>
+        <div class="sla-strip">
+          <span>RESPUESTA &lt; 24 H</span>
+          <span>API OFICIAL META</span>
+          <span>CUMPLIMIENTO LEY 1581</span>
         </div>
       </div>
 
-      <!-- Guía Visual #1: Arquitectura de flujo -->
-      <div class="pipeline-card" aria-label="Flujo operativo automatizado">
-        <div class="pipeline-head">
-          <span>Arquitectura Tensor · En producción</span>
-          <span class="badge-live">7 días hábiles</span>
+      <div class="spec-panel" aria-label="Arquitectura técnica interactiva">
+        <div class="spec-tabs" role="tablist">
+          <button class="spec-tab" role="tab" aria-selected="true" data-tab="erp">01 Facturas ERP</button>
+          <button class="spec-tab" role="tab" aria-selected="false" data-tab="cartera">02 Cartera</button>
+          <button class="spec-tab" role="tab" aria-selected="false" data-tab="wa">03 WhatsApp API</button>
         </div>
-        <div class="pipe-nodes">
-          <div class="pipe-node">
-            <div class="pipe-label"><span>1. Entradas reales</span><span>24/7</span></div>
-            <strong>Facturas PDF/XML · CRM · WhatsApp</strong>
-            <span>Documentos de proveedores, bases de cartera o mensajes entrantes.</span>
-          </div>
-          <div class="pipe-arrow" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-          </div>
-          <div class="pipe-node core">
-            <div class="pipe-label"><span>2. Motor Tensor</span><span>Python + IA</span></div>
-            <strong>Extracción estructurada y reglas de negocio</strong>
-            <span>Validación de NIT, valores, disponibilidad real y pase limpio a humano.</span>
-          </div>
-          <div class="pipe-arrow" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-          </div>
-          <div class="pipe-node">
-            <div class="pipe-label"><span>3. Salidas verificables</span><span>Trazabilidad</span></div>
-            <strong>ERP / Siigo · Cartera reactivada · Citas</strong>
-            <span>Registro automático sin digitación manual ni pérdida de leads.</span>
-          </div>
-        </div>
+        <div class="spec-body" id="spec-view"></div>
       </div>
     </div>
   </section>
 
-  <section id="soluciones">
+  <section id="soluciones" class="surface-white">
     <div class="container">
       <div class="section-head">
-        <h2>Tres flujos diseñados para ahorrar nómina operativa y recuperar ingresos</h2>
-        <p>Cada sistema corre conectado a tus herramientas actuales, con validaciones en código y transferencia inmediata a tu equipo.</p>
+        <h2>Tres flujos diseñados para ahorrar nómina operativa y recuperar cierres</h2>
+        <p>Montamos infraestructura real sobre tus cuentas y herramientas actuales, con validaciones en código antes de tocar tu contabilidad o tus clientes.</p>
       </div>
 
-      <div class="grid-3">
-        <article class="card">
-          <div>
-            <div class="pillar-icon">01</div>
-            <h3>Back-Office Documental y ERP</h3>
-            <p>Elimina la digitación manual de facturas, remisiones y órdenes de compra.</p>
+      <div class="index-list">
+        <article class="index-row">
+          <div class="index-left">
+            <span class="index-tag">01 · BACK-OFFICE DOCUMENTAL</span>
+            <h3>Facturas PDF/XML hacia Siigo, Alegra o ERP</h3>
+          </div>
+          <div class="index-mid">
+            <p>Elimina horas semanales de digitación manual de soportes, remisiones y órdenes de compra.</p>
             <ul>
-              <li>Lectura estructurada de PDF, XML DIAN e imágenes</li>
-              <li>Validación automática de NIT, IVA, retenciones y totales</li>
-              <li>Carga directa a Siigo, Alegra, Excel o base SQL</li>
+              <li>Extracción estructurada desde PDF, XML DIAN e imágenes</li>
+              <li>Validación determinista de NIT, IVA, retenciones y totales</li>
+              <li>Registro directo en Siigo, Alegra, Excel o base SQL</li>
             </ul>
           </div>
-          <a class="card-link" href="#contacto" data-topic="Back-Office Documental y ERP">Cotizar flujo documental →</a>
+          <div class="index-right">
+            <span class="index-price">Desde $1.800.000 COP</span>
+            <a class="text-link" href="#contacto" data-topic="Back-Office Documental y ERP">Cotizar flujo →</a>
+          </div>
         </article>
 
-        <article class="card">
-          <div>
-            <div class="pillar-icon">02</div>
-            <h3>Reactivación de Cartera y Leads</h3>
-            <p>Convierte tu base histórica de 6 a 12 meses en cierres y cobros reales.</p>
+        <article class="index-row">
+          <div class="index-left">
+            <span class="index-tag">02 · REACTIVACIÓN DE INGRESOS</span>
+            <h3>Rescate de cartera y cotizaciones dormidas</h3>
+          </div>
+          <div class="index-mid">
+            <p>Cruza tu base histórica de 6 a 12 meses para convertir cotizaciones abiertas y pagos pendientes en caja real.</p>
             <ul>
-              <li>Cruce automático de cotizaciones abiertas y cartera vencida</li>
-              <li>Seguimiento segmentado por plantilla oficial de WhatsApp o correo</li>
-              <li>Escalamiento al asesor apenas el cliente responde</li>
+              <li>Segmentación limpia respetando Ley 1581 y horarios Ley 2300</li>
+              <li>Seguimiento por plantilla oficial de WhatsApp o correo</li>
+              <li>Escalamiento instantáneo al asesor comercial cuando responden</li>
             </ul>
           </div>
-          <a class="card-link" href="#contacto" data-topic="Reactivación de Cartera y Leads">Cotizar reactivación →</a>
+          <div class="index-right">
+            <span class="index-price">$900.000 + 12% recuperación</span>
+            <a class="text-link" href="#contacto" data-topic="Reactivación de Cartera y Leads">Cotizar rescate →</a>
+          </div>
         </article>
 
-        <article class="card">
-          <div>
-            <div class="pillar-icon">03</div>
-            <h3>Agentes Comerciales en Producción</h3>
-            <p>Atención inmediata conectada a agenda y CRM para clínicas, inmobiliarias y talleres.</p>
+        <article class="index-row">
+          <div class="index-left">
+            <span class="index-tag">03 · ATENCIÓN EN PRODUCCIÓN</span>
+            <h3>Agentes comerciales sobre API oficial de Meta</h3>
+          </div>
+          <div class="index-mid">
+            <p>Atención en segundos para clínicas, inmobiliarias y talleres conectada a agenda real.</p>
             <ul>
-              <li>Reserva directa en Google Calendar y recordatorios anti-inasistencia</li>
-              <li>Calificación previa de presupuesto, zona o servicio</li>
-              <li>API oficial de Meta con manejo responsable Ley 1581</li>
+              <li>Reserva directa en Google Calendar y recordatorios automáticos</li>
+              <li>Filtro previo de presupuesto, zona o servicio</li>
+              <li>Transferencia limpia a humano al detectar palabras clave</li>
             </ul>
           </div>
-          <a class="card-link" href="#contacto" data-topic="Agentes Comerciales y WhatsApp">Cotizar agente comercial →</a>
+          <div class="index-right">
+            <span class="index-price">Desde $1.800.000 COP</span>
+            <a class="text-link" href="#contacto" data-topic="Agentes Comerciales y WhatsApp">Cotizar agente →</a>
+          </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Guía Visual #3: Matriz comparativa -->
-  <section id="comparacion" class="bg-soft">
+  <section id="comparacion">
     <div class="container">
       <div class="section-head">
-        <h2>Por qué las empresas migran de bots de plantilla a ingeniería a medida</h2>
-        <p>Un bot genérico responde texto suelto. Un sistema operativo mueve datos reales dentro de tu empresa.</p>
+        <h2>Diferencia entre un bot de plantilla e ingeniería a medida</h2>
+        <p>Un bot genérico solo contesta mensajes. Un flujo de ingeniería mueve datos verificados entre tus sistemas.</p>
       </div>
 
-      <div class="compare-wrap">
-        <div class="compare-row compare-head">
-          <div class="compare-cell label">Criterio operativo</div>
-          <div class="compare-cell">Bot genérico / SaaS barato</div>
-          <div class="compare-cell good">Ingeniería Tensor Solutions</div>
+      <div class="ledger">
+        <div class="ledger-row ledger-head">
+          <div class="ledger-cell col-key">Criterio técnico</div>
+          <div class="ledger-cell">Bot genérico / SaaS barato</div>
+          <div class="ledger-cell col-good">Ingeniería Tensor Solutions</div>
         </div>
-        <div class="compare-row">
-          <div class="compare-cell label">Integración ERP / Base de datos</div>
-          <div class="compare-cell">Respuestas aisladas; alguien sigue digitando a mano</div>
-          <div class="compare-cell good">Conexión real con Siigo, Alegra, Calendar, SQL o CRM</div>
+        <div class="ledger-row">
+          <div class="ledger-cell col-key">Integración ERP y BD</div>
+          <div class="ledger-cell">Chat aislado; tu equipo sigue digitando manualmente</div>
+          <div class="ledger-cell col-good">Conexión directa con Siigo, Alegra, Calendar, SQL o CRM</div>
         </div>
-        <div class="compare-row">
-          <div class="compare-cell label">Facturas PDF / XML y reglas</div>
-          <div class="compare-cell">Solo chat de texto; falla con formatos y cálculos</div>
-          <div class="compare-cell good">Extracción JSON validada en código y control de errores</div>
+        <div class="ledger-row">
+          <div class="ledger-cell col-key">Documentos PDF / XML</div>
+          <div class="ledger-cell">Solo texto libre; falla con NIT, impuestos o totales</div>
+          <div class="ledger-cell col-good">Esquema JSON estricto con validación aritmética en Python</div>
         </div>
-        <div class="compare-row">
-          <div class="compare-cell label">Seguridad de tu línea</div>
-          <div class="compare-cell">Conexiones por QR no oficiales con riesgo de bloqueo</div>
-          <div class="compare-cell good">API oficial de WhatsApp Business (Meta) + Ley 1581</div>
+        <div class="ledger-row">
+          <div class="ledger-cell col-key">Riesgo de bloqueo</div>
+          <div class="ledger-cell">Conexiones por QR no oficiales expuestas a cierre de línea</div>
+          <div class="ledger-cell col-good">API oficial de WhatsApp Business (Meta) + Ley 1581</div>
         </div>
-        <div class="compare-row">
-          <div class="compare-cell label">Propiedad y soporte</div>
-          <div class="compare-cell">Dependencia total de plantillas rígidas</div>
-          <div class="compare-cell good">Infraestructura en tu cuenta + 14 días de ajustes incluidos</div>
+        <div class="ledger-row">
+          <div class="ledger-cell col-key">Propiedad y garantía</div>
+          <div class="ledger-cell">Dependencia de suscripción sin código fuente</div>
+          <div class="ledger-cell col-good">Montado en tu infraestructura + 14 días de ajustes incluidos</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Guía Visual #4: Línea de tiempo -->
-  <section id="proceso">
+  <section id="proceso" class="surface-white">
     <div class="container">
       <div class="section-head">
-        <h2>De cuello de botella manual a producción en 7 días hábiles</h2>
-        <p>Sin proyectos eternos de consultoría: arrancamos por el flujo que más horas o ventas te cuesta hoy.</p>
+        <h2>Implementación en 7 días hábiles</h2>
+        <p>Empezamos por el flujo que hoy consume más horas administrativas o ventas perdidas.</p>
       </div>
 
       <div class="timeline">
-        <div class="step-card">
-          <div class="step-badge">01</div>
-          <div class="step-time">Día 1 · 24 horas</div>
-          <h3>Diagnóstico y mapa técnico</h3>
-          <p>Revisamos tus documentos, CRM o flujo de WhatsApp y definimos alcance cerrado, integraciones y retorno esperado.</p>
+        <div class="t-step">
+          <div class="t-meta">DÍA 01 · 24 HORAS</div>
+          <h3>Diagnóstico y alcance cerrado</h3>
+          <p>Auditamos tus PDFs, CRM o canal de WhatsApp y fijamos el flujo exacto y su precio cerrado.</p>
         </div>
-        <div class="step-card">
-          <div class="step-badge">02</div>
-          <div class="step-time">Días 2 al 6</div>
-          <h3>Construcción e integración</h3>
-          <p>Montamos los flujos en tu infraestructura, conectamos APIs oficiales y validamos casos borde con datos reales.</p>
+        <div class="t-step">
+          <div class="t-meta">DÍAS 02 AL 06</div>
+          <h3>Construcción y pruebas con datos reales</h3>
+          <p>Conectamos las APIs oficiales, validamos cálculos y configuramos alertas de error y pase a humano.</p>
         </div>
-        <div class="step-card">
-          <div class="step-badge">03</div>
-          <div class="step-time">Día 7 + 14 días</div>
-          <h3>Salida en vivo y garantía</h3>
-          <p>Entregamos funcionando con monitoreo y 14 días de ajustes sin costo adicional según el comportamiento real.</p>
+        <div class="t-step">
+          <div class="t-meta">DÍA 07 + 14 DÍAS</div>
+          <h3>Salida a producción y garantía</h3>
+          <p>Dejamos el sistema operando con documentación y 14 días de ajustes sin costo adicional.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="calculadora" class="bg-soft">
+  <section id="calculadora">
     <div class="container">
-      <div class="roi-box">
+      <div class="roi-panel">
         <div>
-          <h2>Calcula cuántas horas y ventas pierdes cada mes</h2>
-          <p>Ajusta ambos controles según la operación actual de tu empresa para ver una estimación referencial.</p>
+          <h2>Estima el impacto mensual en tu operación</h2>
+          <p>Cálculo referencial ajustable según tus horas operativas y el valor promedio de tus clientes.</p>
           <div class="roi-controls">
             <div class="field">
               <label for="hours-week">
-                <span>Horas semanales digitando facturas, citas o seguimiento</span>
-                <strong id="hours-val">15 h / sem</strong>
+                <span>Horas semanales en digitación y seguimiento manual</span>
+                <span class="mono" id="hours-val">15 h / sem</span>
               </label>
               <input id="hours-week" type="range" min="4" max="60" value="15">
             </div>
             <div class="field">
               <label for="ticket-cop">
-                <span>Valor promedio de cliente / cierre perdido por semana (COP)</span>
-                <strong id="ticket-val">$250.000 COP</strong>
+                <span>Valor promedio de cliente / cierre recuperable (COP)</span>
+                <span class="mono" id="ticket-val">$250.000 COP</span>
               </label>
               <input id="ticket-cop" type="range" min="80000" max="2000000" step="20000" value="250000">
             </div>
           </div>
         </div>
 
-        <div class="roi-result">
-          <span class="label">Impacto mensual estimado (ahorro operativo + cierres recuperados)</span>
+        <div class="roi-output-box">
+          <span class="roi-kicker">IMPACTO MENSUAL REFERENCIAL</span>
           <div class="roi-amount" id="roi-output">$4.300.000 COP</div>
-          <p class="roi-note">Referencia: horas×4×$35.000 COP + 3 cierres recuperados al mes×ticket. Ajustable en tu diagnóstico.</p>
-          <a class="btn btn-accent" href="#contacto">Pedir diagnóstico con mis datos</a>
+          <p class="roi-note">Fórmula: (horas × 4 × $35.000 COP) + (3 cierres recuperados × ticket).</p>
+          <a class="btn btn-primary" href="#contacto">Validar con mi caso real</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="planes">
+  <section id="planes" class="surface-white">
     <div class="container">
       <div class="section-head">
-        <h2>Planes claros en pesos colombianos</h2>
-        <p>Elige el alcance según tu cuello de botella actual. Todos incluyen entrega en 7 días hábiles y usuarios ilimitados en tu equipo.</p>
+        <h2>Planes en pesos colombianos</h2>
+        <p>Entrega garantizada en 7 días hábiles y usuarios ilimitados dentro de tu equipo.</p>
       </div>
 
-      <div class="pricing-grid">
-        <article class="price-card">
+      <div class="pricing-ledger">
+        <article class="p-col">
           <div>
-            <span class="price-tag">Sprint Operativo</span>
-            <h3>1 Flujo Crítico en Producción</h3>
-            <div class="price-value">$1.800.000 COP</div>
-            <div class="price-sub">Montaje único + $450.000 COP / mes</div>
+            <span class="p-tag">SPRINT OPERATIVO</span>
+            <h3>1 Flujo Crítico</h3>
+            <div class="p-price">$1.800.000 COP</div>
+            <div class="p-sub">Montaje único + $450.000 / mes</div>
             <ul>
-              <li>Un flujo completo (lectura PDF/XML o agente comercial en API Meta)</li>
-              <li>Conexión con Google Calendar, Sheets o CRM</li>
-              <li>Manejo de errores y pase limpio a humano</li>
-              <li>Monitoreo mensual y ajustes menores</li>
+              <li>1 flujo completo (PDF/XML a Excel/ERP o WhatsApp API)</li>
+              <li>Conexión a Google Calendar o CRM</li>
+              <li>Manejo de errores y pase a humano</li>
+              <li>Monitoreo mensual incluido</li>
             </ul>
           </div>
-          <a class="btn btn-soft select-plan" href="#contacto" data-topic="Sprint Operativo ($1.8M COP)">Elegir Sprint Operativo</a>
+          <a class="btn btn-secondary" href="#contacto" data-topic="Sprint Operativo ($1.8M COP)">Elegir Sprint</a>
         </article>
 
-        <article class="price-card featured">
+        <article class="p-col featured">
           <div>
-            <span class="price-tag">Recomendado · Operación Completa</span>
+            <span class="p-tag">RECOMENDADO · OPERACIÓN COMPLETA</span>
             <h3>Back-Office + ERP + Ventas</h3>
-            <div class="price-value">$3.900.000 COP</div>
-            <div class="price-sub">Montaje único + $890.000 COP / mes</div>
+            <div class="p-price">$3.900.000 COP</div>
+            <div class="p-sub">Montaje único + $890.000 / mes</div>
             <ul>
-              <li>Automatización documental conectada a Siigo, Alegra o ERP</li>
-              <li>Agente comercial sobre API oficial de WhatsApp + CRM</li>
+              <li>Lectura de facturas PDF/XML conectada a Siigo o Alegra</li>
+              <li>Agente comercial sobre API oficial + CRM</li>
               <li>Seguimiento automático a cotizaciones abiertas</li>
-              <li>Soporte prioritario y mejoras mensuales continuas</li>
+              <li>Soporte prioritario e iteración mensual</li>
             </ul>
           </div>
-          <a class="btn btn-primary select-plan" href="#contacto" data-topic="Operación Completa ($3.9M COP)">Elegir Operación Completa</a>
+          <a class="btn" href="#contacto" data-topic="Operación Completa ($3.9M COP)">Elegir Operación Completa</a>
         </article>
 
-        <article class="price-card">
+        <article class="p-col">
           <div>
-            <span class="price-tag">Reactivación</span>
-            <h3>Rescate de Cartera y Leads</h3>
-            <div class="price-value">$900.000 COP</div>
-            <div class="price-sub">Inicial + 12% sobre recuperación efectiva</div>
+            <span class="p-tag">REACTIVACIÓN</span>
+            <h3>Rescate de Cartera</h3>
+            <div class="p-price">$900.000 COP</div>
+            <div class="p-sub">Inicial + 12% sobre recuperación</div>
             <ul>
-              <li>Limpieza de base histórica (6 a 12 meses)</li>
-              <li>Secuencias legales (Ley 1581 y Ley 2300)</li>
-              <li>Tablero de cierres atribuidos y transferencia a asesores</li>
-              <li>Ideal para medir retorno antes de ampliar alcance</li>
+              <li>Limpieza de base histórica de 6 a 12 meses</li>
+              <li>Secuencias legales Ley 1581 y Ley 2300</li>
+              <li>Tablero de cierres y pase a asesores</li>
+              <li>Ideal para probar retorno rápido</li>
             </ul>
           </div>
-          <a class="btn btn-soft select-plan" href="#contacto" data-topic="Reactivación de Cartera ($900k + 12%)">Elegir Reactivación</a>
+          <a class="btn btn-secondary" href="#contacto" data-topic="Reactivación de Cartera ($900k + 12%)">Elegir Reactivación</a>
         </article>
       </div>
 
-      <div class="faq-grid" aria-label="Preguntas frecuentes">
-        <div class="faq-item">
+      <div class="faq-list" aria-label="Preguntas frecuentes">
+        <div class="faq-row">
           <h4>¿Pueden bloquear mi número de WhatsApp?</h4>
           <p>Trabajamos exclusivamente sobre la API oficial de WhatsApp Business (Meta), nunca con bots por código QR ni sesiones no autorizadas.</p>
         </div>
-        <div class="faq-item">
+        <div class="faq-row">
           <h4>¿Qué pasa con nuestros datos contables y de clientes?</h4>
-          <p>Los flujos se montan bajo tu control cumpliendo la Ley 1581 de 2012 y con validaciones deterministas antes de escribir en tu ERP.</p>
+          <p>Los flujos corren bajo tu control cumpliendo la Ley 1581 de 2012 y validan cálculos en código antes de escribir en tu ERP.</p>
         </div>
-        <div class="faq-item">
+        <div class="faq-row">
           <h4>¿Qué cubre la garantía de 14 días?</h4>
-          <p>Entregamos funcionando en máximo 7 días hábiles y durante las dos semanas siguientes ajustamos reglas o prompts sin costo adicional.</p>
+          <p>Entregamos operando en máximo 7 días hábiles y durante las dos semanas siguientes ajustamos reglas o prompts sin costo adicional.</p>
         </div>
       </div>
     </div>
   </section>
 
   <section id="contacto">
-    <div class="container">
-      <div class="contact-box">
-        <div>
-          <h2>Solicita tu diagnóstico técnico sin costo</h2>
-          <p>Cuéntanos qué proceso quieres automatizar primero. En menos de 24 horas hábiles te respondemos con una propuesta concreta o una demo aplicada a tu empresa.</p>
-          <div class="trust-strip" style="border-top-color: rgba(213,220,232,0.2);">
-            <span class="trust-item"><span class="dot"></span> Sin pago por adelantado para cotizar</span>
-            <span class="trust-item"><span class="dot"></span> Atención directa de ingeniería en Colombia</span>
-          </div>
+    <div class="container contact-grid">
+      <div>
+        <h2>Solicita tu diagnóstico técnico</h2>
+        <p style="color: var(--ink-muted); margin-bottom: 18px;">Cuéntanos qué proceso quieres automatizar primero. En menos de 24 horas hábiles te enviamos una propuesta concreta o una demo aplicada a tu empresa.</p>
+        <div class="sla-strip">
+          <span>SIN PAGO PARA COTIZAR</span>
+          <span>INGENIERÍA DIRECTA EN COLOMBIA</span>
         </div>
-
-        <form class="contact-form" id="lead-form">
-          <div>
-            <label for="f-name">Tu nombre y empresa</label>
-            <input id="f-name" type="text" placeholder="Ej. Laura Gómez · Clínica Dental Norte" required>
-          </div>
-          <div>
-            <label for="f-topic">Qué quieres resolver primero</label>
-            <select id="f-topic">
-              <option value="Back-Office Documental y ERP">Back-Office Documental y ERP (PDF/XML)</option>
-              <option value="Reactivación de Cartera y Leads">Reactivación de Cartera y Cotizaciones</option>
-              <option value="Agentes Comerciales y WhatsApp">Agentes Comerciales sobre API Oficial</option>
-              <option value="Sprint Operativo ($1.8M COP)">Sprint Operativo ($1.800.000 COP)</option>
-              <option value="Operación Completa ($3.9M COP)">Operación Completa ($3.900.000 COP)</option>
-              <option value="Reactivación de Cartera ($900k + 12%)">Reactivación por Resultado ($900k + 12%)</option>
-            </select>
-          </div>
-          <div>
-            <label for="f-msg">Volumen aproximado o herramienta actual</label>
-            <textarea id="f-msg" rows="3" placeholder="Ej. Usamos Siigo y recibimos 200 facturas al mes / atendemos por WhatsApp manual"></textarea>
-          </div>
-          <div class="form-actions">
-            <button class="btn btn-accent" type="submit">Enviar solicitud por correo</button>
-            <button class="btn btn-soft" type="button" id="copy-email">Copiar correo</button>
-          </div>
-          <div class="direct-mail">
-            O escribe directo a <a href="mailto:tensorsolutionssas@gmail.com?subject=Diagnostico%20Tensor%20Solutions">tensorsolutionssas@gmail.com</a>
-          </div>
-        </form>
       </div>
+
+      <form class="contact-form" id="lead-form">
+        <div>
+          <label for="f-name">Tu nombre y empresa</label>
+          <input id="f-name" type="text" placeholder="Ej. Laura Gómez · Clínica Dental Norte" required>
+        </div>
+        <div>
+          <label for="f-topic">Qué quieres resolver primero</label>
+          <select id="f-topic">
+            <option value="Back-Office Documental y ERP">Back-Office Documental y ERP (PDF/XML)</option>
+            <option value="Reactivación de Cartera y Leads">Reactivación de Cartera y Cotizaciones</option>
+            <option value="Agentes Comerciales y WhatsApp">Agentes Comerciales sobre API Oficial</option>
+            <option value="Sprint Operativo ($1.8M COP)">Sprint Operativo ($1.800.000 COP)</option>
+            <option value="Operación Completa ($3.9M COP)">Operación Completa ($3.900.000 COP)</option>
+            <option value="Reactivación de Cartera ($900k + 12%)">Reactivación por Resultado ($900k + 12%)</option>
+          </select>
+        </div>
+        <div>
+          <label for="f-msg">Herramienta actual o volumen mensual</label>
+          <textarea id="f-msg" rows="3" placeholder="Ej. Usamos Siigo y procesamos 200 facturas al mes"></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Enviar solicitud por correo</button>
+          <button class="btn btn-secondary" type="button" id="copy-email">Copiar correo</button>
+        </div>
+        <div class="direct-mail">
+          O escribe directo a <a href="mailto:tensorsolutionssas@gmail.com?subject=Diagnostico%20Tensor%20Solutions">tensorsolutionssas@gmail.com</a>
+        </div>
+      </form>
     </div>
   </section>
 </main>
@@ -1052,6 +858,43 @@
 </footer>
 
 <script>
+  const SPECS = {
+    erp: [
+      { cls: '', label: ['01 ENTRADA', 'PDF / XML DIAN'], title: 'Factura de proveedor adjunta por correo', code: 'proveedor: "Distribuidora XYZ" · total_bruto: 2.450.000' },
+      { cls: '', label: ['02 VALIDACIÓN', 'PYTHON + JSON'], title: 'Cruce aritmético y dígito de verificación', code: '{ nit: "900123456-1", iva_19: 465500, retefuente: 61250, ok: true }' },
+      { cls: 'verified', label: ['03 SALIDA ERP', 'SIIGO / ALEGRA'], title: 'Causación contable lista sin digitación manual', code: 'POST /v1/purchases -> 201 Created · Doc #FC-4821' }
+    ],
+    cartera: [
+      { cls: '', label: ['01 HISTÓRICO', 'BASE 6–12 MESES'], title: 'Cotizaciones abiertas y cartera vencida', code: 'registros_elegibles: 142 · filtro: "opt-out=false"' },
+      { cls: '', label: ['02 SECUENCIA', 'LEY 2300 BOGOTÁ'], title: 'Envío por plantilla aprobada (lun–vie 7–19 h)', code: 'estado: "enviado" · ventana_legal: "America/Bogota"' },
+      { cls: 'verified', label: ['03 ESCALAMIENTO', 'CRM + ASESOR'], title: 'Alerta al vendedor apenas responde el cliente', code: 'handoff: true · resumen_contexto -> asesor asignado' }
+    ],
+    wa: [
+      { cls: '', label: ['01 CANAL', 'API OFICIAL META'], title: 'Consulta entrante fuera de horario (8:42 p. m.)', code: 'cliente: "¿Tienen valoración mañana en la tarde?"' },
+      { cls: '', label: ['02 MOTOR', 'AGENDA EN VIVO'], title: 'Consulta de disponibilidad real y pase a humano', code: 'slots: ["15:00", "16:30"] · trigger_humano: ["asesor","queja"]' },
+      { cls: 'verified', label: ['03 RESERVA', 'GOOGLE CALENDAR'], title: 'Cita confirmada + recordatorio automático 3 h antes', code: 'event_status: "confirmed" · ley_1581: "consentimiento_ok"' }
+    ]
+  };
+
+  const specView = document.getElementById('spec-view');
+  function renderSpec(key) {
+    specView.innerHTML = SPECS[key].map((s) => `
+      <div class="spec-stage ${s.cls}">
+        <div class="spec-label"><span>${s.label[0]}</span><span>${s.label[1]}</span></div>
+        <strong>${s.title}</strong>
+        <code>${s.code}</code>
+      </div>
+    `).join('');
+  }
+  document.querySelectorAll('.spec-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.spec-tab').forEach((b) => b.setAttribute('aria-selected', 'false'));
+      btn.setAttribute('aria-selected', 'true');
+      renderSpec(btn.dataset.tab);
+    });
+  });
+  renderSpec('erp');
+
   const hoursInput = document.getElementById('hours-week');
   const ticketInput = document.getElementById('ticket-cop');
   const hoursVal = document.getElementById('hours-val');
@@ -1064,8 +907,7 @@
     const ticket = Number(ticketInput.value);
     hoursVal.textContent = hrs + ' h / sem';
     ticketVal.textContent = fmtCOP(ticket);
-    const monthly = (hrs * 4 * 35000) + (3 * ticket);
-    roiOutput.textContent = fmtCOP(monthly);
+    roiOutput.textContent = fmtCOP((hrs * 4 * 35000) + (3 * ticket));
   }
   hoursInput.addEventListener('input', updateROI);
   ticketInput.addEventListener('input', updateROI);
@@ -1073,9 +915,7 @@
 
   const topicSelect = document.getElementById('f-topic');
   document.querySelectorAll('[data-topic]').forEach((el) => {
-    el.addEventListener('click', () => {
-      topicSelect.value = el.getAttribute('data-topic');
-    });
+    el.addEventListener('click', () => { topicSelect.value = el.getAttribute('data-topic'); });
   });
 
   document.getElementById('lead-form').addEventListener('submit', (e) => {
@@ -1084,12 +924,7 @@
     const topic = topicSelect.value;
     const msg = document.getElementById('f-msg').value.trim();
     const subject = encodeURIComponent('Diagnóstico Tensor Solutions: ' + topic);
-    const body = encodeURIComponent(
-      'Hola equipo de Tensor Solutions,\n\n' +
-      'Nombre / Empresa: ' + name + '\n' +
-      'Interés principal: ' + topic + '\n' +
-      'Contexto actual: ' + (msg || 'Por definir en llamada') + '\n'
-    );
+    const body = encodeURIComponent('Hola equipo de Tensor Solutions,\n\nNombre / Empresa: ' + name + '\nInterés: ' + topic + '\nContexto: ' + (msg || 'Por definir') + '\n');
     window.location.href = 'mailto:tensorsolutionssas@gmail.com?subject=' + subject + '&body=' + body;
   });
 
