@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tensor Solutions — Agentes de WhatsApp con IA para empresas en Colombia</title>
+  <meta name="description" content="Atiende WhatsApp en segundos, las 24 horas, agenda citas y califica clientes automáticamente para clínicas, inmobiliarias y talleres en Colombia.">
+  <link rel="canonical" href="https://besttensor.tech/">
+  <meta property="og:title" content="Tensor Solutions — Agentes de WhatsApp con IA en Colombia">
+  <meta property="og:description" content="Atiende WhatsApp en segundos, 24/7, agenda citas en tu calendario y califica interesados automáticamente sobre la API oficial de Meta.">
+  <meta property="og:url" content="https://besttensor.tech/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="assets/icon-color.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #1F3A93;
+      --teal: #2DD4BF;
+      --teal-dk: #1B9AAA;
+      --night: #0B1430;
+      --line: #D5DCE8;
+      --white: #FFFFFF;
+      --bg-soft: #F6F8FC;
+      --text: #101A38;
+      --muted: #4A5878;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    .brand-link img {
+      height: 40px;
+      width: auto;
+      display: block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .nav-links a:hover { color: var(--blue); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(31, 58, 147, 0.22);
+    }
+    .btn-primary:hover { background: #182E76; transform: translateY(-1px); }
+    .btn-accent {
+      background: var(--teal);
+      color: var(--night);
+      box-shadow: 0 8px 20px rgba(45, 212, 191, 0.28);
+    }
+    .btn-accent:hover { background: #22C3AE; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(213, 220, 232, 0.45);
+    }
+    .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(155deg, var(--night) 0%, #132252 65%, #1A2F73 100%);
+      color: var(--white);
+      padding: 84px 0 72px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(30px, 4.3vw, 48px);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+    h1 span { color: var(--teal); }
+    .hero p.lead {
+      font-size: 17px;
+      color: #D5DCE8;
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(213, 220, 232, 0.18);
+      font-size: 13px;
+      color: #D5DCE8;
+      font-weight: 500;
+    }
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--teal);
+      flex-shrink: 0;
+    }
+    /* Hero Chat Mockup */
+    .chat-card {
+      background: #0F1B40;
+      border: 1px solid rgba(213, 220, 232, 0.18);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 24px 48px rgba(4, 9, 24, 0.45);
+    }
+    .chat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(213, 220, 232, 0.12);
+      font-size: 13px;
+    }
+    .chat-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .badge-247 {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--night);
+      background: var(--teal);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .msg {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 10px;
+      max-width: 90%;
+    }
+    .msg-in {
+      background: #1B2B5E;
+      color: #F0F4FC;
+      border-bottom-left-radius: 4px;
+    }
+    .msg-out {
+      background: #134E4A;
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      color: #F0FDFA;
+      margin-left: auto;
+      border-bottom-right-radius: 4px;
+    }
+    .msg-meta {
+      display: block;
+      font-size: 11px;
+      opacity: 0.75;
+      margin-top: 5px;
+    }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    .bg-soft { background: var(--bg-soft); }
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 44px;
+    }
+    .section-tag {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal-dk);
+      margin-bottom: 8px;
+      display: block;
+    }
+    h2 {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      color: var(--night);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+    .section-head p { color: var(--muted); font-size: 15px; }
+
+    /* Sector Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h3 {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .card ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    .card li {
+      position: relative;
+      padding-left: 20px;
+    }
+    .card li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--teal-dk);
+      font-weight: 800;
+    }
+
+    /* ROI Calculator */
+    .roi-box {
+      background: var(--night);
+      color: var(--white);
+      border-radius: 18px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .roi-box h2 { color: var(--white); }
+    .roi-box p { color: #D5DCE8; font-size: 14.5px; }
+    .roi-controls {
+      display: grid;
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #D5DCE8;
+    }
+    .field input[type="range"] {
+      width: 100%;
+      accent-color: var(--teal);
+      cursor: pointer;
+    }
+    .roi-result {
+      background: #132252;
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      border-radius: 14px;
+      padding: 28px;
+      text-align: center;
+    }
+    .roi-result span.label {
+      display: block;
+      font-size: 13px;
+      color: #D5DCE8;
+      margin-bottom: 8px;
+    }
+    .roi-amount {
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 800;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+    .roi-note {
+      font-size: 12.5px;
+      color: #B8C4DF;
+      margin-bottom: 18px;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    .price-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .price-card.featured {
+      border: 2px solid var(--blue);
+      box-shadow: 0 14px 34px rgba(31, 58, 147, 0.10);
+    }
+    .price-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blue);
+      background: #EBF0FF;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .price-value {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--night);
+      margin: 10px 0 4px;
+    }
+    .price-sub {
+      font-size: 13px;
+      color: var(--teal-dk);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .price-card ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 26px;
+      font-size: 14px;
+    }
+    .price-card li {
+      position: relative;
+      padding-left: 22px;
+    }
+    .price-card li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--teal-dk);
+      font-weight: 800;
+    }
+
+    /* Footer CTA */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--night) 100%);
+      color: var(--white);
+      border-radius: 18px;
+      padding: 48px 40px;
+      text-align: center;
+    }
+    .cta-banner h2 { color: var(--white); margin-bottom: 12px; }
+    .cta-banner p { color: #D5DCE8; max-width: 580px; margin: 0 auto 24px; }
+    footer {
+      background: var(--night);
+      color: #B8C4DF;
+      padding: 42px 0;
+      font-size: 13px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .footer-inner img { height: 34px; width: auto; }
+
+    .hero-micro {
+      font-size: 12.5px;
+      color: #B8C4DF;
+      margin: -14px 0 26px;
+    }
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .faq-item {
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .faq-item h4 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--night);
+      margin-bottom: 6px;
+    }
+    .faq-item p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3, .roi-box, .pricing-grid, .faq-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { display: none; }
+      .hero { padding: 56px 0; }
+      section { padding: 52px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand-link" href="#inicio" aria-label="Tensor Solutions">
+      <img src="assets/logo-horizontal-color.svg" alt="Tensor Solutions">
+    </a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#sectores">Soluciones</a>
+      <a href="#calculadora">Calculadora ROI</a>
+      <a href="#precios">Planes</a>
+    </nav>
+    <a class="btn btn-primary" href="mailto:tensorsolutionssas@gmail.com?subject=DEMO%20Tensor%20Solutions">Ver demo gratis</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Agentes de WhatsApp para pymes · Colombia</span>
+        <h1>Atiende WhatsApp en segundos, <span>24/7</span>, y deja de perder citas y clientes</h1>
+        <p class="lead">
+          Implementamos tu agente de IA llave en mano sobre la API oficial de WhatsApp Business para clínicas, inmobiliarias y talleres. Responde al instante, agenda en tu calendario y pasa a recepción cuando el caso lo pide.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="mailto:tensorsolutionssas@gmail.com?subject=DEMO%20Tensor%20Solutions">Pedir mi demo de 3 min</a>
+          <a class="btn btn-outline" href="#calculadora">Calcular retorno</a>
+        </div>
+        <p class="hero-micro">Demo armada con tu flujo en 48 h · Sin compromiso ni pago por adelantado</p>
+        <div class="trust-strip">
+          <span class="trust-item"><span class="dot"></span> API Oficial de Meta</span>
+          <span class="trust-item"><span class="dot"></span> Cumplimiento Ley 1581</span>
+          <span class="trust-item"><span class="dot"></span> Implementación llave en mano en Colombia</span>
+        </div>
+      </div>
+
+      <div class="chat-card" aria-label="Ejemplo de conversación automatizada">
+        <div class="chat-head">
+          <span class="chat-status"><span class="dot"></span> Agente Tensor · WhatsApp</span>
+          <span class="badge-247">Respuesta en 4 seg</span>
+        </div>
+        <div class="msg msg-in">
+          Hola, quiero saber precios de valoración y si tienen cita mañana en la tarde.
+          <span class="msg-meta">Cliente · 8:42 p. m.</span>
+        </div>
+        <div class="msg msg-out">
+          ¡Hola! Con gusto. Tenemos disponibilidad mañana a las 3:00 p. m. o 4:30 p. m. ¿Cuál horario prefieres para reservarte?
+          <span class="msg-meta">Agente IA · 8:42 p. m. · Cita agendada en Google Calendar</span>
+        </div>
+        <div class="msg msg-out">
+          Te enviaremos un recordatorio automático 3 horas antes. Si deseas hablar con recepción, escribe "Asesor".
+          <span class="msg-meta">Pase a humano disponible</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sectores">
+    <div class="container">
+      <div class="section-head">
+        <h2>Conectado a tu agenda y CRM en producción</h2>
+        <p>Cada implementación se entrena con tus servicios, tarifas y reglas reales, con transferencia inmediata a una persona de tu equipo cuando el cliente lo solicita.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div>
+            <h3>Clínicas y Consultorios</h3>
+            <p>Odontología, estética y fisioterapia con menos ausentismo y recepción libre.</p>
+            <ul>
+              <li>Agendamiento conectado a tu calendario en tiempo real</li>
+              <li>Recordatorios automáticos de cita para reducir no-shows</li>
+              <li>Respuestas claras sobre ubicación, preparación y precios base</li>
+              <li>Manejo responsable bajo Ley 1581 de Habeas Data</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Inmobiliarias</h3>
+            <p>Califica cada prospecto antes de pasarlo a tus asesores comerciales.</p>
+            <ul>
+              <li>Filtro automático de presupuesto, zona y arriendo/venta</li>
+              <li>Envío instantáneo de fichas técnicas y ubicaciones</li>
+              <li>Agendamiento de visitas y registro en CRM centralizado</li>
+              <li>Evita perder contactos en celulares personales</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Talleres y Servicios</h3>
+            <p>Toma citas y cotizaciones mientras tu equipo trabaja en patio.</p>
+            <ul>
+              <li>Captura placa, modelo, kilometraje y falla en 1 minuto</li>
+              <li>Asignación de cupos de revisión y recordatorios</li>
+              <li>Notificación automática cuando el vehículo está listo</li>
+              <li>Respuestas 24/7 sin perder clientes fuera de horario</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculadora" class="bg-soft">
+    <div class="container">
+      <div class="roi-box">
+        <div>
+          <h2>¿Cuánto dinero se te escapa por responder tarde en WhatsApp?</h2>
+          <p>Ajusta las dos barras según tu negocio y estima cuánto puedes recuperar al mes respondiendo al instante.</p>
+
+          <div class="roi-controls">
+            <div class="field">
+              <label for="leads-week">
+                <span>Consultas sin responder o perdidas por semana</span>
+                <strong id="leads-val">10 consultas</strong>
+              </label>
+              <input id="leads-week" type="range" min="2" max="50" value="10">
+            </div>
+
+            <div class="field">
+              <label for="ticket-cop">
+                <span>Valor promedio de un cliente / servicio (COP)</span>
+                <strong id="ticket-val">$180.000 COP</strong>
+              </label>
+              <input id="ticket-cop" type="range" min="50000" max="1500000" step="10000" value="180000">
+            </div>
+          </div>
+        </div>
+
+        <div class="roi-result">
+          <span class="label">Ingreso mensual recuperable estimado (asumiendo 35% de conversión)</span>
+          <div class="roi-amount" id="roi-output">$2.520.000 COP</div>
+          <p class="roi-note">Cálculo referencial: consultas/semana × 4 semanas × 35% cierre × ticket promedio.</p>
+          <a class="btn btn-accent" href="mailto:tensorsolutionssas@gmail.com?subject=DEMO%20Tensor%20Solutions">Quiero probar la demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="precios">
+    <div class="container">
+      <div class="section-head">
+        <h2>Implementación rápida y mensualidad fija en COP</h2>
+        <p>Incluye montaje sobre la API oficial de Meta y usuarios ilimitados para tu equipo. Entrega garantizada funcionando en 7 días hábiles.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card">
+          <div>
+            <span class="price-tag">Plan Esencial</span>
+            <h3>Agente de Atención y Citas</h3>
+            <div class="price-value">$850.000 COP</div>
+            <div class="price-sub">Implementación única + $290.000 COP / mes</div>
+            <ul>
+              <li>Agente entrenado con tu catálogo, precios y preguntas frecuentes</li>
+              <li>Conexión con Google Calendar o tu agenda de citas</li>
+              <li>Recordatorios automáticos de confirmación</li>
+              <li>Pase limpio a recepción o asesor humano</li>
+              <li>Monitoreo mensual y ajustes de flujos</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="mailto:tensorsolutionssas@gmail.com?subject=DEMO%20Plan%20Esencial">Empezar con Plan Esencial</a>
+        </article>
+
+        <article class="price-card featured">
+          <div>
+            <span class="price-tag">Plan Crecimiento · Recomendado</span>
+            <h3>Agente + CRM y Calificación Avanzada</h3>
+            <div class="price-value">$1.800.000 COP</div>
+            <div class="price-sub">Implementación única + $590.000 COP / mes</div>
+            <ul>
+              <li>Todo lo del Plan Esencial incluido</li>
+              <li>Filtro automático de leads (presupuesto, zona, especialidad o servicio)</li>
+              <li>Integración con CRM, hojas de cálculo y notificaciones por WhatsApp/Slack</li>
+              <li>Seguimiento automático a cotizaciones sin respuesta</li>
+              <li>Soporte prioritario e iteración mensual continua</li>
+            </ul>
+          </div>
+          <a class="btn btn-accent" href="mailto:tensorsolutionssas@gmail.com?subject=DEMO%20Plan%20Crecimiento">Empezar con Plan Crecimiento</a>
+        </article>
+      </div>
+
+      <div class="faq-grid" aria-label="Preguntas frecuentes">
+        <div class="faq-item">
+          <h4>¿Pueden bloquear mi número de WhatsApp?</h4>
+          <p>Trabajamos sobre la API oficial de WhatsApp Business (Meta), nunca con bots piratas por código QR ni sesiones no autorizadas.</p>
+        </div>
+        <div class="faq-item">
+          <h4>¿Qué pasa si un cliente pide hablar con alguien?</h4>
+          <p>El agente detecta palabras clave o frustración, detiene las respuestas automáticas en ese chat y notifica a tu equipo para que tome el control.</p>
+        </div>
+        <div class="faq-item">
+          <h4>¿Cuánto tarda y qué garantía tengo?</h4>
+          <p>Entregamos el primer flujo operando en máximo 7 días hábiles. Si en los primeros 14 días no funciona según lo acordado, ajustamos sin costo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 12px;">
+    <div class="container">
+      <div class="cta-banner">
+        <h2>Mira cómo atendería tu propio WhatsApp en 3 minutos</h2>
+        <p>Escríbenos con el nombre de tu negocio y te enviamos una demostración práctica sin compromiso.</p>
+        <a class="btn btn-accent" href="mailto:tensorsolutionssas@gmail.com?subject=DEMO%20Tensor%20Solutions">Pedir demo ahora</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <img src="assets/logo-horizontal-dark.svg" alt="Tensor Solutions">
+    </div>
+    <div>
+      Tensor Solutions S.A.S. · Colombia · Política de tratamiento de datos Ley 1581 de 2012 · <a href="mailto:tensorsolutionssas@gmail.com" style="color: #2DD4BF; text-decoration: none;">tensorsolutionssas@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const leadsInput = document.getElementById('leads-week');
+  const ticketInput = document.getElementById('ticket-cop');
+  const leadsVal = document.getElementById('leads-val');
+  const ticketVal = document.getElementById('ticket-val');
+  const roiOutput = document.getElementById('roi-output');
+
+  const fmtCOP = (n) => '$' + Math.round(n).toLocaleString('es-CO') + ' COP';
+
+  function updateROI() {
+    const leads = Number(leadsInput.value);
+    const ticket = Number(ticketInput.value);
+    leadsVal.textContent = leads + ' consultas';
+    ticketVal.textContent = fmtCOP(ticket);
+    const monthly = leads * 4 * 0.35 * ticket;
+    roiOutput.textContent = fmtCOP(monthly);
+  }
+  leadsInput.addEventListener('input', updateROI);
+  ticketInput.addEventListener('input', updateROI);
+  updateROI();
+</script>
+</body>
+</html>

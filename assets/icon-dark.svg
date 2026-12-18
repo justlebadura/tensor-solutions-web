@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 400 400"
+   width="400"
+   height="400"
+   version="1.1"
+   id="svg10"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs10" />
+  <rect
+     width="400"
+     height="400"
+     fill="#0B1430"
+     id="rect1" />
+  <rect
+     x="74"
+     y="74"
+     width="72"
+     height="72"
+     rx="6"
+     fill="#FFFFFF"
+     id="rect2" />
+  <rect
+     x="164"
+     y="74"
+     width="72"
+     height="72"
+     rx="6"
+     fill="#FFFFFF"
+     id="rect3" />
+  <rect
+     x="254"
+     y="74"
+     width="72"
+     height="72"
+     rx="6"
+     fill="#2DD4BF"
+     id="rect4" />
+  <rect
+     x="76"
+     y="166"
+     width="68"
+     height="68"
+     rx="6"
+     fill="none"
+     stroke="#3A4A7A"
+     stroke-width="4"
+     id="rect5" />
+  <rect
+     x="164"
+     y="164"
+     width="72"
+     height="72"
+     rx="6"
+     fill="#FFFFFF"
+     id="rect6" />
+  <rect
+     x="256"
+     y="166"
+     width="68"
+     height="68"
+     rx="6"
+     fill="none"
+     stroke="#3A4A7A"
+     stroke-width="4"
+     id="rect7" />
+  <rect
+     x="76"
+     y="256"
+     width="68"
+     height="68"
+     rx="6"
+     fill="none"
+     stroke="#3A4A7A"
+     stroke-width="4"
+     id="rect8" />
+  <rect
+     x="164"
+     y="254"
+     width="72"
+     height="72"
+     rx="6"
+     fill="#FFFFFF"
+     id="rect9" />
+  <rect
+     x="256"
+     y="256"
+     width="68"
+     height="68"
+     rx="6"
+     fill="none"
+     stroke="#3A4A7A"
+     stroke-width="4"
+     id="rect10" />
+</svg>
