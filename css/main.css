@@ -217,6 +217,10 @@ h1 span { color: var(--emerald-action); }
   padding: 14px 16px;
   background: var(--bg-paper);
 }
+.spec-stage.before {
+  background: var(--bg-paper);
+  border-color: var(--rule);
+}
 .spec-stage.verified {
   background: var(--emerald-tint);
   border-color: var(--emerald-action);
@@ -228,25 +232,29 @@ h1 span { color: var(--emerald-action); }
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   font-weight: 600;
-  color: var(--emerald-action);
+  color: var(--slate);
   margin-bottom: 6px;
 }
+.spec-stage.verified .spec-label { color: var(--emerald-action); }
 .spec-stage strong {
   display: block;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-base);
   color: var(--ink);
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
-.spec-stage code, .spec-stage p {
-  font-size: var(--fs-xs);
+.spec-stage p {
+  font-size: var(--fs-sm);
   line-height: 1.5;
   color: var(--ink-muted);
 }
-.spec-stage code {
-  display: block;
+.spec-impact {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
   font-family: var(--font-mono);
-  color: var(--ink);
-  word-break: break-word;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--emerald-action);
 }
 
 /* Sections */
