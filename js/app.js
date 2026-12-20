@@ -153,4 +153,13 @@
       }
     });
   }
+
+  // 6. Register offline PWA Service Worker on HTTPS / localhost
+  const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || isLocal)) {
+    const swUrl = lang === 'en' ? '../sw.js' : './sw.js';
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register(swUrl).catch(() => {});
+    });
+  }
 })();
