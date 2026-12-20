@@ -5,7 +5,7 @@ Si aún no has iniciado sesión en GitHub CLI en esta máquina:
 
 ```bash
 gh auth login
-cd ~/tensor-solutions/web
+cd ~/tensor-marketing/web
 gh repo create tensor-solutions-web --public --source=. --remote=origin --push
 gh api -X POST repos/:owner/tensor-solutions-web/pages -f build_type=legacy -f 'source[branch]=main' -f 'source[path]=/'
 ```

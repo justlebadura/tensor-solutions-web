@@ -6,507 +6,30 @@
   <title>Tensor Solutions — Ingeniería de IA y Automatización Operativa en Colombia</title>
   <meta name="description" content="Automatiza facturas PDF/XML hacia Siigo, Alegra o ERP, reactiva cartera y cotizaciones dormidas y opera canales oficiales en WhatsApp. Entrega en 7 días hábiles.">
   <link rel="canonical" href="https://besttensor.tech/">
+  <link rel="alternate" hreflang="es-CO" href="https://besttensor.tech/">
+  <link rel="alternate" hreflang="en" href="https://besttensor.tech/en/">
+  <link rel="alternate" hreflang="x-default" href="https://besttensor.tech/">
   <meta property="og:title" content="Tensor Solutions — Ingeniería de IA y Automatización Operativa en Colombia">
   <meta property="og:description" content="Automatiza facturas PDF/XML hacia tu ERP, reactiva cartera inactiva y opera agentes comerciales sobre API oficial.">
   <meta property="og:url" content="https://besttensor.tech/">
   <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://besttensor.tech/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://besttensor.tech/assets/og-card.png">
   <link rel="icon" type="image/svg+xml" href="assets/icon-color.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-paper: #F4F5F7;
-      --bg-surface: #FFFFFF;
-      --bg-ink: #090B0E;
-      --ink: #090B0E;
-      --ink-muted: #475569;
-      --rule: #CBD5E1;
-      --cobalt: #007A5B;
-      --cobalt-hover: #006149;
-      --teal: #007A5B;
-      --teal-tint: #ECFDF5;
-      --teal-bright: #00E0A8;
-      --fs-xs: 0.875rem;
-      --fs-sm: 0.9375rem;
-      --fs-base: 1rem;
-      --fs-lg: 1.25rem;
-      --fs-xl: clamp(1.5rem, 2.8vw, 2.125rem);
-      --fs-2xl: clamp(2rem, 4.1vw, 3.125rem);
-      --radius: 8px;
-      --font-sans: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; overflow-x: hidden; font-size: 16px; }
-    body {
-      font-family: var(--font-sans);
-      font-size: var(--fs-base);
-      line-height: 1.6;
-      color: var(--ink);
-      background: var(--bg-paper);
-      overflow-x: hidden;
-    }
-    ::selection { background: var(--cobalt); color: var(--bg-surface); }
-    :focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
-    }
-    .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 24px; }
-    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: var(--bg-paper);
-      border-bottom: 1px solid var(--rule);
-    }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 74px;
-      gap: 16px;
-    }
-    .brand-link { display: inline-flex; align-items: center; text-decoration: none; flex-shrink: 0; }
-    .brand-link img { height: 32px; width: auto; display: block; }
-    .nav-links { display: flex; align-items: center; gap: 28px; }
-    .nav-links a {
-      text-decoration: none;
-      color: var(--ink);
-      font-weight: 600;
-      font-size: var(--fs-sm);
-      white-space: nowrap;
-    }
-    .nav-links a:hover { color: var(--cobalt); text-decoration: underline; text-underline-offset: 4px; }
-    .nav-right { display: flex; align-items: center; gap: 12px; }
-    .lang-switch {
-      display: inline-flex;
-      align-items: center;
-      border: 1px solid var(--rule);
-      border-radius: var(--radius);
-      background: var(--bg-surface);
-      overflow: hidden;
-      font-size: var(--fs-xs);
-      font-weight: 700;
-    }
-    .lang-switch span, .lang-switch a {
-      padding: 10px 12px;
-      text-decoration: none;
-      line-height: 1.4;
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-    }
-    .lang-switch span.active { background: var(--ink); color: var(--bg-surface); }
-    .lang-switch a { color: var(--ink-muted); }
-    .lang-switch a:hover { color: var(--cobalt); }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 46px;
-      padding: 12px 22px;
-      border-radius: var(--radius);
-      font-family: var(--font-sans);
-      font-weight: 700;
-      font-size: var(--fs-sm);
-      line-height: 1.35;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-    .btn-primary { background: var(--cobalt); color: var(--bg-surface); }
-    .btn-primary:hover { background: var(--cobalt-hover); }
-    .btn-secondary { background: var(--bg-surface); color: var(--ink); border-color: var(--rule); }
-    .btn-secondary:hover { border-color: var(--ink); }
-    .text-link {
-      font-weight: 700;
-      font-size: var(--fs-sm);
-      color: var(--cobalt);
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      padding: 8px 4px;
-    }
-
-    .mobile-strip {
-      display: none;
-      border-top: 1px solid var(--rule);
-      background: var(--bg-surface);
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .mobile-strip::-webkit-scrollbar { display: none; }
-    .mobile-strip-inner { display: flex; gap: 16px; padding: 10px 18px; width: max-content; }
-    .mobile-strip a {
-      text-decoration: none;
-      font-size: var(--fs-xs);
-      font-weight: 600;
-      color: var(--ink);
-      padding: 6px 2px;
-      white-space: nowrap;
-    }
-
-    /* Hero */
-    .hero { padding: 64px 0 72px; border-bottom: 1px solid var(--rule); }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 44px;
-      align-items: start;
-    }
-    h1 {
-      font-size: var(--fs-2xl);
-      line-height: 1.12;
-      font-weight: 800;
-      color: var(--ink);
-      margin-bottom: 20px;
-      letter-spacing: -0.01em;
-    }
-    h1 span { color: var(--cobalt); }
-    .hero p.lead {
-      font-size: var(--fs-lg);
-      line-height: 1.5;
-      color: var(--ink-muted);
-      margin-bottom: 28px;
-      max-width: 58ch;
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 22px; }
-    .sla-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 24px;
-      padding-top: 18px;
-      border-top: 1px solid var(--rule);
-      font-family: var(--font-mono);
-      font-size: var(--fs-xs);
-      line-height: 1.4;
-      color: var(--ink-muted);
-    }
-
-    /* Interactive Spec Panel (Visual Guide #1) */
-    .spec-panel {
-      background: var(--bg-surface);
-      border: 1px solid var(--rule);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-    .spec-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-bottom: 1px solid var(--rule);
-      background: var(--bg-paper);
-    }
-    .spec-tab {
-      border: none;
-      border-right: 1px solid var(--rule);
-      background: transparent;
-      padding: 14px 12px;
-      min-height: 48px;
-      font-family: var(--font-sans);
-      font-size: var(--fs-xs);
-      font-weight: 700;
-      line-height: 1.35;
-      color: var(--ink-muted);
-      cursor: pointer;
-      text-align: left;
-    }
-    .spec-tab:last-child { border-right: none; }
-    .spec-tab[aria-selected="true"] {
-      background: var(--bg-surface);
-      color: var(--cobalt);
-      box-shadow: inset 0 -2px 0 var(--cobalt);
-    }
-    .spec-body { padding: 24px; display: grid; gap: 16px; }
-    .spec-stage {
-      border: 1px solid var(--rule);
-      border-radius: 6px;
-      padding: 14px 16px;
-      background: var(--bg-paper);
-    }
-    .spec-stage.verified {
-      background: var(--teal-tint);
-      border-color: var(--teal);
-    }
-    .spec-label {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      font-family: var(--font-mono);
-      font-size: var(--fs-xs);
-      font-weight: 600;
-      color: var(--teal);
-      margin-bottom: 6px;
-    }
-    .spec-stage strong {
-      display: block;
-      font-size: var(--fs-sm);
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-    .spec-stage code, .spec-stage p {
-      font-size: var(--fs-xs);
-      line-height: 1.5;
-      color: var(--ink-muted);
-    }
-    .spec-stage code {
-      display: block;
-      font-family: var(--font-mono);
-      color: var(--ink);
-      word-break: break-word;
-    }
-
-    /* Sections */
-    section { padding: 72px 0; border-bottom: 1px solid var(--rule); }
-    .surface-white { background: var(--bg-surface); }
-    .section-head { max-width: 68ch; margin-bottom: 40px; }
-    h2 {
-      font-size: var(--fs-xl);
-      line-height: 1.2;
-      font-weight: 800;
-      color: var(--ink);
-      margin-bottom: 12px;
-      letter-spacing: -0.01em;
-    }
-    .section-head p { font-size: var(--fs-base); color: var(--ink-muted); }
-
-    /* Editorial Index Rows (Visual Guide #2 — anti-3-card-slop) */
-    .index-list { border-top: 1px solid var(--ink); }
-    .index-row {
-      display: grid;
-      grid-template-columns: 0.9fr 1.25fr 0.65fr;
-      gap: 28px;
-      padding: 28px 0;
-      border-bottom: 1px solid var(--rule);
-      align-items: start;
-    }
-    .index-left h3 { font-size: var(--fs-lg); font-weight: 800; color: var(--ink); margin-bottom: 6px; }
-    .index-tag {
-      font-family: var(--font-mono);
-      font-size: var(--fs-xs);
-      color: var(--teal);
-      font-weight: 600;
-    }
-    .index-mid p { font-size: var(--fs-sm); color: var(--ink-muted); margin-bottom: 12px; }
-    .index-mid ul { list-style: none; display: grid; gap: 6px; font-size: var(--fs-sm); }
-    .index-mid li { position: relative; padding-left: 18px; }
-    .index-mid li::before { content: "→"; position: absolute; left: 0; color: var(--cobalt); font-weight: 700; }
-    .index-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; text-align: right; }
-    .index-price { font-family: var(--font-mono); font-size: var(--fs-sm); font-weight: 600; color: var(--ink); }
-
-    /* Comparison Ledger */
-    .ledger {
-      background: var(--bg-surface);
-      border: 1px solid var(--rule);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-    .ledger-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1.15fr;
-      border-bottom: 1px solid var(--rule);
-    }
-    .ledger-row:last-child { border-bottom: none; }
-    .ledger-head { background: var(--bg-ink); color: var(--bg-surface); font-weight: 700; }
-    .ledger-cell { padding: 16px 20px; font-size: var(--fs-xs); line-height: 1.5; }
-    .ledger-cell.col-key { font-weight: 700; color: var(--ink); background: var(--bg-paper); }
-    .ledger-head .ledger-cell.col-key { background: var(--bg-ink); color: var(--bg-surface); }
-    .ledger-cell.col-good { background: var(--teal-tint); font-weight: 600; color: var(--ink); }
-    .ledger-head .ledger-cell.col-good { background: var(--cobalt); color: var(--bg-surface); }
-
-    /* Timeline */
-    .timeline {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 2px solid var(--cobalt);
-    }
-    .t-step {
-      padding: 24px 24px 24px 0;
-      border-right: 1px solid var(--rule);
-      padding-left: 24px;
-    }
-    .t-step:first-child { padding-left: 0; }
-    .t-step:last-child { border-right: none; }
-    .t-meta {
-      font-family: var(--font-mono);
-      font-size: var(--fs-xs);
-      font-weight: 600;
-      color: var(--cobalt);
-      margin-bottom: 10px;
-    }
-    .t-step h3 { font-size: var(--fs-lg); font-weight: 700; margin-bottom: 8px; }
-    .t-step p { font-size: var(--fs-sm); color: var(--ink-muted); }
-
-    /* ROI Module */
-    .roi-panel {
-      background: var(--bg-surface);
-      border: 1px solid var(--rule);
-      border-radius: var(--radius);
-      padding: 36px;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 36px;
-      align-items: center;
-    }
-    .roi-controls { display: grid; gap: 20px; margin-top: 22px; }
-    .field label {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: var(--fs-xs);
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .field input[type="range"] { width: 100%; height: 10px; accent-color: var(--cobalt); cursor: pointer; }
-    .roi-output-box {
-      background: var(--bg-paper);
-      border: 1px solid var(--rule);
-      border-radius: var(--radius);
-      padding: 28px;
-    }
-    .roi-kicker {
-      font-family: var(--font-mono);
-      font-size: var(--fs-xs);
-      color: var(--teal);
-      font-weight: 600;
-      display: block;
-    }
-    .roi-amount {
-      font-family: var(--font-mono);
-      font-size: clamp(1.625rem, 3vw, 2.25rem);
-      font-weight: 700;
-      color: var(--cobalt);
-      margin: 10px 0;
-    }
-    .roi-note { font-size: var(--fs-xs); color: var(--ink-muted); margin-bottom: 20px; }
-
-    /* Pricing Architectural Grid */
-    .pricing-ledger {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border: 1px solid var(--rule);
-      border-radius: var(--radius);
-      overflow: hidden;
-      background: var(--bg-surface);
-    }
-    .p-col {
-      padding: 30px 26px;
-      border-right: 1px solid var(--rule);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .p-col:last-child { border-right: none; }
-    .p-col.featured { background: var(--cobalt); color: var(--bg-surface); }
-    .p-tag {
-      font-family: var(--font-mono);
-      font-size: var(--fs-xs);
-      font-weight: 600;
-      color: var(--teal);
-      margin-bottom: 8px;
-      display: block;
-    }
-    .p-col.featured .p-tag { color: var(--teal-bright); }
-    .p-col h3 { font-size: var(--fs-lg); font-weight: 800; margin-bottom: 12px; }
-    .p-price { font-family: var(--font-mono); font-size: 1.625rem; font-weight: 700; margin-bottom: 4px; }
-    .p-sub { font-size: var(--fs-xs); font-weight: 600; color: var(--ink-muted); margin-bottom: 18px; }
-    .p-col.featured .p-sub { color: #CBD5E1; }
-    .p-col ul { list-style: none; display: grid; gap: 10px; font-size: var(--fs-xs); line-height: 1.5; }
-    .p-col li { position: relative; padding-left: 18px; }
-    .p-col li::before { content: "✓"; position: absolute; left: 0; color: var(--teal); font-weight: 800; }
-    .p-col.featured li::before { color: var(--teal-bright); }
-    .p-col.featured .btn { background: var(--bg-surface); color: var(--cobalt); }
-    .p-col.featured .btn:hover { background: var(--bg-paper); }
-
-    /* FAQ + Contact */
-    .faq-list { border-top: 1px solid var(--rule); margin-top: 40px; }
-    .faq-row {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 24px;
-      padding: 20px 0;
-      border-bottom: 1px solid var(--rule);
-    }
-    .faq-row h4 { font-size: var(--fs-sm); font-weight: 700; }
-    .faq-row p { font-size: var(--fs-sm); color: var(--ink-muted); }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 40px;
-      align-items: start;
-    }
-    .contact-form {
-      background: var(--bg-surface);
-      border: 1px solid var(--rule);
-      border-radius: var(--radius);
-      padding: 28px;
-      display: grid;
-      gap: 16px;
-    }
-    .contact-form label { display: block; font-size: var(--fs-xs); font-weight: 700; margin-bottom: 6px; }
-    .contact-form input, .contact-form select, .contact-form textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 6px;
-      border: 1px solid var(--rule);
-      font-family: var(--font-sans);
-      font-size: var(--fs-sm);
-      color: var(--ink);
-      background: var(--bg-paper);
-    }
-    .form-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .form-actions .btn { flex: 1 1 auto; }
-    .direct-mail { font-size: var(--fs-xs); color: var(--ink-muted); }
-    .direct-mail a { color: var(--cobalt); font-weight: 700; }
-
-    footer { background: var(--bg-ink); color: #CBD5E1; padding: 40px 0; font-size: var(--fs-xs); }
-    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
-    .footer-inner img { height: 30px; width: auto; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
-    .footer-links a { color: var(--teal-bright); text-decoration: none; font-weight: 600; }
-
-    @media (max-width: 960px) {
-      .hero-grid, .index-row, .timeline, .roi-panel, .pricing-ledger, .faq-row, .contact-grid {
-        grid-template-columns: 1fr;
-      }
-      .index-right { align-items: flex-start; text-align: left; }
-      .ledger-row { grid-template-columns: 1fr; }
-      .ledger-head { display: none; }
-      .t-step { padding: 20px 0; border-right: none; border-bottom: 1px solid var(--rule); }
-      .t-step:last-child { border-bottom: none; }
-      .p-col { border-right: none; border-bottom: 1px solid var(--rule); }
-      .p-col:last-child { border-bottom: none; }
-    }
-    @media (max-width: 768px) {
-      .container { padding: 0 18px; }
-      .nav-links { display: none; }
-      .mobile-strip { display: block; }
-      .brand-link img { height: 26px; }
-      .nav-cta { padding: 10px 14px; }
-      .hero { padding: 36px 0 44px; }
-      .hero-actions .btn { width: 100%; }
-      section { padding: 48px 0; }
-      .roi-panel, .contact-form { padding: 22px 18px; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
+<a class="skip-link" href="#inicio">Ir al contenido principal</a>
 
 <header>
   <div class="container nav">
     <a class="brand-link" href="#inicio" aria-label="Tensor Solutions">
-      <img src="assets/logo-horizontal-color.svg" alt="Tensor Solutions">
+      <img src="assets/logo-horizontal-color.svg" alt="Tensor Solutions" width="133" height="40">
     </a>
     <nav class="nav-links" aria-label="Principal">
       <a href="#soluciones">Soluciones</a>
@@ -554,11 +77,11 @@
 
       <div class="spec-panel" aria-label="Arquitectura técnica interactiva">
         <div class="spec-tabs" role="tablist">
-          <button class="spec-tab" role="tab" aria-selected="true" data-tab="erp">01 Facturas ERP</button>
-          <button class="spec-tab" role="tab" aria-selected="false" data-tab="cartera">02 Cartera</button>
-          <button class="spec-tab" role="tab" aria-selected="false" data-tab="wa">03 WhatsApp API</button>
+          <button class="spec-tab" role="tab" aria-selected="true" aria-controls="spec-view" data-tab="erp">01 Facturas ERP</button>
+          <button class="spec-tab" role="tab" aria-selected="false" aria-controls="spec-view" tabindex="-1" data-tab="cartera">02 Cartera</button>
+          <button class="spec-tab" role="tab" aria-selected="false" aria-controls="spec-view" tabindex="-1" data-tab="wa">03 WhatsApp API</button>
         </div>
-        <div class="spec-body" id="spec-view"></div>
+        <div class="spec-body" id="spec-view" role="tabpanel"></div>
       </div>
     </div>
   </section>
@@ -807,21 +330,21 @@
     <div class="container contact-grid">
       <div>
         <h2>Solicita tu diagnóstico técnico</h2>
-        <p style="color: var(--ink-muted); margin-bottom: 18px;">Cuéntanos qué proceso quieres automatizar primero. En menos de 24 horas hábiles te enviamos una propuesta concreta o una demo aplicada a tu empresa.</p>
+        <p class="muted-copy">Cuéntanos qué proceso quieres automatizar primero. En menos de 24 horas hábiles te enviamos una propuesta concreta o una demo aplicada a tu empresa.</p>
         <div class="sla-strip">
           <span>SIN PAGO PARA COTIZAR</span>
           <span>INGENIERÍA DIRECTA EN COLOMBIA</span>
         </div>
       </div>
 
-      <form class="contact-form" id="lead-form">
+      <form class="contact-form" id="lead-form" data-lead-form>
         <div>
           <label for="f-name">Tu nombre y empresa</label>
-          <input id="f-name" type="text" placeholder="Ej. Laura Gómez · Clínica Dental Norte" required>
+          <input id="f-name" data-lead-name type="text" placeholder="Ej. Laura Gómez · Clínica Dental Norte" required>
         </div>
         <div>
           <label for="f-topic">Qué quieres resolver primero</label>
-          <select id="f-topic">
+          <select id="f-topic" data-lead-topic>
             <option value="Back-Office Documental y ERP">Back-Office Documental y ERP (PDF/XML)</option>
             <option value="Reactivación de Cartera y Leads">Reactivación de Cartera y Cotizaciones</option>
             <option value="Agentes Comerciales y WhatsApp">Agentes Comerciales sobre API Oficial</option>
@@ -832,11 +355,11 @@
         </div>
         <div>
           <label for="f-msg">Herramienta actual o volumen mensual</label>
-          <textarea id="f-msg" rows="3" placeholder="Ej. Usamos Siigo y procesamos 200 facturas al mes"></textarea>
+          <textarea id="f-msg" data-lead-msg rows="3" placeholder="Ej. Usamos Siigo y procesamos 200 facturas al mes"></textarea>
         </div>
         <div class="form-actions">
           <button class="btn btn-primary" type="submit">Enviar solicitud por correo</button>
-          <button class="btn btn-secondary" type="button" id="copy-email">Copiar correo</button>
+          <button class="btn btn-secondary" type="button" data-copy-email>Copiar correo</button>
         </div>
         <div class="direct-mail">
           O escribe directo a <a href="mailto:tensorsolutionssas@gmail.com?subject=Diagnostico%20Tensor%20Solutions">tensorsolutionssas@gmail.com</a>
@@ -848,7 +371,7 @@
 
 <footer>
   <div class="container footer-inner">
-    <img src="assets/logo-horizontal-dark.svg" alt="Tensor Solutions">
+    <img src="assets/logo-horizontal-dark.svg" alt="Tensor Solutions" width="100" height="30">
     <div class="footer-links">
       <span>Tensor Solutions S.A.S. · Colombia · Ley 1581 de 2012</span>
       <a href="en/">English (USD Sprints)</a>
@@ -857,87 +380,6 @@
   </div>
 </footer>
 
-<script>
-  const SPECS = {
-    erp: [
-      { cls: '', label: ['01 ENTRADA', 'PDF / XML DIAN'], title: 'Factura de proveedor adjunta por correo', code: 'proveedor: "Distribuidora XYZ" · total_bruto: 2.450.000' },
-      { cls: '', label: ['02 VALIDACIÓN', 'PYTHON + JSON'], title: 'Cruce aritmético y dígito de verificación', code: '{ nit: "900123456-1", iva_19: 465500, retefuente: 61250, ok: true }' },
-      { cls: 'verified', label: ['03 SALIDA ERP', 'SIIGO / ALEGRA'], title: 'Causación contable lista sin digitación manual', code: 'POST /v1/purchases -> 201 Created · Doc #FC-4821' }
-    ],
-    cartera: [
-      { cls: '', label: ['01 HISTÓRICO', 'BASE 6–12 MESES'], title: 'Cotizaciones abiertas y cartera vencida', code: 'registros_elegibles: 142 · filtro: "opt-out=false"' },
-      { cls: '', label: ['02 SECUENCIA', 'LEY 2300 BOGOTÁ'], title: 'Envío por plantilla aprobada (lun–vie 7–19 h)', code: 'estado: "enviado" · ventana_legal: "America/Bogota"' },
-      { cls: 'verified', label: ['03 ESCALAMIENTO', 'CRM + ASESOR'], title: 'Alerta al vendedor apenas responde el cliente', code: 'handoff: true · resumen_contexto -> asesor asignado' }
-    ],
-    wa: [
-      { cls: '', label: ['01 CANAL', 'API OFICIAL META'], title: 'Consulta entrante fuera de horario (8:42 p. m.)', code: 'cliente: "¿Tienen valoración mañana en la tarde?"' },
-      { cls: '', label: ['02 MOTOR', 'AGENDA EN VIVO'], title: 'Consulta de disponibilidad real y pase a humano', code: 'slots: ["15:00", "16:30"] · trigger_humano: ["asesor","queja"]' },
-      { cls: 'verified', label: ['03 RESERVA', 'GOOGLE CALENDAR'], title: 'Cita confirmada + recordatorio automático 3 h antes', code: 'event_status: "confirmed" · ley_1581: "consentimiento_ok"' }
-    ]
-  };
-
-  const specView = document.getElementById('spec-view');
-  function renderSpec(key) {
-    specView.innerHTML = SPECS[key].map((s) => `
-      <div class="spec-stage ${s.cls}">
-        <div class="spec-label"><span>${s.label[0]}</span><span>${s.label[1]}</span></div>
-        <strong>${s.title}</strong>
-        <code>${s.code}</code>
-      </div>
-    `).join('');
-  }
-  document.querySelectorAll('.spec-tab').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.spec-tab').forEach((b) => b.setAttribute('aria-selected', 'false'));
-      btn.setAttribute('aria-selected', 'true');
-      renderSpec(btn.dataset.tab);
-    });
-  });
-  renderSpec('erp');
-
-  const hoursInput = document.getElementById('hours-week');
-  const ticketInput = document.getElementById('ticket-cop');
-  const hoursVal = document.getElementById('hours-val');
-  const ticketVal = document.getElementById('ticket-val');
-  const roiOutput = document.getElementById('roi-output');
-  const fmtCOP = (n) => '$' + Math.round(n).toLocaleString('es-CO') + ' COP';
-
-  function updateROI() {
-    const hrs = Number(hoursInput.value);
-    const ticket = Number(ticketInput.value);
-    hoursVal.textContent = hrs + ' h / sem';
-    ticketVal.textContent = fmtCOP(ticket);
-    roiOutput.textContent = fmtCOP((hrs * 4 * 35000) + (3 * ticket));
-  }
-  hoursInput.addEventListener('input', updateROI);
-  ticketInput.addEventListener('input', updateROI);
-  updateROI();
-
-  const topicSelect = document.getElementById('f-topic');
-  document.querySelectorAll('[data-topic]').forEach((el) => {
-    el.addEventListener('click', () => { topicSelect.value = el.getAttribute('data-topic'); });
-  });
-
-  document.getElementById('lead-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('f-name').value.trim();
-    const topic = topicSelect.value;
-    const msg = document.getElementById('f-msg').value.trim();
-    const subject = encodeURIComponent('Diagnóstico Tensor Solutions: ' + topic);
-    const body = encodeURIComponent('Hola equipo de Tensor Solutions,\n\nNombre / Empresa: ' + name + '\nInterés: ' + topic + '\nContexto: ' + (msg || 'Por definir') + '\n');
-    window.location.href = 'mailto:tensorsolutionssas@gmail.com?subject=' + subject + '&body=' + body;
-  });
-
-  const copyBtn = document.getElementById('copy-email');
-  copyBtn.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText('tensorsolutionssas@gmail.com');
-      copyBtn.textContent = 'Correo copiado';
-      setTimeout(() => { copyBtn.textContent = 'Copiar correo'; }, 2200);
-    } catch (_) {
-      copyBtn.textContent = 'tensorsolutionssas@gmail.com';
-    }
-  });
-</script>
+<script src="js/app.js" defer></script>
 </body>
 </html>

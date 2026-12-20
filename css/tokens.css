@@ -1,0 +1,37 @@
+/* Tensor Solutions S.A.S. — Design Tokens (Spec 3.0)
+ * Fuente de verdad: DESIGN.md
+ */
+:root {
+  /* Surfaces & Ink */
+  --bg-paper: #F4F5F7;
+  --bg-surface: #FFFFFF;
+  --bg-ink: #090B0E;
+  --ink: #090B0E;
+  --ink-muted: #475569;
+  --slate: #64748B;
+  --rule: #CBD5E1;
+  --rule-dark: #28303C;
+
+  /* Quantum Emerald System (WCAG AA Verified) */
+  --emerald-action: #007A5B;
+  --emerald-hover: #006149;
+  --emerald-quantum: #00C896;
+  --emerald-bright: #00E0A8;
+  --emerald-tint: #ECFDF5;
+  --ink-on-dark-muted: #CBD5E1;
+
+  /* Type Scale (Floor >= 14px) */
+  --fs-xs: 0.875rem;
+  --fs-sm: 0.9375rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: clamp(1.5rem, 2.8vw, 2.125rem);
+  --fs-2xl: clamp(2rem, 4.1vw, 3.125rem);
+
+  /* Geometry & Families */
+  --radius: 8px;
+  --radius-sm: 6px;
+  --container-max: 1140px;
+  --font-sans: 'Montserrat', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
