@@ -26,8 +26,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css?v=5">
-  <link rel="stylesheet" href="../css/main.css?v=5">
+  <link rel="stylesheet" href="../css/tokens.css?v=6">
+  <link rel="stylesheet" href="../css/main.css?v=6">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -145,6 +145,7 @@
 <a class="skip-link" href="#top">Skip to main content</a>
 
 <header>
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
   <div class="container nav">
     <a class="brand-link" href="#top" aria-label="Tensor Solutions">
       <img src="../assets/logo-horizontal-color.svg" alt="Tensor Solutions" width="140" height="42">
@@ -174,7 +175,7 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <p class="eyebrow">AI Production Engineering · UTC-5</p>
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>AI Production Engineering · UTC-5</p>
         <h1>Ship your AI prototype to <span>paying users</span> in 7 days</h1>
         <p class="lead">
           Built a working MVP in Lovable, Cursor, or Replit? We lock down Supabase RLS, fix Stripe subscription webhooks, and stabilize fragile AI and data pipelines directly inside your Git repository.
@@ -194,6 +195,7 @@
 
       <div class="spec-panel" aria-label="Before and after sprint outcomes">
         <div class="spec-tabs" role="tablist">
+          <span class="tab-indicator" aria-hidden="true"></span>
           <button class="spec-tab" id="tab-launch" role="tab" aria-selected="true" aria-controls="panel-launch" data-tab="launch">Auth &amp; RLS</button>
           <button class="spec-tab" id="tab-billing" role="tab" aria-selected="false" aria-controls="panel-billing" tabindex="-1" data-tab="billing">Stripe Billing</button>
           <button class="spec-tab" id="tab-ai" role="tab" aria-selected="false" aria-controls="panel-ai" tabindex="-1" data-tab="ai">AI Reliability</button>
@@ -205,6 +207,7 @@
             <strong>Works in demos, breaks under real customer accounts</strong>
             <p>Missing Supabase Row Level Security, exposed API keys, brittle SQL migrations, and edits that silently break other screens.</p>
           </div>
+          <div class="spec-connector" aria-hidden="true"></div>
           <div class="spec-stage verified">
             <div class="spec-label"><span>AFTER 7 DAYS</span><span>PRODUCTION READY</span></div>
             <strong>Locked-down auth, clean schema, and verified user flows</strong>
@@ -219,6 +222,7 @@
             <strong>Stripe charges succeed while user access stays out of sync</strong>
             <p>Unverified webhooks, double credits, broken plan upgrades, and manual database edits every time a customer subscribes or cancels.</p>
           </div>
+          <div class="spec-connector" aria-hidden="true"></div>
           <div class="spec-stage verified">
             <div class="spec-label"><span>AFTER 7 DAYS</span><span>IDEMPOTENT BILLING</span></div>
             <strong>Subscriptions, upgrades, and cancellations stay in sync</strong>
@@ -233,6 +237,7 @@
             <strong>Broken JSON responses and surprise monthly token bills</strong>
             <p>Prompt-only features stall under messy inputs, hallucinate structure, and burn API credits with every retry loop.</p>
           </div>
+          <div class="spec-connector" aria-hidden="true"></div>
           <div class="spec-stage verified">
             <div class="spec-label"><span>AFTER 10–14 DAYS</span><span>CONTROLLED AI PIPELINE</span></div>
             <strong>Schema-validated outputs, automated evals, and cost ceilings</strong>
@@ -382,7 +387,7 @@
         <p>Know the exact price, deliverable checklist, and launch date upfront with zero hourly surprises or revenue-share percentages.</p>
       </div>
 
-      <div class="pricing-ledger">
+      <div class="pricing-ledger" data-reveal>
         <article class="p-col">
           <div>
             <span class="p-tag">ENTRY · 48 HOURS</span>
@@ -598,6 +603,6 @@
   </div>
 </footer>
 
-<script src="../js/app.js?v=6" defer></script>
+<script src="../js/app.js?v=7" defer></script>
 </body>
 </html>

@@ -26,8 +26,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=5">
-  <link rel="stylesheet" href="css/main.css?v=5">
+  <link rel="stylesheet" href="css/tokens.css?v=6">
+  <link rel="stylesheet" href="css/main.css?v=6">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -155,6 +155,7 @@
 <a class="skip-link" href="#inicio">Ir al contenido principal</a>
 
 <header>
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
   <div class="container nav">
     <a class="brand-link" href="#inicio" aria-label="Tensor Solutions">
       <img src="assets/logo-horizontal-color.svg" alt="Tensor Solutions" width="140" height="42">
@@ -184,7 +185,7 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <p class="eyebrow">Software operativo, apps internas y automatización IA · Colombia</p>
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Software operativo, apps internas y automatización IA · Colombia</p>
         <h1>Construimos las <span>apps y sistemas</span> que eliminan el Excel de tu operación</h1>
         <p class="lead">
           Entregamos herramientas reales conectadas a tus bancos, WhatsApp oficial y ERP (Siigo, Alegra, World Office o SAP): conciliación bancaria, cotizadores B2B, agentes con CRM, tableros financieros y portales internos con precio fijo.
@@ -204,6 +205,7 @@
 
       <div class="spec-panel" aria-label="Comparativa antes y después">
         <div class="spec-tabs" role="tablist">
+          <span class="tab-indicator" aria-hidden="true"></span>
           <button class="spec-tab" id="tab-bancos" role="tab" aria-selected="true" aria-controls="panel-bancos" data-tab="bancos">Bancos y ERP</button>
           <button class="spec-tab" id="tab-pedidos" role="tab" aria-selected="false" aria-controls="panel-pedidos" tabindex="-1" data-tab="pedidos">Cotizador B2B</button>
           <button class="spec-tab" id="tab-apps" role="tab" aria-selected="false" aria-controls="panel-apps" tabindex="-1" data-tab="apps">Apps y CRM</button>
@@ -215,6 +217,7 @@
             <strong>Pagos agrupados y pasarelas que el ERP deja sin cuadrar</strong>
             <p>Extractos de Bancolombia, Davivienda o Wompi con comisiones, 4×1000 y retenciones obligan a tu equipo a cruzar Excel línea por línea cada cierre.</p>
           </div>
+          <div class="spec-connector" aria-hidden="true"></div>
           <div class="spec-stage verified">
             <div class="spec-label"><span>CON TENSOR SOLUTIONS</span><span>PANEL FAIL-CLOSED</span></div>
             <strong>Conciliación automática con panel de aprobación en 1 clic</strong>
@@ -229,6 +232,7 @@
             <strong>Pedidos y cotizaciones en Excel o PDF tardan horas en armarse</strong>
             <p>Tus asesores digitan códigos a mano, revisan existencias y descuentos por cliente en varias pantallas y pierden cierres por demora.</p>
           </div>
+          <div class="spec-connector" aria-hidden="true"></div>
           <div class="spec-stage verified">
             <div class="spec-label"><span>CON TENSOR SOLUTIONS</span><span>COTIZADOR CONECTADO</span></div>
             <strong>Cotizaciones y pedidos validados contra stock y cupo en minutos</strong>
@@ -243,6 +247,7 @@
             <strong>Clientes en chats sueltos y reportes manuales cada lunes</strong>
             <p>No sabes qué cotizaciones siguen abiertas, quién escribió de noche por WhatsApp ni cuál es el flujo de caja real sin pedir 3 hojas de Excel.</p>
           </div>
+          <div class="spec-connector" aria-hidden="true"></div>
           <div class="spec-stage verified">
             <div class="spec-label"><span>CON TENSOR SOLUTIONS</span><span>SOFTWARE PROPIO</span></div>
             <strong>Agente WhatsApp API + CRM SQL + Tablero Gerencial en tiempo real</strong>
@@ -262,51 +267,59 @@
       </div>
 
       <div class="product-grid">
-        <article class="product-card">
-          <span class="index-tag">01 · FINANZAS Y ERP</span>
-          <h3>Conciliador Bancario &amp; Excepciones ERP</h3>
-          <p>Cruza extractos (Bancolombia, Davivienda, BBVA, Bogotá), comisiones de pasarelas (Wompi, PayU, datáfonos), pagos agrupados y facturas PDF/XML hacia Siigo, Alegra, World Office o Excel.</p>
-          <ul>
-            <li>Validación determinista de NIT, IVA, retenciones y órdenes de compra</li>
-            <li>Panel limpio donde tu contador aprueba solo excepciones</li>
-          </ul>
+        <article class="product-card" data-reveal style="--reveal-delay: 0ms">
+          <div class="product-card-inner">
+            <span class="index-tag">01 · FINANZAS Y ERP</span>
+            <h3>Conciliador Bancario &amp; Excepciones ERP</h3>
+            <p>Cruza extractos (Bancolombia, Davivienda, BBVA, Bogotá), comisiones de pasarelas (Wompi, PayU, datáfonos), pagos agrupados y facturas PDF/XML hacia Siigo, Alegra, World Office o Excel.</p>
+            <ul>
+              <li>Validación determinista de NIT, IVA, retenciones y órdenes de compra</li>
+              <li>Panel limpio donde tu contador aprueba solo excepciones</li>
+            </ul>
+          </div>
           <a class="text-link" href="#contacto" data-topic="Conciliador Bancario y ERP">Cotizar este producto →</a>
         </article>
 
-        <article class="product-card">
-          <span class="index-tag">02 · VENTAS B2B</span>
-          <h3>Cotizador B2B Interactivo &amp; Portal de Pedidos</h3>
-          <p>Convierte solicitudes en Excel, PDF, correo o portal web en cotizaciones y pedidos validados contra tu inventario, listas de precios por cliente y cupo de cartera.</p>
-          <ul>
-            <li>Cálculo automático de descuentos por segmento y márgenes</li>
-            <li>Salida directa en resumen PDF y orden lista para tu ERP</li>
-          </ul>
+        <article class="product-card" data-reveal style="--reveal-delay: 60ms">
+          <div class="product-card-inner">
+            <span class="index-tag">02 · VENTAS B2B</span>
+            <h3>Cotizador B2B Interactivo &amp; Portal de Pedidos</h3>
+            <p>Convierte solicitudes en Excel, PDF, correo o portal web en cotizaciones y pedidos validados contra tu inventario, listas de precios por cliente y cupo de cartera.</p>
+            <ul>
+              <li>Cálculo automático de descuentos por segmento y márgenes</li>
+              <li>Salida directa en resumen PDF y orden lista para tu ERP</li>
+            </ul>
+          </div>
           <a class="text-link" href="#contacto" data-topic="Cotizador B2B y Portal de Pedidos">Cotizar este producto →</a>
         </article>
 
-        <article class="product-card">
-          <span class="index-tag">03 · CANAL OFICIAL + CRM</span>
-          <h3>Agente Comercial WhatsApp Business API + CRM Ligero</h3>
-          <p>Califica prospectos 24/7 por la API oficial de Meta, agenda citas en Google Calendar, guarda cada lead en base SQL propia y pasa a un asesor apenas lo solicitan.</p>
-          <ul>
-            <li>Cumplimiento técnico de Ley 1581 (baja inmediata) y Ley 2300</li>
-            <li>Alertas en tiempo real a tu equipo con control `/takeover`</li>
-          </ul>
+        <article class="product-card" data-reveal style="--reveal-delay: 120ms">
+          <div class="product-card-inner">
+            <span class="index-tag">03 · CANAL OFICIAL + CRM</span>
+            <h3>Agente Comercial WhatsApp Business API + CRM Ligero</h3>
+            <p>Califica prospectos 24/7 por la API oficial de Meta, agenda citas en Google Calendar, guarda cada lead en base SQL propia y pasa a un asesor apenas lo solicitan.</p>
+            <ul>
+              <li>Cumplimiento técnico de Ley 1581 (baja inmediata) y Ley 2300</li>
+              <li>Alertas en tiempo real a tu equipo con control <code class="mono">/takeover</code></li>
+            </ul>
+          </div>
           <a class="text-link" href="#contacto" data-topic="Agente WhatsApp Business API + CRM">Cotizar este producto →</a>
         </article>
 
-        <article class="product-card">
-          <span class="index-tag">04 · VISIBILIDAD GERENCIAL</span>
-          <h3>Tablero Gerencial &amp; Control Financiero en Tiempo Real</h3>
-          <p>Consolida caja diaria, cartera vencida por edades, estado de pedidos y cierres por asesor en un solo panel web actualizado sin armar Excel manuales.</p>
-          <ul>
-            <li>Alertas automáticas de vencimientos y descuadres clave</li>
-            <li>Acceso web seguro para gerencia, contabilidad y ventas</li>
-          </ul>
+        <article class="product-card" data-reveal style="--reveal-delay: 180ms">
+          <div class="product-card-inner">
+            <span class="index-tag">04 · VISIBILIDAD GERENCIAL</span>
+            <h3>Tablero Gerencial &amp; Control Financiero en Tiempo Real</h3>
+            <p>Consolida caja diaria, cartera vencida por edades, estado de pedidos y cierres por asesor en un solo panel web actualizado sin armar Excel manuales.</p>
+            <ul>
+              <li>Alertas automáticas de vencimientos y descuadres clave</li>
+              <li>Acceso web seguro para gerencia, contabilidad y ventas</li>
+            </ul>
+          </div>
           <a class="text-link" href="#contacto" data-topic="Tablero Gerencial en Tiempo Real">Cotizar este producto →</a>
         </article>
 
-        <article class="product-card product-card-wide">
+        <article class="product-card product-card-wide" data-reveal style="--reveal-delay: 220ms">
           <div>
             <span class="index-tag">05 · SOFTWARE A MEDIDA</span>
             <h3>App Interna o Portal de Clientes conectado a tu operación</h3>
@@ -325,15 +338,16 @@
     </div>
   </section>
 
-  <section id="demo">
+  <section id="demo" class="surface-dark">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2>Prueba cómo funcionan nuestros sistemas antes de agendar</h2>
         <p>Demo interactiva con datos de muestra (sin registro). Ejecuta una conciliación bancaria con excepción de pasarela o simula un pedido B2B validado contra stock y cupo.</p>
       </div>
 
-      <div class="demo-shell">
+      <div class="demo-shell" data-reveal style="--reveal-delay: 80ms">
         <div class="demo-tabs" role="tablist" aria-label="Demos interactivas de producto">
+          <span class="tab-indicator" aria-hidden="true"></span>
           <button class="demo-tab" id="dtab-bank" role="tab" aria-selected="true" aria-controls="dpanel-bank" data-demo-tab="bank">01 · Demo Conciliador Bancario &amp; ERP</button>
           <button class="demo-tab" id="dtab-quote" role="tab" aria-selected="false" aria-controls="dpanel-quote" tabindex="-1" data-demo-tab="quote">02 · Demo Cotizador B2B &amp; Cupo</button>
         </div>
@@ -463,7 +477,7 @@
 
   <section id="calculadora" class="surface-white">
     <div class="container">
-      <div class="roi-panel">
+      <div class="roi-panel" data-reveal>
         <div>
           <h2>Calcula el retorno mensual frente al mantenimiento fijo</h2>
           <p>Ajusta las horas operativas semanales de tu equipo y el valor promedio de un pedido para ver una estimación orientativa en pesos colombianos.</p>
@@ -503,7 +517,7 @@
         <p>Tarifas accesibles para empezar rápido sin porcentajes sobre tus ventas ni cobros por usuario. Pago 50% al aprobar alcance escrito y 50% al quedar operando.</p>
       </div>
 
-      <div class="pricing-ledger">
+      <div class="pricing-ledger" data-reveal>
         <article class="p-col">
           <div>
             <span class="p-tag">ENTRADA · 7 DÍAS HÁBILES</span>
@@ -723,6 +737,6 @@
   </div>
 </footer>
 
-<script src="js/app.js?v=6" defer></script>
+<script src="js/app.js?v=7" defer></script>
 </body>
 </html>
