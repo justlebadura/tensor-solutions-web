@@ -1,6 +1,6 @@
 # Tensor Solutions S.A.S.
 
-> Engineering-grade financial and commercial automation connected to ERPs for companies in Colombia (`besttensor.tech`) and fixed-price AI production hardening sprints + maintenance for global founders (`besttensor.tech/en/`).
+> Operational software, custom internal apps, and deterministic AI automation connected to ERPs for companies in Colombia (`besttensor.tech`) and fixed-price AI production hardening sprints for global founders (`besttensor.tech/en/`).
 
 ## Company Facts
 - Legal entity: Tensor Solutions S.A.S. (Colombia)
@@ -10,24 +10,29 @@
 - Instagram: https://www.instagram.com/tensor.sol/
 - Time zone: UTC-5 (Bogota / US Eastern aligned)
 
-## Colombia ERP & Operational Automation (COP) — https://besttensor.tech/
-Target audience: Mid-sized companies, distributors, importers, and accounting firms in Colombia solving bank/payment-gateway reconciliation gaps, ERP invoice/PO exceptions, B2B order & quote ingestion, and CRM/AR follow-up with official WhatsApp Business API.
-Commercial model: 100% fixed setup + monthly maintenance (no revenue-share percentages). 50/50 milestone payment (50% upon written scope approval, 50% when live in client-owned accounts). Delivery in 7–21 business days depending on tier + 14 calendar days of post-launch adjustments included. Full compliance with Colombian Law 1581 of 2012 and Law 2300 of 2023.
+## Colombia Operational Software & AI Automation (COP) — https://besttensor.tech/
+Five tangible products:
+1. Bank & Payment Gateway Reconciliation + ERP Exceptions (Bancolombia, Davivienda, BBVA, Wompi, PayU -> Siigo, Alegra, World Office, Excel)
+2. Interactive B2B Quoter & Order Portal connected to ERP stock, client price lists, and credit limits
+3. Official WhatsApp Business API Commercial Agent + Lightweight SQL CRM (Ley 1581 & Ley 2300 compliant, instant human handoff)
+4. Real-Time Executive & Financial Dashboard (cash flow, overdue AR, order status, sales KPIs)
+5. Custom Internal App / Client Portal (approvals, inventory, delivery tracking, client invoice downloads)
 
-### Plans (COP — Fixed Setup + Monthly Maintenance)
-- **Piloto Operativo** (7 business days): $1.900.000 COP setup + $550.000 COP/month — 1 critical workflow in production (bank/gateway reconciliation to Siigo/Alegra/World Office, B2B order/quote ingestion, OR AR/CRM follow-up with official WhatsApp Business API) + team training + monthly monitoring. 100% of setup credited if upgrading to Operación Autónoma within 30 days.
-- **Operación Autónoma (Recommended)** (7–10 business days): $4.200.000 COP setup + $990.000 COP/month — 2 integrated workflows (Financial/ERP + Commercial/Orders or WhatsApp Business API) + human-in-the-loop exception dashboard + priority support + 14-day fine-tuning warranty.
-- **Escala Multi-ERP & Licitaciones** (14–21 business days): From $8.500.000 COP setup + $1.800.000 COP/month — Full multi-workflow ecosystem (multi-bank/gateway reconciliation + B2B RFQ/proposal automation + omnichannel order & inventory sync) for World Office, SAP, NetSuite, or custom ERPs + monthly evolution hours + priority SLA.
+Commercial model: 100% fixed setup + monthly maintenance (no revenue-share percentages). 50/50 milestone payment. 14 calendar days of post-launch adjustments included.
 
-## Global AI Production & MVP Hardening (USD) — https://besttensor.tech/en/
-Target audience: Founders and lean agencies with prototypes built in Lovable, Cursor, Replit, or n8n needing production security, Stripe billing reliability, and deterministic AI/data pipelines.
-Commercial model: Fixed USD sprints (50/50 milestones on sprints) + optional monthly reliability retainer. Direct PRs into client GitHub repo, 100% code ownership, 14-day post-launch bug-fix warranty.
+### Launch Pricing (COP — Fixed Setup + Monthly Maintenance)
+- **Arranque Rápido** (7 business days): $1.100.000 COP setup + $350.000 COP/month — 1 product in production + team training + monthly monitoring. 100% of setup credited if upgrading to Sistema Operativo within 30 days.
+- **Sistema Operativo (Recommended)** (7–12 business days): $2.400.000 COP setup + $590.000 COP/month — 2 integrated products + exception approval dashboard + priority support + 14-day fine-tuning.
+- **App & Multi-ERP a Medida** (14–21 business days): From $4.800.000 COP setup + $1.100.000 COP/month — Custom internal app/client portal + World Office/SAP/NetSuite/custom ERP integrations + monthly evolution hours + direct SLA.
 
-### Sprints & Maintenance (USD)
-- **Production Audit** (48 hours): $750 USD — Full architecture, Supabase RLS/auth, SQL schema, and Stripe webhook review + prioritized launch checklist. 100% credited if you book a Sprint.
-- **MVP Hardening Sprint (Recommended)** (7 days): $1,900 USD — Auth/RLS lockdown, idempotent Stripe webhooks, error handling, E2E critical-path verification, clean production deploy + 14-day bug-fix warranty.
-- **Custom AI & Data Pipeline** (10–14 days): $3,500 USD — Production document, RAG, or RevOps pipeline with schema-validated JSON outputs, automated evals, token caching, and per-tenant spend ceilings.
-- **Production Reliability Retainer (Optional post-sprint)**: $1,200 USD/month — Continuous monitoring, eval regression checks, model/dependency upgrades, and SLA bug fixes directly in your repo.
+## Global AI Production & Internal Apps (USD) — https://besttensor.tech/en/
+Commercial model: Fixed USD sprints (50/50 milestones on builds) + optional monthly reliability retainer. Direct PRs into client GitHub repo, 100% code ownership, 14-day post-launch bug-fix warranty.
+
+### Launch Pricing (USD)
+- **Production Audit** (48h): $390 USD — Full architecture, Supabase RLS/auth, SQL schema, and Stripe webhook review + prioritized checklist. 100% credited toward a Sprint.
+- **MVP Hardening Sprint (Recommended)** (7 days): $1,250 USD — Auth/RLS lockdown, idempotent Stripe webhooks, error handling, E2E checks, clean production deploy + 14-day warranty.
+- **Custom AI & Internal App Build** (10–14 days): $2,600 USD — Production document/RAG/RevOps pipeline or internal operational app with schema-validated JSON, evals, token caching, and cost caps.
+- **Production Reliability Retainer (Optional post-sprint)**: $690 USD/month — Continuous monitoring, eval regression checks, dependency/model upgrades, and SLA bug fixes in your repo.
 
 ## Policies
 - Privacy, Data Protection (Ley 1581 / Ley 2300) & 14-Day Warranty Terms: https://besttensor.tech/privacidad.html

@@ -8,8 +8,8 @@
     WHATSAPP_NUMBER: '',
     HOURLY_COST_COP: 18000,
     RECOVERED_CLOSES_MONTHLY: 3,
-    PILOT_MONTHLY_COP: 550000,
-    AUTONOMOUS_MONTHLY_COP: 990000
+    STARTER_MONTHLY_COP: 350000,
+    SYSTEM_MONTHLY_COP: 590000
   };
 
   const I18N = {
@@ -84,9 +84,9 @@
       ticketVal.textContent = fmtCOP(ticket);
       roiOutput.textContent = fmtCOP(monthlyImpact);
       if (roiPayback) {
-        const multPilot = (monthlyImpact / CONFIG.PILOT_MONTHLY_COP).toFixed(1).replace('.', ',');
-        const multAuto = (monthlyImpact / CONFIG.AUTONOMOUS_MONTHLY_COP).toFixed(1).replace('.', ',');
-        roiPayback.textContent = `Equivale a ${multPilot}× el mantenimiento del Piloto ($550k/mes) o ${multAuto}× Operación Autónoma ($990k/mes).`;
+        const multStarter = (monthlyImpact / CONFIG.STARTER_MONTHLY_COP).toFixed(1).replace('.', ',');
+        const multSystem = (monthlyImpact / CONFIG.SYSTEM_MONTHLY_COP).toFixed(1).replace('.', ',');
+        roiPayback.textContent = `Equivale a ${multStarter}× Arranque Rápido ($350k/mes) o ${multSystem}× Sistema Operativo ($590k/mes).`;
       }
     };
     hoursInput.addEventListener('input', updateROI);
@@ -179,5 +179,132 @@
         copyBtn.textContent = CONFIG.EMAIL;
       }
     });
+  }
+
+  // 6. Interactive Live Product Demos (Colombia ES page)
+  const demoTabs = Array.from(document.querySelectorAll('[data-demo-tab]'));
+  const demoPanels = Array.from(document.querySelectorAll('[data-demo-panel]'));
+  demoTabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-demo-tab');
+      demoTabs.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute('aria-selected', String(active));
+        b.setAttribute('tabindex', active ? '0' : '-1');
+      });
+      demoPanels.forEach((p) => {
+        p.hidden = p.getAttribute('data-demo-panel') !== target;
+      });
+    });
+  });
+
+  // Demo 1: Bank + Payment Gateway Reconciliation
+  const reconcileBody = document.querySelector('[data-reconcile-body]');
+  const reconcileSummary = document.querySelector('[data-reconcile-summary]');
+  const runReconcileBtn = document.querySelector('[data-run-reconcile]');
+  const resetReconcileBtn = document.querySelector('[data-reset-reconcile]');
+  if (reconcileBody && reconcileSummary && runReconcileBtn && resetReconcileBtn) {
+    const resetReconcile = () => {
+      reconcileBody.querySelectorAll('tr').forEach((tr) => {
+        tr.classList.remove('row-ok', 'row-warn');
+        const cell = tr.lastElementChild;
+        if (cell) cell.innerHTML = '<span class="pill pill-pending">Pendiente</span>';
+      });
+      reconcileSummary.innerHTML =
+        'Haz clic en <strong>Ejecutar conciliación</strong> para ver cómo el motor cuadra pagos exactos y agrupados y aísla la comisión de Wompi para aprobación en 1 clic.';
+    };
+
+    runReconcileBtn.addEventListener('click', () => {
+      reconcileBody.querySelectorAll('tr').forEach((tr) => {
+        const rowId = tr.getAttribute('data-row');
+        const cell = tr.lastElementChild;
+        if (!cell) return;
+        if (rowId === '2') {
+          tr.classList.remove('row-ok');
+          tr.classList.add('row-warn');
+          cell.innerHTML =
+            '<span class="pill pill-warn">Excepción -$14.200</span>' +
+            '<button type="button" class="btn-approve" data-approve-exc>Aprobar comisión</button>';
+        } else {
+          tr.classList.remove('row-warn');
+          tr.classList.add('row-ok');
+          cell.innerHTML = '<span class="pill pill-ok">✓ Cuadrado en Siigo</span>';
+        }
+      });
+      reconcileSummary.innerHTML =
+        '<strong>Resultado (0,4 s):</strong> 3 de 4 movimientos cuadrados automáticamente ($8.050.000 COP, incluyendo pago agrupado de 2 facturas). <strong>1 excepción real</strong> aislada por comisión Wompi (-$14.200 COP) lista para aprobar.';
+
+      const approveBtn = reconcileBody.querySelector('[data-approve-exc]');
+      if (approveBtn) {
+        approveBtn.addEventListener('click', () => {
+          const row2 = reconcileBody.querySelector('tr[data-row="2"]');
+          if (row2 && row2.lastElementChild) {
+            row2.classList.remove('row-warn');
+            row2.classList.add('row-ok');
+            row2.lastElementChild.innerHTML = '<span class="pill pill-ok">✓ Aprobado (Gasto 5305)</span>';
+          }
+          reconcileSummary.innerHTML =
+            '<strong>Cierre completo (4/4):</strong> $9.235.800 COP conciliados + comisión bancaria de $14.200 COP contabilizada en cuenta 5305 con registro auditable.';
+        });
+      }
+    });
+
+    resetReconcileBtn.addEventListener('click', resetReconcile);
+  }
+
+  // Demo 2: Interactive B2B Quoter + Stock & Credit Check
+  const tierSelect = document.querySelector('[data-quote-tier]');
+  const skuInputs = Array.from(document.querySelectorAll('[data-sku-qty]'));
+  const quoteTotalEl = document.querySelector('[data-quote-total]');
+  const quoteStatusEl = document.querySelector('[data-quote-status]');
+  const quoteJsonEl = document.querySelector('[data-quote-json]');
+  if (tierSelect && skuInputs.length && quoteTotalEl && quoteStatusEl && quoteJsonEl) {
+    const CREDIT_LIMIT = 8500000;
+    const fmtCOP = (n) => '$' + Math.round(n).toLocaleString('es-CO') + ' COP';
+    const recalcQuote = () => {
+      const mult = Number(tierSelect.value) || 1;
+      const tierLabel = tierSelect.options[tierSelect.selectedIndex].text;
+      let subtotal = 0;
+      let activeItems = 0;
+      const warnings = [];
+      skuInputs.forEach((inp) => {
+        const qty = Math.max(0, Number(inp.value) || 0);
+        const price = Number(inp.getAttribute('data-sku-price')) || 0;
+        const stock = Number(inp.getAttribute('data-sku-stock')) || 0;
+        const name = inp.getAttribute('data-sku-name') || 'SKU';
+        if (qty > 0) activeItems += 1;
+        if (qty > stock) warnings.push(`${name}: excede stock (${stock} uds)`);
+        subtotal += qty * price * mult;
+      });
+      const iva = Math.round(subtotal * 0.19);
+      const total = Math.round(subtotal) + iva;
+      if (total > CREDIT_LIMIT) {
+        warnings.push(`Total con IVA supera cupo (${fmtCOP(CREDIT_LIMIT)})`);
+      }
+
+      quoteTotalEl.textContent = fmtCOP(subtotal);
+      if (warnings.length) {
+        quoteStatusEl.textContent = '⚠ Revisión requerida: ' + warnings.join(' · ');
+        quoteStatusEl.classList.add('is-warn');
+      } else {
+        quoteStatusEl.textContent = `✓ Stock disponible y dentro del cupo de cartera (${fmtCOP(CREDIT_LIMIT)}).`;
+        quoteStatusEl.classList.remove('is-warn');
+      }
+      quoteJsonEl.textContent = JSON.stringify(
+        {
+          cliente_lista: tierLabel,
+          items: activeItems,
+          subtotal_cop: Math.round(subtotal),
+          iva_19_cop: iva,
+          total_cop: total,
+          estado_erp: warnings.length ? 'REQUIERE_APROBACION' : 'LISTO_PARA_ORDEN'
+        },
+        null,
+        2
+      );
+    };
+    tierSelect.addEventListener('change', recalcQuote);
+    skuInputs.forEach((inp) => inp.addEventListener('input', recalcQuote));
+    recalcQuote();
   }
 })();
