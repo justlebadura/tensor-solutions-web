@@ -2,9 +2,10 @@
 (() => {
   'use strict';
 
-  // Active corporate forwarding email (Name.com Email Forwarding -> Gmail)
+  // Active corporate forwarding email + optional external WhatsApp button (digits only, e.g. '573001234567')
   const CONFIG = {
     EMAIL: 'hello@besttensor.tech',
+    WHATSAPP_NUMBER: '',
     HOURLY_COST_COP: 18000,
     RECOVERED_CLOSES_MONTHLY: 3,
     PILOT_MONTHLY_COP: 550000,
@@ -19,7 +20,9 @@
       copiedLabel: 'Correo copiado',
       copyLabel: 'Copiar correo',
       copiedDraftLabel: 'Mensaje copiado',
-      copyDraftLabel: 'Copiar mensaje completo'
+      copyDraftLabel: 'Copiar mensaje completo',
+      waText: (topic) =>
+        `Hola Tensor Solutions, me interesa ${topic || 'automatizar mi operación'}. Quiero un diagnóstico sin costo.`
     },
     en: {
       mailSubjectPrefix: 'Sprint Inquiry: ',
@@ -28,7 +31,9 @@
       copiedLabel: 'Copied',
       copyLabel: 'Copy email',
       copiedDraftLabel: 'Message copied',
-      copyDraftLabel: 'Copy full message'
+      copyDraftLabel: 'Copy full message',
+      waText: (topic) =>
+        `Hi Tensor Solutions, I am interested in ${topic || 'a production engineering sprint'}.`
     }
   };
 
@@ -89,16 +94,32 @@
     updateROI();
   }
 
-  // 3. Topic pre-selection from CTAs
+  // 3. Topic pre-selection from CTAs + external wa.me link sync
   const topicSelect = document.querySelector('[data-lead-topic]');
+  const waLinks = Array.from(document.querySelectorAll('[data-whatsapp-cta]'));
+  const syncWhatsAppLinks = () => {
+    const num = (CONFIG.WHATSAPP_NUMBER || '').replace(/\D/g, '');
+    if (!num) return;
+    const topic = topicSelect ? topicSelect.value : '';
+    const url = `https://wa.me/${num}?text=${encodeURIComponent(cfg.waText(topic))}`;
+    waLinks.forEach((a) => {
+      a.href = url;
+      a.hidden = false;
+    });
+  };
   if (topicSelect) {
+    topicSelect.addEventListener('change', syncWhatsAppLinks);
     document.querySelectorAll('[data-topic]').forEach((el) => {
       el.addEventListener('click', () => {
         const val = el.getAttribute('data-topic');
-        if (val) topicSelect.value = val;
+        if (val) {
+          topicSelect.value = val;
+          syncWhatsAppLinks();
+        }
       });
     });
   }
+  syncWhatsAppLinks();
 
   // 4. Lead Form mailto + Gmail Web & Copy-Message Fallback
   const form = document.querySelector('[data-lead-form]');
