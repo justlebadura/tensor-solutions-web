@@ -6,7 +6,7 @@
 - Legal entity: Tensor Solutions S.A.S. (Colombia)
 - Website (Colombia / COP): https://besttensor.tech/
 - Website (Global / USD): https://besttensor.tech/en/
-- Contact email: tensorsolutionssas@gmail.com
+- Contact email: hello@besttensor.tech
 - Instagram: https://www.instagram.com/tensor.sol/
 - Time zone: UTC-5 (Bogota / US Eastern aligned)
 

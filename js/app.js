@@ -2,9 +2,9 @@
 (() => {
   'use strict';
 
-  // Owner config: update EMAIL after configuring Cloudflare Email Routing (hola@besttensor.tech)
+  // Active corporate forwarding email (Name.com Email Forwarding -> Gmail)
   const CONFIG = {
-    EMAIL: 'tensorsolutionssas@gmail.com',
+    EMAIL: 'hello@besttensor.tech',
     HOURLY_COST_COP: 18000,
     RECOVERED_CLOSES_MONTHLY: 3,
     PILOT_MONTHLY_COP: 550000,
