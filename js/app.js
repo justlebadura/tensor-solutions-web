@@ -2,146 +2,52 @@
 (() => {
   'use strict';
 
-  const EMAIL = 'tensorsolutionssas@gmail.com';
-  const PAGE_OUTCOMES = {
+  // Owner config: update EMAIL after configuring Cloudflare Email Routing (hola@besttensor.tech)
+  const CONFIG = {
+    EMAIL: 'tensorsolutionssas@gmail.com',
+    HOURLY_COST_COP: 18000,
+    RECOVERED_CLOSES_MONTHLY: 3,
+    PILOT_MONTHLY_COP: 550000,
+    AUTONOMOUS_MONTHLY_COP: 990000
+  };
+
+  const I18N = {
     es: {
-      defaultTab: 'facturas',
-      tabs: {
-        facturas: [
-          {
-            cls: 'before',
-            label: ['HOY EN TU EMPRESA', 'TRABAJO MANUAL'],
-            title: 'Horas enteras digitando facturas de proveedores',
-            text: 'Tu equipo copia a mano cada soporte en Siigo o Alegra, corrige errores de cierre y pierde días valiosos cada mes.'
-          },
-          {
-            cls: 'verified',
-            label: ['EN 7 DÍAS CON TENSOR', 'OPERACIÓN AUTOMÁTICA'],
-            title: 'Tus facturas quedan causadas solas y cuadradas',
-            text: 'Cada factura que llega entra directo a tu contabilidad revisada, para que tu equipo se enfoque en analizar y cobrar.',
-            impact: 'Resultado: horas administrativas libres cada semana'
-          }
-        ],
-        cartera: [
-          {
-            cls: 'before',
-            label: ['HOY EN TU EMPRESA', 'DINERO QUIETO'],
-            title: 'Cotizaciones enviadas y saldos pendientes sin seguimiento',
-            text: 'Cientos de clientes que ya pidieron precio quedan olvidados porque tu equipo comercial no alcanza a escribirles uno por uno.'
-          },
-          {
-            cls: 'verified',
-            label: ['EN 7 DÍAS CON TENSOR', 'CAJA RECUPERADA'],
-            title: 'Reactivación continua y aviso inmediato a tus vendedores',
-            text: 'Retomamos tu base de los últimos 6 a 12 meses y le avisamos a tu asesor justo cuando el cliente responde listo para cerrar.',
-            impact: 'Pago alineado a caja: inicial + porcentaje sobre lo recuperado'
-          }
-        ],
-        ventas: [
-          {
-            cls: 'before',
-            label: ['HOY EN TU EMPRESA', 'VENTAS PERDIDAS'],
-            title: 'Mensajes sin respuesta después de las 7 p. m.',
-            text: 'Quien pregunta por WhatsApp fuera de horario busca una respuesta rápida. Si contestas al otro día, ya agendó con tu competencia.'
-          },
-          {
-            cls: 'verified',
-            label: ['EN 7 DÍAS CON TENSOR', 'AGENDA LLENA 24/7'],
-            title: 'Respuestas en segundos y citas confirmadas en tu calendario',
-            text: 'Cada interesado recibe tus precios reales, agenda su horario al instante y pasa a una persona apenas pide hablar con un asesor.',
-            impact: 'Resultado: amanece con citas confirmadas sin contratar otro turno'
-          }
-        ]
-      },
       mailSubjectPrefix: 'Diagnóstico Tensor Solutions: ',
-      mailBody: (name, topic, msg) =>
-        `Hola equipo de Tensor Solutions,\n\nNombre / Empresa: ${name}\nPrioridad: ${topic}\nSituación actual: ${msg || 'Por definir en diagnóstico'}\n`,
+      mailBody: (name, contact, topic, msg) =>
+        `Hola equipo de Tensor Solutions,\n\nNombre / Empresa: ${name}\nContacto: ${contact || 'Responder a este correo'}\nPrioridad: ${topic}\nSituación actual: ${msg || 'Por definir en diagnóstico'}\n`,
       copiedLabel: 'Correo copiado',
-      copyLabel: 'Copiar correo'
+      copyLabel: 'Copiar correo',
+      copiedDraftLabel: 'Mensaje copiado',
+      copyDraftLabel: 'Copiar mensaje completo'
     },
     en: {
-      defaultTab: 'launch',
-      tabs: {
-        launch: [
-          {
-            cls: 'before',
-            label: ['TODAY', 'STUCK IN PROTOTYPE'],
-            title: 'Your MVP works in demos, breaks with real users',
-            text: 'Customers hit random errors, accounts see the wrong data, and every small edit breaks another screen.'
-          },
-          {
-            cls: 'verified',
-            label: ['AFTER 7 DAYS', 'READY FOR PAYING USERS'],
-            title: 'Stable app you can onboard customers to with confidence',
-            text: 'We fix the fragile parts inside your own repository so your team can ship features instead of fighting fires.',
-            impact: 'Fixed 7-day delivery + 14-day bug-fix warranty'
-          }
-        ],
-        billing: [
-          {
-            cls: 'before',
-            label: ['TODAY', 'REVENUE LEAKS'],
-            title: 'Payments succeed, user access stays out of sync',
-            text: 'Failed upgrades, double credits, and manual support tickets slow down growth every time someone subscribes or cancels.'
-          },
-          {
-            cls: 'verified',
-            label: ['AFTER 7 DAYS', 'RELIABLE BILLING'],
-            title: 'Checkout, upgrades, and cancellations work automatically',
-            text: 'Subscriptions and account permissions stay accurate around the clock so you collect revenue without manual fixes.',
-            impact: 'Tested end-to-end before go-live'
-          }
-        ],
-        ai: [
-          {
-            cls: 'before',
-            label: ['TODAY', 'UNPREDICTABLE AI'],
-            title: 'Inconsistent answers and surprise monthly API bills',
-            text: 'Your AI feature stalls under real traffic, returns messy outputs, and costs more every time usage grows.'
-          },
-          {
-            cls: 'verified',
-            label: ['AFTER 10–14 DAYS', 'PREDICTABLE AI FEATURE'],
-            title: 'Fast, consistent outputs with capped operating costs',
-            text: 'Your product delivers reliable results at predictable cost, with clear documentation and 100% code ownership.',
-            impact: 'Direct UTC-5 engineering handoff to your team'
-          }
-        ]
-      },
       mailSubjectPrefix: 'Sprint Inquiry: ',
-      mailBody: (name, topic, msg) =>
-        `Hi Tensor Solutions team,\n\nName / Company: ${name}\nSelected sprint: ${topic}\nWhat is blocking launch: ${msg || 'Will share details'}\n`,
+      mailBody: (name, contact, topic, msg) =>
+        `Hi Tensor Solutions team,\n\nName / Company: ${name}\nReply email / App URL: ${contact || 'Reply to this email'}\nSelected sprint: ${topic}\nWhat is blocking launch: ${msg || 'Will share details'}\n`,
       copiedLabel: 'Copied',
-      copyLabel: 'Copy email'
+      copyLabel: 'Copy email',
+      copiedDraftLabel: 'Message copied',
+      copyDraftLabel: 'Copy full message'
     }
   };
 
-  const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
-  const cfg = PAGE_OUTCOMES[lang];
+  const isEn = document.documentElement.lang.toLowerCase().startsWith('en');
+  const cfg = I18N[isEn ? 'en' : 'es'];
 
-  // 1. Before / After Outcome Tabs
-  const specView = document.getElementById('spec-view');
+  // 1. Before / After Outcome Tabs (pre-rendered in HTML for SEO & zero CLS)
   const tabs = Array.from(document.querySelectorAll('.spec-tab'));
-  function renderOutcome(key) {
-    if (!specView || !cfg.tabs[key]) return;
-    specView.innerHTML = cfg.tabs[key]
-      .map(
-        (s) => `
-      <div class="spec-stage ${s.cls}">
-        <div class="spec-label"><span>${s.label[0]}</span><span>${s.label[1]}</span></div>
-        <strong>${s.title}</strong>
-        <p>${s.text}</p>
-        ${s.impact ? `<div class="spec-impact">${s.impact}</div>` : ''}
-      </div>`
-      )
-      .join('');
-  }
+  const panels = Array.from(document.querySelectorAll('[data-panel]'));
   function selectTab(btn) {
+    const target = btn.dataset.tab;
     tabs.forEach((b) => {
-      b.setAttribute('aria-selected', String(b === btn));
-      b.setAttribute('tabindex', b === btn ? '0' : '-1');
+      const active = b === btn;
+      b.setAttribute('aria-selected', String(active));
+      b.setAttribute('tabindex', active ? '0' : '-1');
     });
-    renderOutcome(btn.dataset.tab);
+    panels.forEach((p) => {
+      p.hidden = p.dataset.panel !== target;
+    });
   }
   tabs.forEach((btn, idx) => {
     btn.addEventListener('click', () => selectTab(btn));
@@ -154,23 +60,29 @@
       }
     });
   });
-  if (tabs.length) renderOutcome(cfg.defaultTab);
 
-  // 2. ROI Estimator (Colombia ES page)
+  // 2. ROI Estimator (Colombia ES page — realistic $18.000 COP/h baseline)
   const hoursInput = document.getElementById('hours-week');
   const ticketInput = document.getElementById('ticket-cop');
   if (hoursInput && ticketInput) {
     const hoursVal = document.getElementById('hours-val');
     const ticketVal = document.getElementById('ticket-val');
     const roiOutput = document.getElementById('roi-output');
+    const roiPayback = document.getElementById('roi-payback');
     const fmtCOP = (n) => '$' + Math.round(n).toLocaleString('es-CO') + ' COP';
 
     const updateROI = () => {
       const hrs = Number(hoursInput.value);
       const ticket = Number(ticketInput.value);
+      const monthlyImpact = hrs * 4 * CONFIG.HOURLY_COST_COP + CONFIG.RECOVERED_CLOSES_MONTHLY * ticket;
       hoursVal.textContent = `${hrs} h / sem`;
       ticketVal.textContent = fmtCOP(ticket);
-      roiOutput.textContent = fmtCOP(hrs * 4 * 35000 + 3 * ticket);
+      roiOutput.textContent = fmtCOP(monthlyImpact);
+      if (roiPayback) {
+        const multPilot = (monthlyImpact / CONFIG.PILOT_MONTHLY_COP).toFixed(1).replace('.', ',');
+        const multAuto = (monthlyImpact / CONFIG.AUTONOMOUS_MONTHLY_COP).toFixed(1).replace('.', ',');
+        roiPayback.textContent = `Equivale a ${multPilot}× el mantenimiento del Piloto ($550k/mes) o ${multAuto}× Operación Autónoma ($990k/mes).`;
+      }
     };
     hoursInput.addEventListener('input', updateROI);
     ticketInput.addEventListener('input', updateROI);
@@ -182,23 +94,56 @@
   if (topicSelect) {
     document.querySelectorAll('[data-topic]').forEach((el) => {
       el.addEventListener('click', () => {
-        topicSelect.value = el.getAttribute('data-topic');
+        const val = el.getAttribute('data-topic');
+        if (val) topicSelect.value = val;
       });
     });
   }
 
-  // 4. Lead Form mailto builder
+  // 4. Lead Form mailto + Gmail Web & Copy-Message Fallback
   const form = document.querySelector('[data-lead-form]');
   if (form) {
+    const fallbackBox = form.querySelector('[data-form-fallback]');
+    const gmailLink = form.querySelector('[data-gmail-link]');
+    const copyDraftBtn = form.querySelector('[data-copy-draft]');
+    let lastDraftText = '';
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = form.querySelector('[data-lead-name]').value.trim();
+      const contactEl = form.querySelector('[data-lead-contact]');
+      const contact = contactEl ? contactEl.value.trim() : '';
       const topic = topicSelect ? topicSelect.value : '';
       const msg = form.querySelector('[data-lead-msg]').value.trim();
-      const subject = encodeURIComponent(cfg.mailSubjectPrefix + topic);
-      const body = encodeURIComponent(cfg.mailBody(name, topic, msg));
-      window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+
+      const rawSubject = cfg.mailSubjectPrefix + topic;
+      const rawBody = cfg.mailBody(name, contact, topic, msg);
+      lastDraftText = `Para: ${CONFIG.EMAIL}\nAsunto: ${rawSubject}\n\n${rawBody}`;
+
+      const encSubject = encodeURIComponent(rawSubject);
+      const encBody = encodeURIComponent(rawBody);
+
+      if (gmailLink) {
+        gmailLink.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONFIG.EMAIL)}&su=${encSubject}&body=${encBody}`;
+      }
+      if (fallbackBox) {
+        fallbackBox.hidden = false;
+      }
+      window.location.href = `mailto:${CONFIG.EMAIL}?subject=${encSubject}&body=${encBody}`;
     });
+
+    if (copyDraftBtn) {
+      copyDraftBtn.addEventListener('click', async () => {
+        if (!lastDraftText) return;
+        try {
+          await navigator.clipboard.writeText(lastDraftText);
+          copyDraftBtn.textContent = cfg.copiedDraftLabel;
+          setTimeout(() => { copyDraftBtn.textContent = cfg.copyDraftLabel; }, 2200);
+        } catch (_) {
+          copyDraftBtn.textContent = CONFIG.EMAIL;
+        }
+      });
+    }
   }
 
   // 5. Copy email button
@@ -206,11 +151,11 @@
   if (copyBtn) {
     copyBtn.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(EMAIL);
+        await navigator.clipboard.writeText(CONFIG.EMAIL);
         copyBtn.textContent = cfg.copiedLabel;
         setTimeout(() => { copyBtn.textContent = cfg.copyLabel; }, 2200);
       } catch (_) {
-        copyBtn.textContent = EMAIL;
+        copyBtn.textContent = CONFIG.EMAIL;
       }
     });
   }
