@@ -10,63 +10,65 @@
   <link rel="icon" type="image/svg+xml" href="assets/icon-color.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Halant:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=9">
-  <link rel="stylesheet" href="css/main.css?v=9">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=JetBrains+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=10">
+  <link rel="stylesheet" href="css/main.css?v=10">
 </head>
 <body>
 <a class="skip-link" href="#contenido">Ir al contenido principal</a>
+<canvas id="bg" aria-hidden="true"></canvas>
 
-<header>
-  <div class="container nav">
-    <nav class="nav-links" aria-label="Principal">
-      <a href="./">Inicio (COP)</a>
-      <a href="en/">English (USD)</a>
-    </nav>
-    <a class="brand-wordmark" href="./" aria-label="Tensor Solutions">
-      <img class="brand-mark" src="assets/icon-color.svg" alt="" width="24" height="24">
-      <span>Tensor<span class="market-detail"> Solutions</span></span>
-    </a>
-    <div class="nav-right">
-      <a class="btn btn-primary nav-cta" href="./#contacto">Pedir diagnóstico</a>
-    </div>
-  </div>
-</header>
-
-<main id="contenido">
-  <section class="band-ivory">
-    <div class="container legal-doc">
-      <span class="section-pill"><span class="pill-dot" aria-hidden="true"></span>Tensor Solutions S.A.S. · Colombia</span>
-      <h1>Política de Privacidad, Datos y Garantía</h1>
-      <p class="muted" style="margin: 14px 0 24px;">Última actualización: diciembre de 2026. Responsable: Tensor Solutions S.A.S. (Colombia). Contacto: <a href="mailto:hello@besttensor.tech">hello@besttensor.tech</a>.</p>
-
-      <h2>1. Tratamiento de Datos Personales (Ley 1581 de 2012)</h2>
-      <p>La información que nos envías voluntariamente por correo electrónico (nombre, empresa y descripción del caso) se utiliza únicamente para preparar tu diagnóstico técnico, cotización o propuesta comercial. No vendemos ni cedemos tus datos a terceros.</p>
-      <p>En todos los proyectos de software operativo y automatización en Colombia, las bases de datos, cuentas de Siigo/Alegra, calendarios y líneas de WhatsApp Business API permanecen bajo titularidad y control exclusivo del cliente. Puedes solicitar actualización o supresión de tus datos de contacto escribiendo a <a href="mailto:hello@besttensor.tech">hello@besttensor.tech</a>.</p>
-
-      <h2>2. Canales y Horarios de Contacto (Ley 2300 de 2023)</h2>
-      <p>Los flujos de seguimiento comercial y cartera implementados para clientes en Colombia se configuran respetando la Ley 2300 de 2023 (ventanas laborales lunes a viernes de 7:00 a. m. a 7:00 p. m. y sábados de 8:00 a. m. a 3:00 p. m., hora de Bogotá) y mecanismos de exclusión inmediata cuando el destinatario lo solicita.</p>
-
-      <h2>3. Condiciones de Entrega, Pago 50/50 y Garantía de 14 Días</h2>
-      <p>Operamos bajo tarifas fijas de montaje más mantenimiento mensual, sin comisiones ni porcentajes sobre tus ventas o cartera. Los proyectos y sprints se ejecutan con pago por hitos 50/50 (50% al aprobar el alcance técnico por escrito y 50% al verificar la salida a producción en tus cuentas o repositorio GitHub, 100% propiedad del cliente).</p>
-      <p>Al salir a producción incluimos 14 días calendario de ajustes y corrección de errores sobre el alcance entregado sin costo adicional. Si inicias con Arranque Rápido en Colombia y escalas a Sistema Operativo dentro de 30 días, acreditamos el 100% del montaje inicial (mismo principio aplicable al Production Audit en USD al contratar un Sprint).</p>
-      <p>Los consumos de plataformas o APIs de terceros (WhatsApp Business API, proveedores de modelos de IA, infraestructura en la nube) se facturan directamente en las cuentas del cliente sin recargos ocultos.</p>
-
-      <div class="hero-actions" style="justify-content: flex-start; margin-top: 32px;">
-        <a class="btn btn-primary" href="./#contacto">Volver a Colombia (COP)</a>
-        <a class="btn btn-secondary" href="en/#contact">Back to English (USD)</a>
+<div class="pagina">
+  <div class="franja">
+    <div class="franja-inner">
+      <a class="franja-brand" href="./">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Tensor · Colombia</span>
+      </a>
+      <div class="franja-right">
+        <a class="lang-pill" href="en/">EN · USD</a>
+        <a class="franja-cta" href="./#contacto">Diagnóstico</a>
       </div>
     </div>
-  </section>
-</main>
-
-<footer>
-  <div class="container">
-    <div class="footer-bottom">
-      <span>© 2026 Tensor Solutions S.A.S. · Colombia</span>
-      <a href="mailto:hello@besttensor.tech">hello@besttensor.tech</a>
-    </div>
   </div>
-</footer>
+
+  <main id="contenido" class="legal-wrap">
+    <article class="cartao">
+      <div class="janela">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="url">besttensor.tech/privacidad.html</span>
+      </div>
+      <div class="legal-body">
+        <span class="selo selo-emerald" style="justify-self:start;">Tensor Solutions S.A.S. · Colombia</span>
+        <h1>Política de Privacidad, Datos y Garantía</h1>
+        <p>Última actualización: diciembre de 2026. Responsable: Tensor Solutions S.A.S. (Colombia). Contacto: <a class="inline-link" href="mailto:hello@besttensor.tech">hello@besttensor.tech</a>.</p>
+
+        <h2>1. Tratamiento de Datos Personales (Ley 1581 de 2012)</h2>
+        <p>La información que nos envías voluntariamente por correo electrónico (nombre, empresa y descripción del caso) se utiliza únicamente para preparar tu diagnóstico técnico, cotización o propuesta comercial. No vendemos ni cedemos tus datos a terceros.</p>
+        <p>En todos los proyectos de software operativo y automatización en Colombia, las bases de datos, cuentas de Siigo/Alegra, calendarios y líneas de WhatsApp Business API permanecen bajo titularidad y control exclusivo del cliente. Puedes solicitar actualización o supresión de tus datos de contacto escribiendo a <a class="inline-link" href="mailto:hello@besttensor.tech">hello@besttensor.tech</a>.</p>
+
+        <h2>2. Canales y Horarios de Contacto (Ley 2300 de 2023)</h2>
+        <p>Los flujos de seguimiento comercial y cartera implementados para clientes en Colombia se configuran respetando la Ley 2300 de 2023 (ventanas laborales lunes a viernes de 7:00 a. m. a 7:00 p. m. y sábados de 8:00 a. m. a 3:00 p. m., hora de Bogotá) y mecanismos de exclusión inmediata cuando el destinatario lo solicita.</p>
+
+        <h2>3. Condiciones de Entrega, Pago 50/50 y Garantía de 14 Días</h2>
+        <p>Operamos bajo tarifas fijas de montaje más mantenimiento mensual, sin comisiones ni porcentajes sobre tus ventas o cartera. Los proyectos y sprints se ejecutan con pago por hitos 50/50 (50% al aprobar el alcance técnico por escrito y 50% al verificar la salida a producción en tus cuentas o repositorio GitHub, 100% propiedad del cliente).</p>
+        <p>Al salir a producción incluimos 14 días calendario de ajustes y corrección de errores sobre el alcance entregado sin costo adicional. Si inicias con Arranque Rápido en Colombia y escalas a Sistema Operativo dentro de 30 días, acreditamos el 100% del montaje inicial (mismo principio aplicable al Production Audit en USD al contratar un Sprint).</p>
+        <p>Los consumos de plataformas o APIs de terceros (WhatsApp Business API, proveedores de modelos de IA, infraestructura en la nube) se facturan directamente en las cuentas del cliente sin recargos ocultos.</p>
+
+        <div class="form-actions" style="margin-top: 12px;">
+          <a class="acao acao-sm" href="./#contacto">Volver a Colombia (COP)</a>
+          <a class="acao acao-sm acao-ghost" href="en/#contact">Back to English (USD)</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="fim">
+    <span>© 2026 Tensor Solutions S.A.S. · Colombia</span>
+    <a href="mailto:hello@besttensor.tech">hello@besttensor.tech</a>
+  </footer>
+</div>
+
+<script src="js/app.js?v=10" defer></script>
 </body>
 </html>

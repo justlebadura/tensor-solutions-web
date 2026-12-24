@@ -25,9 +25,9 @@
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Halant:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=9">
-  <link rel="stylesheet" href="css/main.css?v=9">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=JetBrains+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=10">
+  <link rel="stylesheet" href="css/main.css?v=10">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -152,364 +152,195 @@
   </script>
 </head>
 <body>
-<a class="skip-link" href="#inicio">Ir al contenido principal</a>
+<a class="skip-link" href="#contenido">Ir al contenido principal</a>
 
-<header>
-  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
-  <div class="container nav">
-    <nav class="nav-links" aria-label="Principal">
-      <a href="#productos">Productos</a>
-      <a href="#demo">Demo</a>
-      <a href="#planes">Precios</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <a class="brand-wordmark" href="#inicio" aria-label="Tensor Solutions">
-      <img class="brand-mark" src="assets/icon-color.svg" alt="" width="24" height="24">
-      <span>Tensor<span class="market-detail"> Solutions</span></span>
-    </a>
-    <div class="nav-right">
-      <a class="market-switch" href="en/" aria-label="English site for USD engineering sprints">EN<span class="market-detail"> · USD</span></a>
-      <a class="btn btn-primary nav-cta" href="#contacto">Pedir diagnóstico</a>
-    </div>
-  </div>
-  <nav class="mobile-strip" aria-label="Secciones">
-    <div class="mobile-strip-inner">
-      <a href="#productos">Productos</a>
-      <a href="#demo">Demo</a>
-      <a href="#planes">Precios</a>
-      <a href="#faq">FAQ</a>
-    </div>
-  </nav>
-</header>
+<!-- Shared SVG gradients for 3D Isometric Glass Keycaps (.tecla) -->
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <linearGradient id="keyShell" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#222224"/>
+      <stop offset="55%" stop-color="#111113"/>
+      <stop offset="100%" stop-color="#050506"/>
+    </linearGradient>
+    <linearGradient id="keyTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2c2c30"/>
+      <stop offset="100%" stop-color="#121214"/>
+    </linearGradient>
+    <linearGradient id="keyEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.45)"/>
+      <stop offset="50%" stop-color="rgba(255,255,255,0.12)"/>
+      <stop offset="100%" stop-color="rgba(0,200,150,0.45)"/>
+    </linearGradient>
+  </defs>
+</svg>
 
-<main id="inicio">
-  <!-- 1. Centered Editorial Hero + Film-Grain Artwork Frame -->
-  <section class="hero band-cream">
-    <div class="container">
-      <div class="hero-center" data-reveal>
-        <div class="hero-kicker">Software operativo, apps internas e IA · Colombia</div>
-        <h1>De operar en Excel a sistemas <span class="muted">que trabajan por ti.</span></h1>
-        <p class="hero-sub">
-          Construimos conciliadores bancarios para tu ERP, cotizadores B2B, agentes en WhatsApp oficial, tableros gerenciales y apps internas con precio fijo en pesos colombianos.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#contacto">Pedir diagnóstico gratis</a>
-          <a class="btn btn-secondary" href="#demo">
-            <span>Probar demo en vivo</span>
-            <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></span>
-          </a>
-          <a class="btn btn-secondary" data-whatsapp-cta href="#" target="_blank" rel="noopener noreferrer" hidden>Escribir por WhatsApp</a>
-        </div>
-        <p class="hero-micro">Desde $1.100.000 COP · Pago 50/50 por hitos · 100% acreditable al escalar en 30 días</p>
-      </div>
+<!-- Full-Viewport Ambient ASCII Matrix Canvas -->
+<canvas id="bg" aria-hidden="true"></canvas>
 
-      <div class="hero-art-frame" style="--reveal-delay: 80ms;" data-reveal>
-        <div class="art-bg-layer" style="background-image: url('assets/art-hero.jpg?v=2');" aria-hidden="true"></div>
-        <div class="glass-metrics-grid">
-          <div class="glass-stat">
-            <div class="glass-stat-num">7 días</div>
-            <p>Primer producto operando en producción sobre tus propias cuentas y herramientas.</p>
-          </div>
-          <div class="glass-stat">
-            <div class="glass-stat-num">50 / 50</div>
-            <p>Pagas la mitad al aprobar alcance por escrito y el saldo al verificarlo funcionando.</p>
-          </div>
-          <div class="glass-stat">
-            <div class="glass-stat-num">14 días</div>
-            <p>Ajuste fino incluido después de salir a producción, sin comisiones sobre tus ventas.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. Integration Stack Strip -->
-  <div class="stack-strip band-cream">
-    <div class="container">
-      <p class="stack-label">Sistemas y plataformas con los que integramos tu operación:</p>
-      <div class="stack-logos">
-        <span>Siigo</span>
-        <span>Alegra</span>
-        <span>World Office</span>
-        <span>Bancolombia</span>
-        <span>Wompi</span>
-        <span>WhatsApp API</span>
-        <span>Supabase</span>
+<div class="pagina">
+  <!-- 1. Minimal Top Bar (.franja) -->
+  <div class="franja">
+    <div class="franja-inner">
+      <a class="franja-brand" href="#inicio">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Tensor · Colombia</span>
+      </a>
+      <nav class="franja-nav" aria-label="Navegación principal">
+        <a href="#demo">Demo</a>
+        <a href="#productos">Productos</a>
+        <a href="#planes">Precios</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="franja-right">
+        <a class="lang-pill" href="en/" aria-label="English USD site">EN · USD</a>
+        <a class="franja-cta" href="#contacto">Diagnóstico</a>
       </div>
     </div>
   </div>
 
-  <!-- 3. Interactive 01-05 Products Showcase (Claura Services Pattern) -->
-  <section id="productos" class="band-cream">
-    <div class="container">
-      <div class="section-split-head" data-reveal>
-        <div>
-          <span class="section-pill"><span class="pill-dot" aria-hidden="true"></span>Qué construimos</span>
-          <h2>Cinco sistemas reales, <span class="muted">listos para operar.</span></h2>
-        </div>
-        <p>Puedes empezar por un solo producto con Arranque Rápido ($1.1M COP) y sumar módulos a medida que compruebas el retorno en tu caja.</p>
-      </div>
-
-      <div class="showcase-grid" data-reveal>
-        <div class="showcase-list" role="tablist" aria-label="Catálogo de productos">
-          <button class="showcase-item" id="stab-01" role="tab" aria-selected="true" aria-controls="spanel-01" data-showcase-tab="01">
-            <span class="s-title">Conciliador Bancario &amp; ERP</span>
-            <span class="s-num">01</span>
-          </button>
-          <button class="showcase-item" id="stab-02" role="tab" aria-selected="false" aria-controls="spanel-02" tabindex="-1" data-showcase-tab="02">
-            <span class="s-title">Cotizador B2B &amp; Pedidos</span>
-            <span class="s-num">02</span>
-          </button>
-          <button class="showcase-item" id="stab-03" role="tab" aria-selected="false" aria-controls="spanel-03" tabindex="-1" data-showcase-tab="03">
-            <span class="s-title">WhatsApp API + CRM</span>
-            <span class="s-num">03</span>
-          </button>
-          <button class="showcase-item" id="stab-04" role="tab" aria-selected="false" aria-controls="spanel-04" tabindex="-1" data-showcase-tab="04">
-            <span class="s-title">Tablero Gerencial en Vivo</span>
-            <span class="s-num">04</span>
-          </button>
-          <button class="showcase-item" id="stab-05" role="tab" aria-selected="false" aria-controls="spanel-05" tabindex="-1" data-showcase-tab="05">
-            <span class="s-title">App Interna / Portal</span>
-            <span class="s-num">05</span>
-          </button>
-        </div>
-
-        <div class="showcase-stage">
-          <div class="showcase-panel" id="spanel-01" role="tabpanel" aria-labelledby="stab-01" data-showcase-panel="01">
-            <div class="showcase-visual" style="background-image: url('assets/art-metrics.jpg?v=2');">
-              <span class="visual-chip">01 · FINANZAS Y ERP</span>
-              <div class="visual-headline">Extractos, pasarelas y XML cuadrados sin digitar</div>
-            </div>
-            <div class="showcase-copy">
-              <p>Cruza Bancolombia, Davivienda, BBVA, Wompi, PayU y datáfonos contra facturas y órdenes de compra hacia Siigo, Alegra, World Office o Excel.</p>
-              <ul class="showcase-bullets">
-                <li>Validación determinista en código de NIT, IVA, retenciones y pagos agrupados</li>
-                <li>Panel limpio donde tu contador aprueba solo las excepciones reales</li>
-              </ul>
-              <div class="showcase-foot">
-                <span class="showcase-price">Desde $1.100.000 COP + $350k/mes</span>
-                <a class="btn btn-primary" href="#contacto" data-topic="Conciliador Bancario y ERP">↳ Cotizar este producto</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="showcase-panel" id="spanel-02" role="tabpanel" aria-labelledby="stab-02" data-showcase-panel="02" hidden>
-            <div class="showcase-visual" style="background-image: url('assets/art-hero.jpg?v=2');">
-              <span class="visual-chip">02 · VENTAS B2B</span>
-              <div class="visual-headline">Cotizaciones y pedidos validados contra stock en minutos</div>
-            </div>
-            <div class="showcase-copy">
-              <p>Recibe solicitudes por portal web, Excel, PDF, correo o WhatsApp oficial, aplica descuentos por segmento y valida inventario y cupo de cartera en tu ERP.</p>
-              <ul class="showcase-bullets">
-                <li>Cálculo automático de precios por cliente, IVA y márgenes mínimos</li>
-                <li>Genera resumen PDF y orden estructurada lista para facturar o despachar</li>
-              </ul>
-              <div class="showcase-foot">
-                <span class="showcase-price">Desde $1.100.000 COP + $350k/mes</span>
-                <a class="btn btn-primary" href="#contacto" data-topic="Cotizador B2B y Portal de Pedidos">↳ Cotizar este producto</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="showcase-panel" id="spanel-03" role="tabpanel" aria-labelledby="stab-03" data-showcase-panel="03" hidden>
-            <div class="showcase-visual" style="background-image: url('assets/art-cta.jpg?v=2');">
-              <span class="visual-chip">03 · CANAL OFICIAL + CRM</span>
-              <div class="visual-headline">Calificación 24/7 en API oficial con pase limpio a humano</div>
-            </div>
-            <div class="showcase-copy">
-              <p>Atiende prospectos por la API oficial de WhatsApp Business, agenda en Google Calendar, guarda cada lead en base SQL propia y transfiere a tu asesor cuando lo solicitan.</p>
-              <ul class="showcase-bullets">
-                <li>Cumplimiento técnico de Ley 1581 (baja inmediata) y horarios Ley 2300</li>
-                <li>Alertas instantáneas a tu equipo con control de intervención humana</li>
-              </ul>
-              <div class="showcase-foot">
-                <span class="showcase-price">Desde $1.100.000 COP + $350k/mes</span>
-                <a class="btn btn-primary" href="#contacto" data-topic="Agente WhatsApp Business API + CRM">↳ Cotizar este producto</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="showcase-panel" id="spanel-04" role="tabpanel" aria-labelledby="stab-04" data-showcase-panel="04" hidden>
-            <div class="showcase-visual" style="background-image: url('assets/art-metrics.jpg?v=2');">
-              <span class="visual-chip">04 · VISIBILIDAD GERENCIAL</span>
-              <div class="visual-headline">Caja, cartera y ventas en vivo sin reportes manuales</div>
-            </div>
-            <div class="showcase-copy">
-              <p>Consolida flujo de caja diario, cartera vencida por edades, pedidos abiertos y ventas por asesor en un panel web actualizado automáticamente.</p>
-              <ul class="showcase-bullets">
-                <li>Alertas automáticas de vencimientos, stock crítico y descuadres</li>
-                <li>Acceso web seguro para gerencia, contabilidad y dirección comercial</li>
-              </ul>
-              <div class="showcase-foot">
-                <span class="showcase-price">Desde $1.100.000 COP + $350k/mes</span>
-                <a class="btn btn-primary" href="#contacto" data-topic="Tablero Gerencial en Tiempo Real">↳ Cotizar este producto</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="showcase-panel" id="spanel-05" role="tabpanel" aria-labelledby="stab-05" data-showcase-panel="05" hidden>
-            <div class="showcase-visual" style="background-image: url('assets/art-cta.jpg?v=2');">
-              <span class="visual-chip">05 · SOFTWARE A MEDIDA</span>
-              <div class="visual-headline">Apps internas y portales con 100% propiedad del código</div>
-            </div>
-            <div class="showcase-copy">
-              <p>Cuando Excel se quedó corto y ningún SaaS encaja con tus reglas: construimos aplicaciones web ligeras para aprobaciones, bodega o portales de clientes.</p>
-              <ul class="showcase-bullets">
-                <li>Integrado por API con tu ERP, bancos, correo o WhatsApp Business</li>
-                <li>Sin licencias por usuario ni ataduras: el repositorio es tuyo</li>
-              </ul>
-              <div class="showcase-foot">
-                <span class="showcase-price">Desde $4.800.000 COP + $1.1M/mes</span>
-                <a class="btn btn-primary" href="#contacto" data-topic="App Interna o Portal de Clientes">↳ Cotizar app a medida</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+  <!-- 2. Centered Editorial Bio Hero (.perfil) -->
+  <header id="inicio" class="perfil" data-reveal>
+    <div class="foto-wrap">
+      <button class="foto" type="button" data-emblem aria-label="Activar matriz Tensor Solutions">
+        <img src="assets/icon-dark.svg" alt="Matriz 3x3 de Tensor Solutions" width="76" height="76">
+      </button>
     </div>
-  </section>
+    <h1 class="nome">Tensor Solutions</h1>
+    <p class="bio">
+      <strong>Software operativo, apps internas y automatización con IA en Colombia.</strong>
+      Conciliación bancaria para Siigo, Alegra y World Office, cotizadores B2B, WhatsApp API oficial y tableros gerenciales en precio fijo COP.
+    </p>
+    <div class="hero-actions">
+      <a class="acao" href="#contacto">Pedir diagnóstico gratis</a>
+      <a class="acao acao-ghost" href="#demo">Probar demo en vivo</a>
+      <a class="acao acao-ghost" data-whatsapp-cta href="#" target="_blank" rel="noopener noreferrer" hidden>WhatsApp directo</a>
+    </div>
+    <span class="hint">Pasa el cursor sobre el emblema · Desde $1.1M COP · Pago 50/50</span>
+  </header>
 
-  <!-- 3b. Scroll-Scrubbed Editorial Manifesto (Organic Focus) -->
-  <section class="band-cream" style="padding: 16px 0 92px;" aria-label="Principio de ingeniería Tensor">
-    <div class="container">
-      <div class="manifesto-card" data-reveal>
-        <div class="art-bg-layer" style="background-image: url('assets/art-metrics.jpg?v=2');" aria-hidden="true"></div>
-        <div class="manifesto-inner">
-          <span class="visual-chip">ARQUITECTURA TENSOR · INGENIERÍA DETERMINISTA</span>
-          <p class="manifesto-quote" data-word-reveal>Automatizar una empresa seria exige reglas verificables en código, trazabilidad auditable y <span class="is-accent">control total sobre tus datos,</span> para que tu equipo decida en segundos sobre excepciones reales.</p>
-          <div class="manifesto-meta">
-            <span>Validación determinista + IA</span>
-            <span>100% en tus cuentas y ERP</span>
-            <span>Precio fijo sin comisiones</span>
+  <!-- 3. macOS-Window Bento Hub (.grade) -->
+  <main id="contenido" class="grade">
+
+    <!-- FULL-SPAN TOP WINDOW: LIVE INTERACTIVE WORKBENCH (#demo) -->
+    <section id="demo" class="cartao full" data-reveal>
+      <div class="janela">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="url">besttensor.tech/demo-en-vivo</span>
+      </div>
+
+      <div class="demo-shell">
+        <div class="demo-tabs" role="tablist" aria-label="Demos interactivas de producto">
+          <span class="tab-indicator" aria-hidden="true"></span>
+          <button class="demo-tab" id="dtab-bank" role="tab" aria-selected="true" aria-controls="dpanel-bank" data-demo-tab="bank">01 · Conciliador Bancario &amp; ERP</button>
+          <button class="demo-tab" id="dtab-quote" role="tab" aria-selected="false" aria-controls="dpanel-quote" tabindex="-1" data-demo-tab="quote">02 · Cotizador B2B &amp; Cupo</button>
+        </div>
+
+        <div class="demo-panel" id="dpanel-bank" role="tabpanel" aria-labelledby="dtab-bank" data-demo-panel="bank">
+          <div class="demo-toolbar">
+            <div>
+              <strong class="demo-title">Extracto de muestra · Bancolombia + Wompi → Siigo</strong>
+              <span class="demo-meta">4 movimientos de prueba · Reglas deterministas + aprobación en 1 clic</span>
+            </div>
+            <div class="demo-btns">
+              <button class="acao acao-sm" type="button" data-run-reconcile>Ejecutar conciliación</button>
+              <button class="acao acao-sm acao-ghost" type="button" data-reset-reconcile>Reiniciar</button>
+            </div>
+          </div>
+
+          <div class="demo-table-wrap">
+            <table class="demo-table">
+              <thead>
+                <tr>
+                  <th>Origen</th>
+                  <th>Movimiento bancario</th>
+                  <th>Monto</th>
+                  <th>Cruce ERP (Siigo)</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody data-reconcile-body>
+                <tr data-row="1">
+                  <td class="mono">Bancolombia</td>
+                  <td>Transf. NIT 900.412.881 · Ferretería Central</td>
+                  <td class="mono">$2.450.000</td>
+                  <td>FE-1042 ($2.450.000)</td>
+                  <td><span class="pill pill-pending">Pendiente</span></td>
+                </tr>
+                <tr data-row="2">
+                  <td class="mono">Wompi</td>
+                  <td>Liquidación pago tarjeta · Clínica Vital</td>
+                  <td class="mono">$1.185.800</td>
+                  <td>FE-1045 ($1.200.000 · Dif. -$14.200 comisión)</td>
+                  <td><span class="pill pill-pending">Pendiente</span></td>
+                </tr>
+                <tr data-row="3">
+                  <td class="mono">Davivienda</td>
+                  <td>Abono agrupado · Insumos del Valle</td>
+                  <td class="mono">$3.920.000</td>
+                  <td>FE-1038 ($2.100.000) + FE-1041 ($1.820.000)</td>
+                  <td><span class="pill pill-pending">Pendiente</span></td>
+                </tr>
+                <tr data-row="4">
+                  <td class="mono">Bancolombia</td>
+                  <td>Pago factura · Logística Andina S.A.S.</td>
+                  <td class="mono">$1.680.000</td>
+                  <td>FE-1046 ($1.680.000)</td>
+                  <td><span class="pill pill-pending">Pendiente</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="demo-summary" data-reconcile-summary>
+            Haz clic en <strong>Ejecutar conciliación</strong> para ver cómo el motor cuadra pagos exactos y agrupados y aísla la comisión de Wompi para aprobación en 1 clic.
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- 4. Live Interactive Frosted-Glass Workbench -->
-  <section id="demo" class="band-ivory">
-    <div class="container">
-      <div class="section-center" data-reveal>
-        <span class="section-pill"><span class="pill-dot" aria-hidden="true"></span>Prueba interactiva</span>
-        <h2>Pruébalo en vivo <span class="muted">antes de agendar.</span></h2>
-        <p>Demo interactiva con datos de muestra (sin registro). Ejecuta una conciliación bancaria con excepción de Wompi o valida un pedido B2B contra stock y cupo.</p>
-      </div>
-
-      <div class="workbench-frame" style="background-image: url('assets/art-metrics.jpg?v=2');" data-reveal>
-        <div class="demo-shell">
-          <div class="demo-tabs" role="tablist" aria-label="Demos interactivas de producto">
-            <span class="tab-indicator" aria-hidden="true"></span>
-            <button class="demo-tab" id="dtab-bank" role="tab" aria-selected="true" aria-controls="dpanel-bank" data-demo-tab="bank">01 · Conciliador Bancario &amp; ERP</button>
-            <button class="demo-tab" id="dtab-quote" role="tab" aria-selected="false" aria-controls="dpanel-quote" tabindex="-1" data-demo-tab="quote">02 · Cotizador B2B &amp; Cupo</button>
-          </div>
-
-          <div class="demo-panel" id="dpanel-bank" role="tabpanel" aria-labelledby="dtab-bank" data-demo-panel="bank">
-            <div class="demo-toolbar">
-              <div>
-                <strong class="demo-title">Extracto de muestra · Bancolombia + Wompi → Siigo</strong>
-                <span class="demo-meta">4 movimientos de prueba · Reglas deterministas + aprobación en 1 clic</span>
-              </div>
-              <div class="demo-btns">
-                <button class="btn btn-light" type="button" data-run-reconcile>Ejecutar conciliación</button>
-                <button class="btn btn-secondary" type="button" data-reset-reconcile>Reiniciar</button>
-              </div>
+        <div class="demo-panel" id="dpanel-quote" role="tabpanel" aria-labelledby="dtab-quote" data-demo-panel="quote" hidden>
+          <div class="demo-toolbar">
+            <div>
+              <strong class="demo-title">Cotizador B2B de muestra · Stock, lista y cupo</strong>
+              <span class="demo-meta">Cupo de cartera disponible del cliente: <span class="mono">$8.500.000 COP</span></span>
             </div>
-
-            <div class="demo-table-wrap">
-              <table class="demo-table">
-                <thead>
-                  <tr>
-                    <th>Origen</th>
-                    <th>Movimiento bancario</th>
-                    <th>Monto</th>
-                    <th>Cruce ERP (Siigo)</th>
-                    <th>Estado</th>
-                  </tr>
-                </thead>
-                <tbody data-reconcile-body>
-                  <tr data-row="1">
-                    <td class="mono">Bancolombia</td>
-                    <td>Transf. NIT 900.412.881 · Ferretería Central</td>
-                    <td class="mono">$2.450.000</td>
-                    <td>FE-1042 ($2.450.000)</td>
-                    <td><span class="pill pill-pending">Pendiente</span></td>
-                  </tr>
-                  <tr data-row="2">
-                    <td class="mono">Wompi</td>
-                    <td>Liquidación pago tarjeta · Clínica Vital</td>
-                    <td class="mono">$1.185.800</td>
-                    <td>FE-1045 ($1.200.000 · Dif. -$14.200 comisión)</td>
-                    <td><span class="pill pill-pending">Pendiente</span></td>
-                  </tr>
-                  <tr data-row="3">
-                    <td class="mono">Davivienda</td>
-                    <td>Abono agrupado · Insumos del Valle</td>
-                    <td class="mono">$3.920.000</td>
-                    <td>FE-1038 ($2.100.000) + FE-1041 ($1.820.000)</td>
-                    <td><span class="pill pill-pending">Pendiente</span></td>
-                  </tr>
-                  <tr data-row="4">
-                    <td class="mono">Bancolombia</td>
-                    <td>Pago factura · Logística Andina S.A.S.</td>
-                    <td class="mono">$1.680.000</td>
-                    <td>FE-1046 ($1.680.000)</td>
-                    <td><span class="pill pill-pending">Pendiente</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="demo-summary" data-reconcile-summary>
-              Haz clic en <strong>Ejecutar conciliación</strong> para ver cómo el motor cuadra pagos exactos y agrupados y aísla la comisión de Wompi para aprobación en 1 clic.
+            <div class="demo-tier-toggle">
+              <label for="demo-tier">Lista:</label>
+              <select id="demo-tier" data-quote-tier>
+                <option value="0.90">Mayorista (-10%)</option>
+                <option value="1.00">Lista Base (0%)</option>
+              </select>
             </div>
           </div>
 
-          <div class="demo-panel" id="dpanel-quote" role="tabpanel" aria-labelledby="dtab-quote" data-demo-panel="quote" hidden>
-            <div class="demo-toolbar">
-              <div>
-                <strong class="demo-title">Cotizador B2B de muestra · Stock, lista y cupo</strong>
-                <span class="demo-meta">Cupo de cartera disponible del cliente: <span class="mono">$8.500.000 COP</span></span>
+          <div class="demo-quote-grid">
+            <div class="demo-sku-list">
+              <div class="sku-row">
+                <div>
+                  <strong>SKU-101 · Caja Válvula Industrial 2"</strong>
+                  <span class="sku-sub mono">Base $185.000 · Stock ERP: 42 uds</span>
+                </div>
+                <input type="number" min="0" max="60" value="12" data-sku-qty data-sku-name="SKU-101 Válvula 2&quot;" data-sku-price="185000" data-sku-stock="42" aria-label="Cantidad SKU-101">
               </div>
-              <div class="demo-tier-toggle">
-                <label for="demo-tier">Lista de precios:</label>
-                <select id="demo-tier" data-quote-tier>
-                  <option value="0.90">Mayorista (-10%)</option>
-                  <option value="1.00">Lista Base (0%)</option>
-                </select>
+              <div class="sku-row">
+                <div>
+                  <strong>SKU-204 · Kit Sellos Alta Presión</strong>
+                  <span class="sku-sub mono">Base $92.000 · Stock ERP: 25 uds</span>
+                </div>
+                <input type="number" min="0" max="60" value="18" data-sku-qty data-sku-name="SKU-204 Kit Sellos" data-sku-price="92000" data-sku-stock="25" aria-label="Cantidad SKU-204">
+              </div>
+              <div class="sku-row">
+                <div>
+                  <strong>SKU-309 · Manómetro Acero Inox</strong>
+                  <span class="sku-sub mono">Base $310.000 · Stock ERP: 8 uds</span>
+                </div>
+                <input type="number" min="0" max="60" value="6" data-sku-qty data-sku-name="SKU-309 Manómetro" data-sku-price="310000" data-sku-stock="8" aria-label="Cantidad SKU-309">
               </div>
             </div>
 
-            <div class="demo-quote-grid">
-              <div class="demo-sku-list">
-                <div class="sku-row">
-                  <div>
-                    <strong>SKU-101 · Caja Válvula Industrial 2"</strong>
-                    <span class="sku-sub mono">Base $185.000 · Stock ERP: 42 uds</span>
-                  </div>
-                  <input type="number" min="0" max="60" value="12" data-sku-qty data-sku-name="SKU-101 Válvula 2&quot;" data-sku-price="185000" data-sku-stock="42" aria-label="Cantidad SKU-101">
-                </div>
-                <div class="sku-row">
-                  <div>
-                    <strong>SKU-204 · Kit Sellos Alta Presión</strong>
-                    <span class="sku-sub mono">Base $92.000 · Stock ERP: 25 uds</span>
-                  </div>
-                  <input type="number" min="0" max="60" value="18" data-sku-qty data-sku-name="SKU-204 Kit Sellos" data-sku-price="92000" data-sku-stock="25" aria-label="Cantidad SKU-204">
-                </div>
-                <div class="sku-row">
-                  <div>
-                    <strong>SKU-309 · Manómetro Acero Inox</strong>
-                    <span class="sku-sub mono">Base $310.000 · Stock ERP: 8 uds</span>
-                  </div>
-                  <input type="number" min="0" max="60" value="6" data-sku-qty data-sku-name="SKU-309 Manómetro" data-sku-price="310000" data-sku-stock="8" aria-label="Cantidad SKU-309">
-                </div>
-              </div>
-
-              <div class="demo-quote-box">
-                <span class="demo-kicker">VALIDACIÓN EN TIEMPO REAL</span>
-                <div class="demo-quote-total" data-quote-total>$5.162.400 COP</div>
-                <p class="demo-quote-status" data-quote-status>✓ Stock disponible y dentro del cupo de cartera ($8.500.000 COP).</p>
-                <pre class="demo-json" data-quote-json>{
+            <div class="demo-quote-box">
+              <span class="demo-kicker">VALIDACIÓN EN TIEMPO REAL</span>
+              <div class="demo-quote-total" data-quote-total>$5.162.400 COP</div>
+              <p class="demo-quote-status" data-quote-status>✓ Stock disponible y dentro del cupo de cartera ($8.500.000 COP).</p>
+              <pre class="demo-json" data-quote-json>{
   "cliente_lista": "Mayorista (-10%)",
   "items": 3,
   "subtotal_cop": 5162400,
@@ -517,407 +348,457 @@
   "total_cop": 6143256,
   "estado_erp": "LISTO_PARA_ORDEN"
 }</pre>
-                <a class="btn btn-light" href="#contacto" data-topic="Cotizador B2B y Portal de Pedidos">Quiero esto conectado a mi catálogo</a>
-              </div>
+              <a class="acao acao-sm" href="#contacto" data-topic="Cotizador B2B y Portal de Pedidos">Conectar a mi catálogo</a>
             </div>
           </div>
         </div>
       </div>
+
+      <div class="corpo corpo-tight">
+        <div class="linha-titulo">
+          <h2>Prueba el motor antes de agendar</h2>
+          <span class="selo selo-emerald">Sin registro · Datos de muestra</span>
+        </div>
+        <p class="desc">Todo sistema de Tensor combina lectura con IA y reglas deterministas en código sobre tus propias cuentas. Cero cajas negras y cero comisiones sobre tus ventas.</p>
+      </div>
+    </section>
+
+    <!-- SECTION HEADER: 5 TANGIBLE PRODUCTS -->
+    <div id="productos" class="grid-section-head" data-reveal>
+      <div>
+        <span class="selo">01 — 05 · Catálogo operativo</span>
+        <h2>Cinco sistemas reales listos para producir</h2>
+      </div>
+      <p>Empieza con 1 módulo puntual en Arranque Rápido ($1.1M COP) y escala a medida que compruebas el retorno en tu caja.</p>
     </div>
-  </section>
 
-  <!-- 5. How We Work — Sticky 2-Column Timeline -->
-  <section id="proceso" class="band-cream">
-    <div class="container">
-      <div class="timeline-split">
-        <div class="timeline-sticky" data-reveal>
-          <span class="section-pill"><span class="pill-dot" aria-hidden="true"></span>Cómo trabajamos</span>
-          <h2>Resultados en producción <span class="muted">sin frenar a tu equipo.</span></h2>
-          <p>Auditamos tus datos reales antes de escribir código para entregar en plazo cerrado y con pago 50/50 por hitos.</p>
-          <div class="hero-actions" style="justify-content: flex-start;">
-            <a class="btn btn-primary" href="#contacto">Pedir diagnóstico gratis</a>
-            <a class="btn btn-secondary" href="#planes">Ver planes COP</a>
-          </div>
+    <!-- PRODUCT 01: CONCILIADOR BANCARIO & ERP -->
+    <article class="cartao is-lift" data-reveal>
+      <div class="janela">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="url">besttensor.tech/conciliador-erp</span>
+      </div>
+      <div class="midia">
+        <div class="midia-stage">
+          <canvas class="midia-canvas" data-canvas-scene="ledger" aria-hidden="true"></canvas>
         </div>
-
-        <div class="timeline-cards">
-          <article class="step-card" data-reveal>
-            <div class="step-card-top">
-              <span class="step-circle">01</span>
-              <span class="step-pill">Día 1</span>
-            </div>
-            <h3>Revisión de datos y alcance escrito</h3>
-            <p>Analizamos tus extractos, formatos de pedidos o estructura del ERP y entregamos alcance exacto, cronograma y precio fijo en menos de 24 horas hábiles.</p>
-          </article>
-
-          <article class="step-card" data-reveal style="--reveal-delay: 80ms">
-            <div class="step-card-top">
-              <span class="step-circle">02</span>
-              <span class="step-pill">Días 2 al 6</span>
-            </div>
-            <h3>Ingeniería híbrida y pruebas reales</h3>
-            <p>Construimos el sistema combinando lectura IA con validaciones deterministas en código, probado con casos reales de tu empresa mientras tu equipo trabaja normal.</p>
-          </article>
-
-          <article class="step-card" data-reveal style="--reveal-delay: 140ms">
-            <div class="step-card-top">
-              <span class="step-circle">03</span>
-              <span class="step-pill">Día 7 + 14 días</span>
-            </div>
-            <h3>Despliegue, capacitación y respaldo</h3>
-            <p>Entregamos operando en tus propias cuentas con manual y sesión grabada para tu equipo, más 14 días calendario de ajuste fino sin costo adicional.</p>
-          </article>
+        <span class="stage-tag">01 · Finanzas &amp; ERP</span>
+        <svg class="tecla" viewBox="0 0 100 92" aria-hidden="true">
+          <path d="M10 38 L50 16 L90 38 L90 60 L50 82 L10 60 Z" fill="url(#keyShell)" stroke="url(#keyEdge)" stroke-width="1.2"/>
+          <path d="M16 36 L50 18 L84 36 L50 55 Z" fill="url(#keyTop)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+          <g transform="translate(50 36) scale(1 0.65) rotate(-28)">
+            <polyline points="-12,0 -3,9 14,-8" fill="none" stroke="#00E0A8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </div>
+      <div class="corpo">
+        <div class="linha-titulo-stack">
+          <h2>Conciliador Bancario &amp; ERP</h2>
+          <span class="selo">Bancolombia · Wompi · Siigo · Alegra</span>
+        </div>
+        <p class="desc">Cruza extractos bancarios, pasarelas y datáfonos contra tus facturas y órdenes de compra sin digitar fila por fila.</p>
+        <ul class="specs">
+          <li>Valida NIT, IVA, retenciones y pagos agrupados en código</li>
+          <li>Aísla solo comisiones y excepciones reales en 1 clic</li>
+        </ul>
+        <div class="card-foot">
+          <div class="price-line"><span>Montaje + mantenimiento</span><strong>$1.100.000 + $350k/mes</strong></div>
+          <a class="acao acao-block" href="#contacto" data-topic="Conciliador Bancario y ERP">Cotizar conciliador</a>
         </div>
       </div>
-    </div>
-  </section>
+    </article>
 
-  <!-- 6. Why Tensor — 2-Column Visual Comparison Cards with Pill Marquees -->
-  <section id="comparacion" class="band-ivory">
-    <div class="container">
-      <div class="section-center" data-reveal>
-        <span class="section-pill"><span class="pill-dot" aria-hidden="true"></span>Por qué Tensor</span>
-        <h2>Lo que cambia frente a <span class="muted">seguir en manual.</span></h2>
-        <p>En 2026 un auxiliar de salario mínimo en Colombia cuesta cerca de $2.765.000 COP al mes con prestaciones. Automatizar tus flujos críticos cuesta una fracción.</p>
+    <!-- PRODUCT 02: COTIZADOR B2B & PEDIDOS -->
+    <article class="cartao is-lift" data-reveal style="--reveal-delay: 70ms">
+      <div class="janela">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="url">besttensor.tech/cotizador-b2b</span>
       </div>
-
-      <div class="compare-cards" data-reveal>
-        <div class="compare-visual-card is-muted" style="background-image: url('assets/art-hero.jpg?v=2');">
-          <h3>Operación manual y Excel</h3>
-          <div class="marquee" aria-hidden="true">
-            <div class="marquee-track">
-              <span class="m-pill">Horas cruzando extractos</span>
-              <span class="m-pill">Comisiones sin cuadrar</span>
-              <span class="m-pill">+$2,76M/mes por auxiliar</span>
-              <span class="m-pill">Cotizaciones lentas</span>
-              <span class="m-pill">Chats perdidos de noche</span>
-              <span class="m-pill">Horas cruzando extractos</span>
-              <span class="m-pill">Comisiones sin cuadrar</span>
-              <span class="m-pill">+$2,76M/mes por auxiliar</span>
-              <span class="m-pill">Cotizaciones lentas</span>
-              <span class="m-pill">Chats perdidos de noche</span>
-            </div>
-            <div class="marquee-track is-reverse">
-              <span class="m-pill">Doble digitación en ERP</span>
-              <span class="m-pill">Errores de cierre DIAN</span>
-              <span class="m-pill">Reportes cada lunes</span>
-              <span class="m-pill">Cartera sin seguimiento</span>
-              <span class="m-pill">Doble digitación en ERP</span>
-              <span class="m-pill">Errores de cierre DIAN</span>
-              <span class="m-pill">Reportes cada lunes</span>
-              <span class="m-pill">Cartera sin seguimiento</span>
-            </div>
-          </div>
-          <p>Sumar nómina para tareas repetitivas sube tus costos fijos todos los meses y deja tus cierres y ventas dependiendo de hojas de cálculo frágiles.</p>
+      <div class="midia">
+        <div class="midia-stage">
+          <canvas class="midia-canvas" data-canvas-scene="cube" aria-hidden="true"></canvas>
         </div>
-
-        <div class="compare-visual-card is-warm" style="background-image: url('assets/art-cta.jpg?v=2');">
-          <h3>Con Tensor Solutions</h3>
-          <div class="marquee" aria-hidden="true">
-            <div class="marquee-track">
-              <span class="m-pill">Conciliación en segundos</span>
-              <span class="m-pill">Excepciones en 1 clic</span>
-              <span class="m-pill">Stock y cupo validados</span>
-              <span class="m-pill">Precio fijo + mantenimiento</span>
-              <span class="m-pill">100% en tus cuentas</span>
-              <span class="m-pill">Conciliación en segundos</span>
-              <span class="m-pill">Excepciones en 1 clic</span>
-              <span class="m-pill">Stock y cupo validados</span>
-              <span class="m-pill">Precio fijo + mantenimiento</span>
-              <span class="m-pill">100% en tus cuentas</span>
-            </div>
-            <div class="marquee-track is-reverse">
-              <span class="m-pill">API oficial WhatsApp</span>
-              <span class="m-pill">Pago 50/50 por hitos</span>
-              <span class="m-pill">Ley 1581 y Ley 2300</span>
-              <span class="m-pill">Listo en 7 días hábiles</span>
-              <span class="m-pill">API oficial WhatsApp</span>
-              <span class="m-pill">Pago 50/50 por hitos</span>
-              <span class="m-pill">Ley 1581 y Ley 2300</span>
-              <span class="m-pill">Listo en 7 días hábiles</span>
-            </div>
-          </div>
-          <p>Software operativo tangible desplegado directo en tu infraestructura, con validación determinista en código y sin porcentajes sobre tus ingresos.</p>
+        <span class="stage-tag">02 · Ventas B2B</span>
+        <svg class="tecla" viewBox="0 0 100 92" aria-hidden="true">
+          <path d="M10 38 L50 16 L90 38 L90 60 L50 82 L10 60 Z" fill="url(#keyShell)" stroke="url(#keyEdge)" stroke-width="1.2"/>
+          <path d="M16 36 L50 18 L84 36 L50 55 Z" fill="url(#keyTop)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+          <g transform="translate(50 36) scale(1 0.65) rotate(-28)">
+            <rect x="-10" y="-10" width="20" height="20" rx="3" fill="none" stroke="#f4f4f4" stroke-width="2.4"/>
+            <line x1="-5" y1="0" x2="5" y2="0" stroke="#00E0A8" stroke-width="2.4"/>
+          </g>
+        </svg>
+      </div>
+      <div class="corpo">
+        <div class="linha-titulo-stack">
+          <h2>Cotizador B2B &amp; Pedidos</h2>
+          <span class="selo">Stock · Listas · Cupo Cartera</span>
+        </div>
+        <p class="desc">Recibe solicitudes por portal, Excel, PDF o correo, aplica descuentos por segmento y valida inventario y cupo directo en tu ERP.</p>
+        <ul class="specs">
+          <li>Cálculo automático de tarifas, IVA y márgenes mínimos</li>
+          <li>Genera PDF y orden estructurada lista para facturar</li>
+        </ul>
+        <div class="card-foot">
+          <div class="price-line"><span>Montaje + mantenimiento</span><strong>$1.100.000 + $350k/mes</strong></div>
+          <a class="acao acao-block" href="#contacto" data-topic="Cotizador B2B y Portal de Pedidos">Cotizar cotizador B2B</a>
         </div>
       </div>
-    </div>
-  </section>
+    </article>
 
-  <!-- 7. ROI Calculator — Editorial Metrics Split -->
-  <section id="calculadora" class="band-ivory">
-    <div class="container">
-      <div class="roi-split" data-reveal>
-        <div>
-          <span class="section-pill"><span class="pill-dot" aria-hidden="true"></span>Calculadora orientativa</span>
-          <h2>Estima el impacto mensual <span class="muted">en tu caja.</span></h2>
-          <p class="muted" style="margin-top: 14px;">Ajusta tus horas semanales manuales y el ticket promedio de pedido para comparar contra el mantenimiento fijo.</p>
+    <!-- PRODUCT 03: WHATSAPP API + CRM (3D BINARY GLOBE CANVAS) -->
+    <article class="cartao is-lift" data-reveal>
+      <div class="janela">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="url">besttensor.tech/whatsapp-api-crm</span>
+      </div>
+      <div class="midia">
+        <div class="midia-stage">
+          <canvas class="midia-canvas" data-canvas-scene="globe" aria-hidden="true"></canvas>
+        </div>
+        <span class="stage-tag">03 · Canal Oficial</span>
+        <svg class="tecla" viewBox="0 0 100 92" aria-hidden="true">
+          <path d="M10 38 L50 16 L90 38 L90 60 L50 82 L10 60 Z" fill="url(#keyShell)" stroke="url(#keyEdge)" stroke-width="1.2"/>
+          <path d="M16 36 L50 18 L84 36 L50 55 Z" fill="url(#keyTop)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+          <g transform="translate(50 36) scale(1 0.65) rotate(-28)">
+            <circle cx="0" cy="0" r="11" fill="none" stroke="#f4f4f4" stroke-width="2.2"/>
+            <circle cx="0" cy="0" r="3.5" fill="#00E0A8"/>
+          </g>
+        </svg>
+      </div>
+      <div class="corpo">
+        <div class="linha-titulo-stack">
+          <h2>WhatsApp API + CRM</h2>
+          <span class="selo">API Oficial · Ley 1581 &amp; 2300</span>
+        </div>
+        <p class="desc">Califica prospectos 24/7 por WhatsApp Business API oficial, agenda en Google Calendar y transfiere a tu asesor con historial completo.</p>
+        <ul class="specs">
+          <li>Base de datos SQL propia con trazabilidad de cada lead</li>
+          <li>Ventanas horarias Ley 2300 y pase inmediato a humano</li>
+        </ul>
+        <div class="card-foot">
+          <div class="price-line"><span>Montaje + mantenimiento</span><strong>$1.100.000 + $350k/mes</strong></div>
+          <a class="acao acao-block" href="#contacto" data-topic="Agente WhatsApp Business API + CRM">Cotizar WhatsApp API</a>
+        </div>
+      </div>
+    </article>
 
-          <div class="roi-controls">
-            <div class="field">
+    <!-- PRODUCT 04: TABLERO GERENCIAL EN VIVO -->
+    <article class="cartao is-lift" data-reveal style="--reveal-delay: 70ms">
+      <div class="janela">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="url">besttensor.tech/tablero-gerencial</span>
+      </div>
+      <div class="midia">
+        <div class="midia-stage">
+          <canvas class="midia-canvas" data-canvas-scene="wave" aria-hidden="true"></canvas>
+        </div>
+        <span class="stage-tag">04 · Visibilidad</span>
+        <svg class="tecla" viewBox="0 0 100 92" aria-hidden="true">
+          <path d="M10 38 L50 16 L90 38 L90 60 L50 82 L10 60 Z" fill="url(#keyShell)" stroke="url(#keyEdge)" stroke-width="1.2"/>
+          <path d="M16 36 L50 18 L84 36 L50 55 Z" fill="url(#keyTop)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+          <g transform="translate(50 36) scale(1 0.65) rotate(-28)">
+            <polyline points="-12,6 -5,-4 2,2 12,-9" fill="none" stroke="#00E0A8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </div>
+      <div class="corpo">
+        <div class="linha-titulo-stack">
+          <h2>Tablero Gerencial en Vivo</h2>
+          <span class="selo">Caja · Cartera · Ventas</span>
+        </div>
+        <p class="desc">Consolida flujo de caja diario, cartera vencida por edades y ventas por asesor en un panel web actualizado automáticamente.</p>
+        <ul class="specs">
+          <li>Alertas automáticas de vencimientos, stock crítico y descuadres</li>
+          <li>Acceso web seguro para gerencia, contabilidad y comercial</li>
+        </ul>
+        <div class="card-foot">
+          <div class="price-line"><span>Montaje + mantenimiento</span><strong>$1.100.000 + $350k/mes</strong></div>
+          <a class="acao acao-block" href="#contacto" data-topic="Tablero Gerencial en Tiempo Real">Cotizar tablero gerencial</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- PRODUCT 05 + EMBEDDED ROI CALCULATOR (FULL-SPAN WIDE WINDOW) -->
+    <article class="cartao full" data-reveal>
+      <div class="janela">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="url">besttensor.tech/apps-internas-y-roi</span>
+      </div>
+      <div class="midia midia-wide">
+        <div class="midia-stage">
+          <canvas class="midia-canvas" data-canvas-scene="pipeline" aria-hidden="true"></canvas>
+        </div>
+        <span class="stage-tag">05 · Software a Medida</span>
+        <svg class="tecla" viewBox="0 0 100 92" aria-hidden="true">
+          <path d="M10 38 L50 16 L90 38 L90 60 L50 82 L10 60 Z" fill="url(#keyShell)" stroke="url(#keyEdge)" stroke-width="1.2"/>
+          <path d="M16 36 L50 18 L84 36 L50 55 Z" fill="url(#keyTop)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+          <g transform="translate(50 36) scale(1 0.65) rotate(-28)">
+            <polyline points="-10,-6 -16,0 -10,6" fill="none" stroke="#f4f4f4" stroke-width="2.4" stroke-linecap="round"/>
+            <polyline points="10,-6 16,0 10,6" fill="none" stroke="#00E0A8" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="-3" y1="8" x2="3" y2="-8" stroke="#f4f4f4" stroke-width="2.2"/>
+          </g>
+        </svg>
+      </div>
+      <div class="corpo">
+        <div class="linha-titulo">
+          <h2>App Interna / Portal a Medida</h2>
+          <span class="selo selo-emerald">100% propiedad del código · Desde $4.8M COP</span>
+        </div>
+        <p class="desc">Cuando Excel se quedó corto y ningún SaaS encaja con tus reglas: construimos portales de clientes, apps de bodega o flujos multi-ERP conectados a World Office, SAP, NetSuite o API propia, sin licencias por usuario.</p>
+
+        <!-- Compact Interactive ROI Calculator -->
+        <div id="calculadora" class="roi-strip">
+          <div class="roi-sliders">
+            <div class="roi-field">
               <label for="hours-week">
-                <span>Horas semanales en conciliación, pedidos y reportes</span>
+                <span>Horas semanales manuales (conciliación, pedidos, reportes)</span>
                 <span class="mono" id="hours-val">20 h / sem</span>
               </label>
               <input id="hours-week" type="range" min="5" max="60" value="20">
             </div>
-            <div class="field">
+            <div class="roi-field">
               <label for="ticket-cop">
                 <span>Valor promedio de pedido o venta B2B (COP)</span>
                 <span class="mono" id="ticket-val">$400.000 COP</span>
               </label>
               <input id="ticket-cop" type="range" min="100000" max="5000000" step="100000" value="400000">
             </div>
+            <p class="roi-note">Referencia orientativa: (horas × 4 sem × $18.000 COP costo hora laboral) + (3 cierres recuperados × ticket). Un auxiliar de SMMLV 2026 cuesta ~$2.765.000/mes con prestaciones.</p>
           </div>
-        </div>
-
-        <div class="roi-cards">
-          <div class="roi-metric-row">
-            <div class="roi-card roi-card-dark">
-              <span class="roi-kicker">Impacto mensual referencial</span>
-              <div class="roi-amount" id="roi-output">$2.640.000 COP</div>
+          <div class="roi-readout">
+            <div class="roi-box roi-box-accent">
+              <span class="g-kicker">Impacto mensual referencial</span>
+              <div class="roi-val" id="roi-output">$2.640.000 COP</div>
               <p class="roi-note" id="roi-payback">Frente a Sistema Operativo ($590k/mes) o 7,5× frente a Arranque Rápido ($350k/mes).</p>
             </div>
-            <div class="roi-card">
-              <span class="roi-kicker">Retorno vs. plan</span>
-              <div class="roi-amount" id="roi-multiple">4,5×</div>
+            <div class="roi-box">
+              <span class="g-kicker">Retorno vs. plan</span>
+              <div class="roi-val" id="roi-multiple">4,5×</div>
               <p class="roi-note">Relación orientativa mensual.</p>
             </div>
           </div>
-          <div class="roi-card">
-            <p class="roi-note">Estimación orientativa ajustable: (horas × 4 semanas × $18.000 COP costo hora laboral con prestaciones) + (3 cierres adicionales × valor pedido).</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- FULL-SPAN PRICING WINDOW (#planes) -->
+    <section id="planes" class="cartao full" data-reveal>
+      <div class="janela">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="url">besttensor.tech/planes-lanzamiento-cop</span>
+      </div>
+      <div class="corpo corpo-tight">
+        <div class="linha-titulo">
+          <h2>Tarifas claras en COP, cero porcentajes</h2>
+          <span class="selo selo-emerald">Pago 50/50 por hitos · 14 días de garantía</span>
+        </div>
+        <p class="desc">Montaje fijo más mantenimiento mensual. Sin comisiones ocultas sobre tus ventas ni ataduras.</p>
+
+        <div class="pricing-grid">
+          <article class="p-tier">
+            <div>
+              <span class="selo">Entrada · 7 días hábiles</span>
+              <h3 style="margin-top:12px;">Arranque Rápido</h3>
+              <div class="p-price">$1.100.000 COP</div>
+              <div class="p-sub">Montaje único + $350.000 / mes</div>
+              <ul class="p-list">
+                <li>1 producto en producción a elegir: Conciliador ERP, WhatsApp API + CRM o Tablero Gerencial</li>
+                <li>Instalado y probado en tus propias cuentas</li>
+                <li>Manual operativo y capacitación grabada</li>
+                <li><strong>100% del montaje acreditable</strong> al subir a Sistema Operativo en 30 días</li>
+              </ul>
+            </div>
+            <a class="acao acao-ghost acao-block" href="#contacto" data-topic="Arranque Rápido ($1.1M + $350k/mes)">Elegir Arranque Rápido</a>
+          </article>
+
+          <article class="p-tier featured">
+            <div>
+              <span class="selo selo-emerald">Recomendado · 7 a 12 días</span>
+              <h3 style="margin-top:12px;">Sistema Operativo</h3>
+              <div class="p-price">$2.400.000 COP</div>
+              <div class="p-sub">Montaje único + $590.000 / mes</div>
+              <div class="p-anchor">Menos del 22% de 1 empleado SMMLV 2026 (~$2,76M/mes)</div>
+              <ul class="p-list">
+                <li>2 productos integrados a elegir (ej. Conciliador ERP + Cotizador B2B o WhatsApp API + CRM)</li>
+                <li>Panel web para aprobar excepciones en 1 clic</li>
+                <li>Soporte prioritario, monitoreo y ajuste de reglas</li>
+                <li>14 días calendario de ajuste fino en producción</li>
+              </ul>
+            </div>
+            <a class="acao acao-block" href="#contacto" data-topic="Sistema Operativo ($2.4M + $590k/mes)">Elegir Sistema Operativo</a>
+          </article>
+
+          <article class="p-tier">
+            <div>
+              <span class="selo">A medida · 14 a 21 días</span>
+              <h3 style="margin-top:12px;">App &amp; Multi-ERP</h3>
+              <div class="p-price">Desde $4.800.000</div>
+              <div class="p-sub">Montaje único + $1.100.000 / mes</div>
+              <ul class="p-list">
+                <li>App interna o portal de clientes con 100% propiedad del código</li>
+                <li>Integración bidireccional World Office, SAP, NetSuite o API propia</li>
+                <li>Múltiples módulos (multibanco, multi-NIT, roles por área)</li>
+                <li>Bolsa mensual de evolución + SLA directo de ingeniería</li>
+              </ul>
+            </div>
+            <a class="acao acao-ghost acao-block" href="#contacto" data-topic="App y Multi-ERP (Desde $4.8M + $1.1M/mes)">Cotizar App &amp; Multi-ERP</a>
+          </article>
+        </div>
+
+        <div class="guarantees-row">
+          <div class="g-card">
+            <span class="g-kicker">Pago por hitos 50 / 50</span>
+            <p>50% al aprobar el alcance por escrito y 50% al verificar el sistema operando en tus cuentas.</p>
+          </div>
+          <div class="g-card">
+            <span class="g-kicker">100% en tus cuentas</span>
+            <p>Tu empresa conserva propiedad total de cuentas, ERP, repositorio y bases de datos (Ley 1581).</p>
+          </div>
+          <div class="g-card">
+            <span class="g-kicker">Garantía de 14 días</span>
+            <p>Ajustes y correcciones sobre el alcance entregado durante 14 días calendario sin costo adicional.</p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 8. Fixed-Price + Maintenance Launch Tiers -->
-  <section id="planes" class="band-cream">
-    <div class="container">
-      <div class="section-center" data-reveal>
-        <span class="section-pill"><span class="pill-dot" aria-hidden="true"></span>Precios de lanzamiento COP</span>
-        <h2>Tarifas claras, <span class="muted">sin comisiones ocultas.</span></h2>
-        <p>Montaje fijo + mantenimiento mensual. Pago 50% al aprobar alcance escrito y 50% al verificar el sistema operando en tus cuentas.</p>
+    <!-- BOTTOM LEFT WINDOW: PROCESS & STACK (#proceso) -->
+    <section id="proceso" class="cartao" data-reveal>
+      <div class="janela">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="url">besttensor.tech/como-trabajamos</span>
       </div>
-
-      <div class="pricing-grid" data-reveal>
-        <article class="p-card">
-          <div>
-            <span class="p-tag">ENTRADA · 7 DÍAS HÁBILES</span>
-            <h3>Arranque Rápido</h3>
-            <p class="p-for">Ideal para validar retorno real en 1 producto puntual antes de escalar.</p>
-            <div class="p-price">$1.100.000 COP</div>
-            <div class="p-sub">Montaje único + $350.000 COP / mes</div>
-            <ul>
-              <li>1 producto en producción a elegir: Conciliador Bancario/ERP, Agente WhatsApp API + CRM ligero o Tablero Gerencial</li>
-              <li>Instalado y probado directo sobre tus propias cuentas</li>
-              <li>Manual operativo y capacitación grabada para tu equipo</li>
-              <li>Monitoreo mensual, estabilidad de integraciones y soporte</li>
-              <li><strong>100% del montaje acreditable</strong> al subir a Sistema Operativo en 30 días</li>
-            </ul>
-          </div>
-          <a class="btn btn-secondary" href="#contacto" data-topic="Arranque Rápido ($1.1M + $350k/mes)">Elegir Arranque Rápido</a>
-        </article>
-
-        <article class="p-card featured">
-          <div>
-            <span class="p-tag">RECOMENDADO · 7 A 12 DÍAS HÁBILES</span>
-            <h3>Sistema Operativo</h3>
-            <p class="p-for">Ideal para pymes con área contable y comercial activa.</p>
-            <div class="p-price">$2.400.000 COP</div>
-            <div class="p-sub">Montaje único + $590.000 COP / mes</div>
-            <div class="p-anchor">Menos del 22% del costo de 1 empleado de SMMLV 2026 (~$2,76M/mes)</div>
-            <ul>
-              <li>2 productos integrados a elegir (ej. Conciliador Bancario/ERP + Cotizador B2B o WhatsApp API + CRM)</li>
-              <li>Panel web de control para aprobar excepciones en 1 clic</li>
-              <li>Capacitación a equipos administrativo y comercial + documentación</li>
-              <li>Soporte prioritario, monitoreo continuo y ajuste de reglas</li>
-              <li>14 días calendario de ajuste fino en producción incluidos</li>
-            </ul>
-          </div>
-          <a class="btn btn-light" href="#contacto" data-topic="Sistema Operativo ($2.4M + $590k/mes)">Elegir Sistema Operativo</a>
-        </article>
-
-        <article class="p-card">
-          <div>
-            <span class="p-tag">SOFTWARE A MEDIDA · 14 A 21 DÍAS</span>
-            <h3>App &amp; Multi-ERP</h3>
-            <p class="p-for">Ideal para distribuidoras, importadoras, firmas contables o multi-sede.</p>
-            <div class="p-price">Desde $4.800.000 COP</div>
-            <div class="p-sub">Montaje único + $1.100.000 COP / mes</div>
-            <ul>
-              <li>App interna o portal de clientes a medida con 100% propiedad del código</li>
-              <li>Integraciones bidireccionales con World Office, SAP, NetSuite o ERP propio</li>
-              <li>Múltiples módulos (conciliación multibanco, cotizador, tablero gerencial)</li>
-              <li>Bolsa mensual de evolución para nuevas reglas y reportes</li>
-              <li>SLA prioritario con canal directo de ingeniería</li>
-            </ul>
-          </div>
-          <a class="btn btn-secondary" href="#contacto" data-topic="App y Multi-ERP (Desde $4.8M + $1.1M/mes)">Cotizar App &amp; Multi-ERP</a>
-        </article>
-      </div>
-
-      <div class="matrix-wrap" aria-label="Comparativa detallada de planes" data-reveal>
-        <table class="compare-table">
-          <thead>
-            <tr>
-              <th>Qué incluye</th>
-              <th>Arranque Rápido</th>
-              <th class="col-rec">Sistema Operativo</th>
-              <th>App &amp; Multi-ERP</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Productos conectados</td>
-              <td>1 producto a elegir</td>
-              <td class="col-rec">2 productos integrados</td>
-              <td>App a medida + 3+ módulos</td>
-            </tr>
-            <tr>
-              <td>Conciliador Bancario &amp; ERP</td>
-              <td>Opcional (#1)</td>
-              <td class="col-rec">Incluido / configurable</td>
-              <td>Multibanco + multi-NIT</td>
-            </tr>
-            <tr>
-              <td>Cotizador B2B / WhatsApp API + CRM</td>
-              <td>Opcional (#1)</td>
-              <td class="col-rec">Incluido / configurable</td>
-              <td>Completo + portal web</td>
-            </tr>
-            <tr>
-              <td>Panel de excepciones / Tablero KPIs</td>
-              <td>Alertas o tablero básico</td>
-              <td class="col-rec">Panel de aprobación en 1 clic</td>
-              <td>App / Portal con roles por área</td>
-            </tr>
-            <tr>
-              <td>ERPs compatibles</td>
-              <td>Siigo, Alegra, Excel</td>
-              <td class="col-rec">Siigo, Alegra, World Office</td>
-              <td>World Office, SAP, NetSuite, API</td>
-            </tr>
-            <tr>
-              <td>Mantenimiento y soporte</td>
-              <td>Monitoreo + soporte estándar</td>
-              <td class="col-rec">Monitoreo + soporte prioritario</td>
-              <td>SLA directo + evolución mensual</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="offer-guarantees" data-reveal>
-        <div class="guarantee-item">
-          <span class="g-kicker">PAGO POR HITOS 50 / 50</span>
-          <p>Pagas el 50% al aprobar el alcance escrito y el 50% restante al verificar el producto operando en tus cuentas.</p>
+      <div class="corpo corpo-tight">
+        <div class="linha-titulo">
+          <h2>En producción sin frenar tu equipo</h2>
+          <span class="selo">3 pasos</span>
         </div>
-        <div class="guarantee-item">
-          <span class="g-kicker">BONOS INCLUIDOS</span>
-          <p>Revisión previa de datos del ERP, manual + capacitación grabada para tu equipo y 14 días de ajuste fino sin costo adicional.</p>
+        <div class="steps-list">
+          <div class="step-row">
+            <div class="step-head">
+              <strong>Revisión de datos y alcance escrito</strong>
+              <span class="step-num">01 · DÍA 1</span>
+            </div>
+            <p>Auditamos extractos, formatos de pedidos o estructura de tu ERP y entregamos precio fijo y cronograma en menos de 24 horas hábiles.</p>
+          </div>
+          <div class="step-row">
+            <div class="step-head">
+              <strong>Ingeniería híbrida con pruebas reales</strong>
+              <span class="step-num">02 · DÍAS 2–6</span>
+            </div>
+            <p>Construimos reglas deterministas en código + lectura IA probadas con casos reales de tu empresa mientras tu equipo trabaja normal.</p>
+          </div>
+          <div class="step-row">
+            <div class="step-head">
+              <strong>Despliegue, capacitación y 14 días de respaldo</strong>
+              <span class="step-num">03 · DÍA 7+</span>
+            </div>
+            <p>Salimos a producción en tus cuentas con manual, sesión grabada y 14 días calendario de ajuste fino incluidos.</p>
+          </div>
         </div>
-        <div class="guarantee-item">
-          <span class="g-kicker">CERO COMISIONES</span>
-          <p>Tarifa fija sin porcentajes sobre tus ventas. Los consumos de APIs externas se pagan directo en tus cuentas sin recargos.</p>
+        <div class="stack-tags" aria-label="Plataformas compatibles">
+          <span class="selo">Siigo</span>
+          <span class="selo">Alegra</span>
+          <span class="selo">World Office</span>
+          <span class="selo">Bancolombia</span>
+          <span class="selo">Wompi</span>
+          <span class="selo">WhatsApp API</span>
+          <span class="selo">Supabase</span>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 9. Interactive FAQ Accordion (Claura + to ×) -->
-  <section id="faq" class="band-ivory">
-    <div class="container">
-      <div class="section-center" data-reveal>
-        <span class="section-pill"><span class="pill-dot" aria-hidden="true"></span>FAQ</span>
-        <h2>Tus dudas, <span class="muted">resueltas sin rodeos.</span></h2>
+    <!-- BOTTOM RIGHT WINDOW: FAQ ACCORDION (#faq) -->
+    <section id="faq" class="cartao" data-reveal style="--reveal-delay: 70ms">
+      <div class="janela">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="url">besttensor.tech/faq</span>
       </div>
+      <div class="corpo corpo-tight">
+        <div class="linha-titulo">
+          <h2>Preguntas frecuentes</h2>
+          <span class="selo">Sin rodeos</span>
+        </div>
 
-      <div class="faq-accordion" data-reveal>
-        <div class="faq-item is-open">
-          <button class="faq-trigger" type="button" aria-expanded="true" data-faq-trigger>
-            <span>Siigo o Alegra ya descargan XML de la DIAN, ¿qué resuelve Tensor?</span>
-            <span class="faq-plus" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-answer-wrap">
-            <div class="faq-answer-inner">
-              <p>Resolvemos justo lo que los ERP genéricos dejan manual: conciliación multibanco con comisiones de pasarelas (Wompi, PayU, datáfonos), pagos agrupados de varias facturas, cruces contra órdenes de compra, cotizadores B2B, apps internas y tableros gerenciales conectados en vivo.</p>
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button class="faq-trigger" type="button" aria-expanded="true" data-faq-trigger>
+              <span>Siigo o Alegra ya descargan XML de la DIAN, ¿qué resuelve Tensor?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p>Resolvemos justo lo que los ERP dejan manual: conciliación multibanco con comisiones de Wompi, PayU o datáfonos, pagos agrupados de varias facturas, cotizadores B2B, apps internas y tableros gerenciales conectados en vivo.</p>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="faq-item">
-          <button class="faq-trigger" type="button" aria-expanded="false" data-faq-trigger>
-            <span>¿Qué cubre el mantenimiento mensual y quién paga las APIs externas?</span>
-            <span class="faq-plus" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-answer-wrap">
-            <div class="faq-answer-inner">
-              <p>El mantenimiento cubre monitoreo continuo, ajustes ante cambios de formatos bancarios, pasarelas o ERP y soporte técnico. Los consumos de WhatsApp Business API, modelos de IA o nube se pagan directo en tus cuentas sin sobrecostos.</p>
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" data-faq-trigger>
+              <span>¿Qué cubre el mantenimiento mensual y quién paga las APIs?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p>Cubre monitoreo continuo, ajustes ante cambios de bancos, pasarelas o ERP y soporte técnico. Los consumos directos de WhatsApp Business API, modelos de IA o nube se pagan en tus cuentas sin sobrecostos.</p>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="faq-item">
-          <button class="faq-trigger" type="button" aria-expanded="false" data-faq-trigger>
-            <span>¿Cómo funciona el pago 50/50 y el crédito del 100% en Arranque Rápido?</span>
-            <span class="faq-plus" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-answer-wrap">
-            <div class="faq-answer-inner">
-              <p>Inicias con el 50% al aprobar el alcance escrito y pagas el 50% restante al confirmar la salida a producción. Si empiezas con Arranque Rápido ($1.1M) y subes a Sistema Operativo en los primeros 30 días, descontamos el 100% del montaje inicial.</p>
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" data-faq-trigger>
+              <span>¿Cómo funciona el pago 50/50 y el crédito del 100%?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p>Pagas 50% al aprobar alcance por escrito y 50% al confirmar la salida a producción. Si empiezas con Arranque Rápido ($1.1M) y escalas a Sistema Operativo en 30 días, descontamos el 100% del montaje inicial.</p>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="faq-item">
-          <button class="faq-trigger" type="button" aria-expanded="false" data-faq-trigger>
-            <span>¿Mi número de WhatsApp corre riesgo de bloqueo?</span>
-            <span class="faq-plus" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-answer-wrap">
-            <div class="faq-answer-inner">
-              <p>Trabajamos únicamente por la API oficial de WhatsApp Business respetando horarios de la Ley 2300 de 2023. Si un cliente pide hablar con una persona, el bot se detiene al instante y entrega el contexto a tu equipo.</p>
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" data-faq-trigger>
+              <span>¿Mi número de WhatsApp corre riesgo de bloqueo?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p>Trabajamos únicamente por la API oficial de WhatsApp Business respetando horarios de la Ley 2300 de 2023. Si un cliente pide hablar con una persona, el bot se detiene al instante y entrega el contexto a tu equipo.</p>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="faq-item">
-          <button class="faq-trigger" type="button" aria-expanded="false" data-faq-trigger>
-            <span>¿Quién controla nuestra información y qué cubre la garantía?</span>
-            <span class="faq-plus" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-answer-wrap">
-            <div class="faq-answer-inner">
-              <p>Tu empresa conserva el 100% del control sobre cuentas, código y datos bajo la Ley 1581 de 2012. Garantizamos entrega en el plazo acordado más 14 días calendario de ajustes incluidos. <a class="inline-link" href="privacidad.html">Ver política de datos y garantía</a>.</p>
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" data-faq-trigger>
+              <span>¿Quién controla nuestra información y qué cubre la garantía?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p>Tu empresa conserva el 100% del control sobre cuentas, código y datos bajo la Ley 1581 de 2012, más 14 días calendario de ajustes incluidos. <a class="inline-link" href="privacidad.html">Ver política de datos y garantía</a>.</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 10. Split CTA & Contact Form (Claura Art Card + Radio Pill Chips) -->
-  <section id="contacto" class="band-ivory">
-    <div class="container">
-      <div class="contact-split" data-reveal>
-        <div class="contact-art-card" style="background-image: url('assets/art-cta.jpg?v=2');">
-          <span class="visual-chip">DIAGNÓSTICO SIN COSTO · &lt; 24 H</span>
-          <h2>Convierte el Excel en claridad operativa, hoy.</h2>
-          <p>Cuéntanos qué ERP o proceso quieres ordenar primero. Te respondemos en menos de 24 horas hábiles con alcance concreto y precio fijo cerrado.</p>
+    <!-- FULL-SPAN DIRECT CONTACT WINDOW (#contacto) -->
+    <section id="contacto" class="cartao full" data-reveal>
+      <div class="janela">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="url">besttensor.tech/diagnostico</span>
+      </div>
+      <div class="corpo corpo-tight">
+        <div class="linha-titulo">
+          <h2>Pedir diagnóstico sin costo</h2>
+          <span class="selo selo-emerald">Respuesta &lt; 24h hábiles</span>
         </div>
+        <p class="desc">Selecciona el módulo o plan que quieres ordenar primero. Te respondemos con alcance escrito y precio fijo cerrado.</p>
 
         <form class="contact-form" id="lead-form" data-lead-form>
           <div>
-            <label class="field-lbl" for="f-name">Tu nombre y empresa *</label>
-            <input id="f-name" data-lead-name type="text" placeholder="Ej. Laura Gómez · Distribuidora Norte" required>
-          </div>
-          <div>
-            <label class="field-lbl" for="f-contact">Tu correo o WhatsApp de respuesta (opcional)</label>
-            <input id="f-contact" data-lead-contact type="text" placeholder="Ej. gerencia@tuempresa.co o +57 300...">
-          </div>
-          <div>
-            <span class="field-lbl">Producto o plan de interés</span>
             <input type="hidden" data-lead-topic value="Sistema Operativo ($2.4M + $590k/mes)">
             <div class="chip-group" role="group" aria-label="Seleccionar plan o producto">
               <button class="radio-chip is-selected" type="button" aria-pressed="true" data-topic-chip="Sistema Operativo ($2.4M + $590k/mes)"><span class="chip-dot" aria-hidden="true"></span>Sistema Operativo ($2.4M)</button>
@@ -927,92 +808,61 @@
               <button class="radio-chip" type="button" aria-pressed="false" data-topic-chip="Cotizador B2B y Portal de Pedidos"><span class="chip-dot" aria-hidden="true"></span>Cotizador B2B</button>
               <button class="radio-chip" type="button" aria-pressed="false" data-topic-chip="Agente WhatsApp Business API + CRM"><span class="chip-dot" aria-hidden="true"></span>WhatsApp API + CRM</button>
               <button class="radio-chip" type="button" aria-pressed="false" data-topic-chip="Tablero Gerencial en Tiempo Real"><span class="chip-dot" aria-hidden="true"></span>Tablero Gerencial</button>
-              <button class="radio-chip" type="button" aria-pressed="false" data-topic-chip="App Interna o Portal de Clientes"><span class="chip-dot" aria-hidden="true"></span>App Interna</button>
             </div>
           </div>
-          <div>
-            <label class="field-lbl" for="f-msg">Cuéntanos tu ERP y volumen mensual (opcional)</label>
-            <textarea id="f-msg" data-lead-msg rows="3" placeholder="Ej. Usamos Siigo + Bancolombia + Wompi con unas 300 transacciones/mes"></textarea>
+
+          <div class="campos">
+            <div class="campo">
+              <label for="f-name">Nombre y empresa *</label>
+              <input id="f-name" data-lead-name type="text" placeholder="Ej. Laura Gómez · Distribuidora Norte" required>
+            </div>
+            <div class="campo">
+              <label for="f-contact">Correo o WhatsApp</label>
+              <input id="f-contact" data-lead-contact type="text" placeholder="Ej. gerencia@tuempresa.co">
+            </div>
+            <div class="campo">
+              <label for="f-msg">ERP y volumen mensual</label>
+              <input id="f-msg" data-lead-msg type="text" placeholder="Ej. Siigo + Bancolombia · 300 mov/mes">
+            </div>
           </div>
+
           <div class="form-actions">
-            <button class="btn btn-primary" type="submit">Preparar correo de diagnóstico</button>
-            <a class="btn btn-secondary" data-whatsapp-cta href="#" target="_blank" rel="noopener noreferrer" hidden>Escribir por WhatsApp</a>
-            <button class="btn btn-secondary" type="button" data-copy-email>Copiar correo</button>
+            <button class="acao" type="submit">Preparar correo de diagnóstico</button>
+            <a class="acao acao-ghost" data-whatsapp-cta href="#" target="_blank" rel="noopener noreferrer" hidden>Escribir por WhatsApp</a>
+            <button class="acao acao-ghost" type="button" data-copy-email>Copiar correo</button>
           </div>
+
           <div class="form-fallback" data-form-fallback role="status" aria-live="polite" hidden>
             <strong>Tu mensaje quedó listo para enviar a hello@besttensor.tech</strong>
-            <p>Si tu app de correo no se abrió automáticamente, ábrelo en Gmail web o copia el mensaje completo:</p>
+            <p>Si tu app de correo no se abrió automáticamente, ábrelo en Gmail Web o copia el mensaje completo:</p>
             <div class="form-actions">
-              <a class="btn btn-primary" data-gmail-link href="#" target="_blank" rel="noopener noreferrer">Abrir en Gmail Web</a>
-              <button class="btn btn-secondary" type="button" data-copy-draft>Copiar mensaje completo</button>
+              <a class="acao acao-sm" data-gmail-link href="#" target="_blank" rel="noopener noreferrer">Abrir en Gmail Web</a>
+              <button class="acao acao-sm acao-ghost" type="button" data-copy-draft>Copiar mensaje completo</button>
             </div>
           </div>
+
           <div class="direct-mail">
-            O escríbenos directo a <a href="mailto:hello@besttensor.tech?subject=Diagnostico%20Tensor%20Solutions">hello@besttensor.tech</a>
+            O escribe directo a <a href="mailto:hello@besttensor.tech?subject=Diagnostico%20Tensor%20Solutions">hello@besttensor.tech</a>
           </div>
         </form>
       </div>
-    </div>
-  </section>
-</main>
+    </section>
 
-<!-- 11. Editorial Footer with Centered Wordmark & Soft Faded Artwork Vignette -->
-<footer>
-  <div class="container">
-    <div class="footer-top">
-      <div class="footer-wordmark">Tensor Solutions</div>
-      <p class="footer-tagline">Software operativo y automatización con IA conectados a lo que importa.</p>
-      <div class="footer-socials">
-        <a class="social-btn" href="https://www.instagram.com/tensor.sol/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @tensor.sol">IG</a>
-        <a class="social-btn" href="mailto:hello@besttensor.tech" aria-label="Correo hello@besttensor.tech">@</a>
-      </div>
-      <div class="footer-vignette" style="background-image: url('assets/art-hero.jpg?v=2');" aria-hidden="true"></div>
-    </div>
+  </main>
 
-    <div class="footer-cols">
-      <div class="footer-col">
-        <h4>Navegar</h4>
-        <ul>
-          <li><a href="#productos">Productos</a></li>
-          <li><a href="#demo">Demo en vivo</a></li>
-          <li><a href="#proceso">Cómo trabajamos</a></li>
-          <li><a href="#planes">Precios COP</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Soluciones</h4>
-        <ul>
-          <li><a href="#productos">Conciliador Bancario &amp; ERP</a></li>
-          <li><a href="#productos">Cotizador B2B &amp; Pedidos</a></li>
-          <li><a href="#productos">WhatsApp API + CRM</a></li>
-          <li><a href="#productos">Apps Internas y Tableros</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Mercados</h4>
-        <ul>
-          <li><a href="./">Colombia (COP)</a></li>
-          <li><a href="en/">English · USD Sprints</a></li>
-          <li><a href="llms.txt">AI Agent Index (llms.txt)</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Legal y Contacto</h4>
-        <ul>
-          <li><a href="privacidad.html">Privacidad (Ley 1581 / 2300)</a></li>
-          <li><a href="privacidad.html">Condiciones y Garantía 14 días</a></li>
-          <li><a href="mailto:hello@besttensor.tech">hello@besttensor.tech</a></li>
-        </ul>
-      </div>
+  <!-- 4. Minimal Dark Footer (.fim) -->
+  <footer class="fim">
+    <span>© 2026 Tensor Solutions S.A.S. · Colombia (UTC&#8209;5)</span>
+    <div class="fim-links">
+      <a href="en/">English (USD)</a>
+      <a href="privacidad.html">Privacidad &amp; Garantía</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="https://www.instagram.com/tensor.sol/" target="_blank" rel="noopener noreferrer">@tensor.sol</a>
+      <a href="mailto:hello@besttensor.tech">hello@besttensor.tech</a>
     </div>
+  </footer>
+</div>
 
-    <div class="footer-bottom">
-      <span>© 2026 Tensor Solutions S.A.S. · Colombia. Todos los derechos reservados.</span>
-      <span>UTC-5 · Bogotá</span>
-    </div>
-  </div>
-</footer>
-
-<script src="js/app.js?v=9" defer></script>
+<script src="js/app.js?v=10" defer></script>
 </body>
 </html>

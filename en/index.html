@@ -25,9 +25,9 @@
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Halant:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css?v=9">
-  <link rel="stylesheet" href="../css/main.css?v=9">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=JetBrains+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css?v=10">
+  <link rel="stylesheet" href="../css/main.css?v=10">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -142,485 +142,413 @@
   </script>
 </head>
 <body>
-<a class="skip-link" href="#top">Skip to main content</a>
+<a class="skip-link" href="#content">Skip to main content</a>
 
-<header>
-  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
-  <div class="container nav">
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#scope">Services</a>
-      <a href="#process">Process</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <a class="brand-wordmark" href="#top" aria-label="Tensor Solutions">
-      <img class="brand-mark" src="../assets/icon-color.svg" alt="" width="24" height="24">
-      <span>Tensor<span class="market-detail"> Solutions</span></span>
-    </a>
-    <div class="nav-right">
-      <a class="market-switch" href="../" aria-label="Sitio en español para Colombia">ES<span class="market-detail"> · COP</span></a>
-      <a class="btn btn-primary nav-cta" href="#contact" data-topic="MVP Hardening Sprint ($1,250 USD)">Book Sprint</a>
-    </div>
-  </div>
-  <nav class="mobile-strip" aria-label="Sections">
-    <div class="mobile-strip-inner">
-      <a href="#scope">Services</a>
-      <a href="#process">Process</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-    </div>
-  </nav>
-</header>
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <linearGradient id="keyShell" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#222224"/>
+      <stop offset="55%" stop-color="#111113"/>
+      <stop offset="100%" stop-color="#050506"/>
+    </linearGradient>
+    <linearGradient id="keyTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2c2c30"/>
+      <stop offset="100%" stop-color="#121214"/>
+    </linearGradient>
+    <linearGradient id="keyEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.45)"/>
+      <stop offset="50%" stop-color="rgba(255,255,255,0.12)"/>
+      <stop offset="100%" stop-color="rgba(0,200,150,0.45)"/>
+    </linearGradient>
+  </defs>
+</svg>
 
-<main id="top">
-  <!-- 1. Centered Editorial Hero -->
-  <section class="hero band-cream">
-    <div class="container">
-      <div class="hero-center" data-reveal>
-        <div class="hero-kicker">AI Production Engineering &amp; Internal Apps · UTC&#8209;5</div>
-        <h1>From AI prototype <span class="muted">to paying users.</span></h1>
-        <p class="hero-sub">
-          Built your MVP in Lovable, Cursor, or Replit? We lock down Supabase RLS, fix Stripe subscription webhooks, and ship deterministic AI pipelines directly inside your Git repository.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#contact" data-topic="Production Audit ($390 USD)">Request 48h Audit ($390)</a>
-          <a class="btn btn-secondary" href="#pricing">
-            <span>See fixed USD sprints</span>
-            <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg></span>
-          </a>
-          <a class="btn btn-secondary" data-whatsapp-cta href="#" target="_blank" rel="noopener noreferrer" hidden>Message on WhatsApp</a>
-        </div>
-        <p class="hero-micro">100% of the $390 Audit credited to your Sprint · 50/50 milestones · 100% Git code ownership</p>
-      </div>
+<canvas id="bg" aria-hidden="true"></canvas>
 
-      <div class="hero-art-frame" style="--reveal-delay: 80ms;" data-reveal>
-        <div class="art-bg-layer" style="background-image: url('../assets/art-hero.jpg?v=2');" aria-hidden="true"></div>
-        <div class="glass-metrics-grid">
-          <div class="glass-stat">
-            <div class="glass-stat-num">7 days</div>
-            <p>Fixed turnaround to harden auth, RLS, and Stripe billing inside your own repo.</p>
-          </div>
-          <div class="glass-stat">
-            <div class="glass-stat-num">100%</div>
-            <p>Full code and cloud ownership via clean pull requests, zero vendor lock-in.</p>
-          </div>
-          <div class="glass-stat">
-            <div class="glass-stat-num">14 days</div>
-            <p>Post-launch bug-fix warranty on shipped scope, aligned with US Eastern hours (UTC-5).</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. Supported Stack Strip -->
-  <div class="stack-strip band-cream">
-    <div class="container">
-      <p class="stack-label">Stacks and production infrastructure we harden directly in your repo:</p>
-      <div class="stack-logos">
-        <span>Lovable</span>
-        <span>Cursor</span>
-        <span>Replit</span>
-        <span>Supabase</span>
-        <span>Stripe</span>
-        <span>Next.js</span>
-        <span>Python</span>
+<div class="pagina">
+  <div class="franja">
+    <div class="franja-inner">
+      <a class="franja-brand" href="#top">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Tensor · UTC&#8209;5</span>
+      </a>
+      <nav class="franja-nav" aria-label="Primary">
+        <a href="#scope">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="franja-right">
+        <a class="lang-pill" href="../" aria-label="Sitio en español para Colombia">ES · COP</a>
+        <a class="franja-cta" href="#contact">Book Sprint</a>
       </div>
     </div>
   </div>
 
-  <!-- 3. Interactive 01-03 Services Showcase -->
-  <section id="scope" class="band-cream">
-    <div class="container">
-      <div class="section-split-head" data-reveal>
-        <div>
-          <span class="section-pill"><span class="pill-dot" aria-hidden="true"></span>What we fix</span>
-          <h2>We clear the blockers <span class="muted">stopping your launch.</span></h2>
-        </div>
-        <p>Start with a $390 48-hour risk scan or jump straight into a 7-day hardening sprint without hiring a full-time engineering team first.</p>
+  <header id="top" class="perfil" data-reveal>
+    <div class="foto-wrap">
+      <button class="foto" type="button" data-emblem aria-label="Activate Tensor Solutions matrix">
+        <img src="../assets/icon-dark.svg" alt="Tensor Solutions 3x3 Matrix Emblem" width="76" height="76">
+      </button>
+    </div>
+    <h1 class="nome">Tensor Solutions</h1>
+    <p class="bio">
+      <strong>AI Production Engineering &amp; 7-Day MVP Hardening Sprints.</strong>
+      Built your prototype in Lovable, Cursor, or Replit? We lock down Supabase RLS, fix Stripe subscription webhooks, and ship deterministic AI pipelines directly inside your Git repository.
+    </p>
+    <div class="hero-actions">
+      <a class="acao" href="#contact" data-topic="Production Audit ($390 USD)">Request 48h Audit ($390)</a>
+      <a class="acao acao-ghost" href="#pricing">See fixed USD sprints</a>
+      <a class="acao acao-ghost" data-whatsapp-cta href="#" target="_blank" rel="noopener noreferrer" hidden>Message on WhatsApp</a>
+    </div>
+    <span class="hint">Hover over the emblem · 100% Audit credit · 50/50 milestones · US Eastern UTC&#8209;5</span>
+  </header>
+
+  <main id="content" class="grade">
+
+    <!-- SECTION HEADER: 3 ENGINEERING SERVICES -->
+    <div id="scope" class="grid-section-head" data-reveal>
+      <div>
+        <span class="selo">01 — 03 · Production Engineering</span>
+        <h2>Clear every blocker stopping your launch</h2>
       </div>
+      <p>Start with a $390 48-hour risk map or jump directly into a fixed 7-day hardening sprint merged via clean pull requests.</p>
+    </div>
 
-      <div class="showcase-grid" data-reveal>
-        <div class="showcase-list" role="tablist" aria-label="Engineering services">
-          <button class="showcase-item" id="etab-01" role="tab" aria-selected="true" aria-controls="epanel-01" data-showcase-tab="e01">
-            <span class="s-title">Auth, RLS &amp; SQL Audit</span>
-            <span class="s-num">01</span>
-          </button>
-          <button class="showcase-item" id="etab-02" role="tab" aria-selected="false" aria-controls="epanel-02" tabindex="-1" data-showcase-tab="e02">
-            <span class="s-title">MVP Hardening Sprint</span>
-            <span class="s-num">02</span>
-          </button>
-          <button class="showcase-item" id="etab-03" role="tab" aria-selected="false" aria-controls="epanel-03" tabindex="-1" data-showcase-tab="e03">
-            <span class="s-title">AI &amp; Internal App Build</span>
-            <span class="s-num">03</span>
-          </button>
+    <!-- SERVICE 01: PRODUCTION AUDIT -->
+    <article class="cartao is-lift" data-reveal>
+      <div class="janela">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="url">besttensor.tech/en/production-audit</span>
+      </div>
+      <div class="midia">
+        <div class="midia-stage">
+          <canvas class="midia-canvas" data-canvas-scene="audit" aria-hidden="true"></canvas>
         </div>
+        <span class="stage-tag">01 · 48h Audit</span>
+        <svg class="tecla" viewBox="0 0 100 92" aria-hidden="true">
+          <path d="M10 38 L50 16 L90 38 L90 60 L50 82 L10 60 Z" fill="url(#keyShell)" stroke="url(#keyEdge)" stroke-width="1.2"/>
+          <path d="M16 36 L50 18 L84 36 L50 55 Z" fill="url(#keyTop)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+          <g transform="translate(50 36) scale(1 0.65) rotate(-28)">
+            <polyline points="-12,0 -3,9 14,-8" fill="none" stroke="#00E0A8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </div>
+      <div class="corpo">
+        <div class="linha-titulo-stack">
+          <h2>Auth, RLS &amp; SQL Audit</h2>
+          <span class="selo">48 Hours · 100% Credited</span>
+        </div>
+        <p class="desc">Full inspection of Supabase Row Level Security, secret handling, SQL migrations, Stripe webhook failure modes, and error boundaries.</p>
+        <ul class="specs">
+          <li>Prioritized launch remediation checklist in 48 hours</li>
+          <li>Full $390 fee credited if you proceed to a Sprint</li>
+        </ul>
+        <div class="card-foot">
+          <div class="price-line"><span>Fixed turnaround</span><strong>$390 USD</strong></div>
+          <a class="acao acao-block" href="#contact" data-topic="Production Audit ($390 USD)">Request 48h Audit</a>
+        </div>
+      </div>
+    </article>
 
-        <div class="showcase-stage">
-          <div class="showcase-panel" id="epanel-01" role="tabpanel" aria-labelledby="etab-01" data-showcase-panel="e01">
-            <div class="showcase-visual" style="background-image: url('../assets/art-metrics.jpg?v=2');">
-              <span class="visual-chip">01 · 48H ARCHITECTURE AUDIT</span>
-              <div class="visual-headline">Find every security and billing gap before users do</div>
-            </div>
-            <div class="showcase-copy">
-              <p>Complete inspection of Supabase Row Level Security, secret handling, SQL migrations, Stripe webhook failure modes, and error boundaries.</p>
-              <ul class="showcase-bullets">
-                <li>Prioritized remediation checklist delivered in 48 hours</li>
-                <li>100% of the $390 fee credited if you book a Sprint</li>
+    <!-- SERVICE 02: MVP HARDENING SPRINT -->
+    <article class="cartao is-lift" data-reveal style="--reveal-delay: 70ms">
+      <div class="janela">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="url">besttensor.tech/en/mvp-hardening</span>
+      </div>
+      <div class="midia">
+        <div class="midia-stage">
+          <canvas class="midia-canvas" data-canvas-scene="globe" aria-hidden="true"></canvas>
+        </div>
+        <span class="stage-tag">02 · 7-Day Sprint</span>
+        <svg class="tecla" viewBox="0 0 100 92" aria-hidden="true">
+          <path d="M10 38 L50 16 L90 38 L90 60 L50 82 L10 60 Z" fill="url(#keyShell)" stroke="url(#keyEdge)" stroke-width="1.2"/>
+          <path d="M16 36 L50 18 L84 36 L50 55 Z" fill="url(#keyTop)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+          <g transform="translate(50 36) scale(1 0.65) rotate(-28)">
+            <circle cx="0" cy="0" r="11" fill="none" stroke="#f4f4f4" stroke-width="2.2"/>
+            <circle cx="0" cy="0" r="3.5" fill="#00E0A8"/>
+          </g>
+        </svg>
+      </div>
+      <div class="corpo">
+        <div class="linha-titulo-stack">
+          <h2>MVP Hardening Sprint</h2>
+          <span class="selo selo-emerald">Recommended · 7 Days</span>
+        </div>
+        <p class="desc">Lock down tenant isolation, wire signed idempotent Stripe webhooks for checkout, upgrades, and cancellations, and verify critical user flows.</p>
+        <ul class="specs">
+          <li>Clean pull requests inside your GitHub repo + production deploy</li>
+          <li>14-day post-launch bug-fix warranty on shipped scope</li>
+        </ul>
+        <div class="card-foot">
+          <div class="price-line"><span>Fixed 7-day sprint</span><strong>$1,250 USD</strong></div>
+          <a class="acao acao-block" href="#contact" data-topic="MVP Hardening Sprint ($1,250 USD)">Book 7-Day Sprint</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- SERVICE 03: CUSTOM AI & INTERNAL APP (FULL-SPAN) -->
+    <article class="cartao full is-lift" data-reveal>
+      <div class="janela">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="url">besttensor.tech/en/custom-ai-build</span>
+      </div>
+      <div class="midia midia-wide">
+        <div class="midia-stage">
+          <canvas class="midia-canvas" data-canvas-scene="pipeline" aria-hidden="true"></canvas>
+        </div>
+        <span class="stage-tag">03 · 10–14 Day Build</span>
+        <svg class="tecla" viewBox="0 0 100 92" aria-hidden="true">
+          <path d="M10 38 L50 16 L90 38 L90 60 L50 82 L10 60 Z" fill="url(#keyShell)" stroke="url(#keyEdge)" stroke-width="1.2"/>
+          <path d="M16 36 L50 18 L84 36 L50 55 Z" fill="url(#keyTop)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+          <g transform="translate(50 36) scale(1 0.65) rotate(-28)">
+            <polyline points="-10,-6 -16,0 -10,6" fill="none" stroke="#f4f4f4" stroke-width="2.4" stroke-linecap="round"/>
+            <polyline points="10,-6 16,0 10,6" fill="none" stroke="#00E0A8" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="-3" y1="8" x2="3" y2="-8" stroke="#f4f4f4" stroke-width="2.2"/>
+          </g>
+        </svg>
+      </div>
+      <div class="corpo">
+        <div class="linha-titulo">
+          <h2>Custom AI &amp; Internal App Build</h2>
+          <span class="selo selo-emerald">100% Repo Ownership · $2,600 USD</span>
+        </div>
+        <p class="desc">Replace brittle prompt chains or messy operational spreadsheets with schema-validated document/RAG pipelines and custom internal web apps built with automated evals, fallback routing, and spend ceilings.</p>
+        <div class="form-actions">
+          <a class="acao" href="#contact" data-topic="Custom AI &amp; Internal App Build ($2,600 USD)">Scope Custom Build</a>
+          <a class="acao acao-ghost" href="#pricing">Compare USD tiers</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- FULL-SPAN PRICING WINDOW (#pricing) -->
+    <section id="pricing" class="cartao full" data-reveal>
+      <div class="janela">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="url">besttensor.tech/en/pricing-usd</span>
+      </div>
+      <div class="corpo corpo-tight">
+        <div class="linha-titulo">
+          <h2>Fixed USD Sprints, zero hourly surprises</h2>
+          <span class="selo selo-emerald">50/50 milestones · 14-day warranty</span>
+        </div>
+        <p class="desc">Exact price, written deliverable checklist, and launch date upfront inside your own GitHub and cloud accounts.</p>
+
+        <div class="pricing-grid">
+          <article class="p-tier">
+            <div>
+              <span class="selo">Entry · 48 Hours</span>
+              <h3 style="margin-top:12px;">Production Audit</h3>
+              <div class="p-price">$390 USD</div>
+              <div class="p-sub">Fixed fee · 48-hour turnaround</div>
+              <ul class="p-list">
+                <li>Architecture, auth, and Supabase RLS security scan</li>
+                <li>SQL schema and Stripe webhook failure review</li>
+                <li>Prioritized launch remediation roadmap</li>
+                <li><strong>100% credited</strong> if you book a Sprint</li>
               </ul>
-              <div class="showcase-foot">
-                <span class="showcase-price">48h Audit · $390 USD</span>
-                <a class="btn btn-primary" href="#contact" data-topic="Production Audit ($390 USD)">↳ Request 48h Audit</a>
-              </div>
             </div>
-          </div>
+            <a class="acao acao-ghost acao-block" href="#contact" data-topic="Production Audit ($390 USD)">Request 48h Audit</a>
+          </article>
 
-          <div class="showcase-panel" id="epanel-02" role="tabpanel" aria-labelledby="etab-02" data-showcase-panel="e02" hidden>
-            <div class="showcase-visual" style="background-image: url('../assets/art-hero.jpg?v=2');">
-              <span class="visual-chip">02 · 7-DAY HARDENING SPRINT</span>
-              <div class="visual-headline">Turn your prototype into a reliable paying product</div>
-            </div>
-            <div class="showcase-copy">
-              <p>Lock down tenant isolation, wire signed idempotent Stripe webhooks for checkout, upgrades, and cancellations, and verify every critical user flow.</p>
-              <ul class="showcase-bullets">
-                <li>Clean pull requests inside your GitHub repo + production deploy</li>
+          <article class="p-tier featured">
+            <div>
+              <span class="selo selo-emerald">Recommended · 7 Days</span>
+              <h3 style="margin-top:12px;">MVP Hardening Sprint</h3>
+              <div class="p-price">$1,250 USD</div>
+              <div class="p-sub">Fixed 7-day delivery · 50/50 milestones</div>
+              <div class="p-anchor">Fraction of a $15k+ US agency rebuild</div>
+              <ul class="p-list">
+                <li>Auth, tenant isolation, and Supabase RLS locked down</li>
+                <li>Stripe checkout, upgrades, and webhooks synced end-to-end</li>
+                <li>Critical user paths verified before production deploy</li>
                 <li>14-day post-launch bug-fix warranty included</li>
               </ul>
-              <div class="showcase-foot">
-                <span class="showcase-price">7-Day Sprint · $1,250 USD</span>
-                <a class="btn btn-primary" href="#contact" data-topic="MVP Hardening Sprint ($1,250 USD)">↳ Book 7-Day Sprint</a>
-              </div>
             </div>
-          </div>
+            <a class="acao acao-block" href="#contact" data-topic="MVP Hardening Sprint ($1,250 USD)">Book Hardening Sprint</a>
+          </article>
 
-          <div class="showcase-panel" id="epanel-03" role="tabpanel" aria-labelledby="etab-03" data-showcase-panel="e03" hidden>
-            <div class="showcase-visual" style="background-image: url('../assets/art-cta.jpg?v=2');">
-              <span class="visual-chip">03 · 10–14 DAY PRODUCTION BUILD</span>
-              <div class="visual-headline">Deterministic AI pipelines and custom internal tools</div>
-            </div>
-            <div class="showcase-copy">
-              <p>Replace brittle prompt chains or messy operational spreadsheets with schema-validated AI/RAG workflows and clean internal web apps.</p>
-              <ul class="showcase-bullets">
-                <li>Automated evals, fallback routing, token caching, and spend ceilings</li>
-                <li>Full documentation and clean engineering handoff</li>
+          <article class="p-tier">
+            <div>
+              <span class="selo">Production AI · 10–14 Days</span>
+              <h3 style="margin-top:12px;">Custom AI &amp; Internal App</h3>
+              <div class="p-price">$2,600 USD</div>
+              <div class="p-sub">Fixed build · 50/50 milestones</div>
+              <ul class="p-list">
+                <li>Document, RAG, or internal operational app in your repo</li>
+                <li>Schema-validated JSON outputs and fallback routing</li>
+                <li>Automated evals, token caching, and cost ceilings</li>
+                <li>100% repo ownership and documentation handoff</li>
               </ul>
-              <div class="showcase-foot">
-                <span class="showcase-price">10–14 Days · $2,600 USD</span>
-                <a class="btn btn-primary" href="#contact" data-topic="Custom AI &amp; Internal App Build ($2,600 USD)">↳ Scope Custom Build</a>
+            </div>
+            <a class="acao acao-ghost acao-block" href="#contact" data-topic="Custom AI &amp; Internal App Build ($2,600 USD)">Scope Custom Build</a>
+          </article>
+        </div>
+
+        <div class="retainer-bar">
+          <div>
+            <span class="g-kicker">Optional Post-Sprint Maintenance · No Long-Term Lock-In</span>
+            <h3 style="margin-bottom:4px;">Production Reliability Retainer — $690 USD / month</h3>
+            <p class="desc" style="font-size:13.5px;">Continuous monitoring, eval regression checks, model and dependency upgrades, and SLA bug fixes pushed to your GitHub repo.</p>
+          </div>
+          <a class="acao acao-sm" href="#contact" data-topic="Production Reliability Retainer ($690/mo)">Add Retainer</a>
+        </div>
+
+        <div class="guarantees-row">
+          <div class="g-card">
+            <span class="g-kicker">50 / 50 Milestones</span>
+            <p>Pay 50% on written checklist sign-off and 50% upon verified production deploy.</p>
+          </div>
+          <div class="g-card">
+            <span class="g-kicker">100% Repo Ownership</span>
+            <p>Every fix ships via clean pull requests inside your own GitHub, Supabase, and Stripe accounts.</p>
+          </div>
+          <div class="g-card">
+            <span class="g-kicker">14-Day Warranty + NDA</span>
+            <p>We sign NDAs before repo access and fix any regression in delivered scope for 14 days at zero extra cost.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM LEFT WINDOW: PROCESS (#process) -->
+    <section id="process" class="cartao" data-reveal>
+      <div class="janela">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="url">besttensor.tech/en/7-day-process</span>
+      </div>
+      <div class="corpo corpo-tight">
+        <div class="linha-titulo">
+          <h2>How a 7-day sprint ships</h2>
+          <span class="selo">UTC&#8209;5 · Daily PRs</span>
+        </div>
+        <div class="steps-list">
+          <div class="step-row">
+            <div class="step-head">
+              <strong>Repo inspection &amp; locked checklist</strong>
+              <span class="step-num">01 · DAY 1</span>
+            </div>
+            <p>We inspect your codebase, database schema, and billing flow, then lock a written deliverable list before shipping a line of code.</p>
+          </div>
+          <div class="step-row">
+            <div class="step-head">
+              <strong>Hardening &amp; end-to-end verification</strong>
+              <span class="step-num">02 · DAYS 2–6</span>
+            </div>
+            <p>We merge clean PRs covering auth/RLS, Stripe webhooks, and core user journeys tested against realistic edge cases.</p>
+          </div>
+          <div class="step-row">
+            <div class="step-head">
+              <strong>Production deploy &amp; 14-day warranty</strong>
+              <span class="step-num">03 · DAY 7+</span>
+            </div>
+            <p>We deploy to your own cloud accounts with handoff notes and cover bug fixes on shipped scope for 14 calendar days.</p>
+          </div>
+        </div>
+        <div class="stack-tags" aria-label="Supported stacks">
+          <span class="selo">Lovable</span>
+          <span class="selo">Cursor</span>
+          <span class="selo">Replit</span>
+          <span class="selo">Supabase</span>
+          <span class="selo">Stripe</span>
+          <span class="selo">Next.js</span>
+          <span class="selo">Python</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM RIGHT WINDOW: FAQ (#faq) -->
+    <section id="faq" class="cartao" data-reveal style="--reveal-delay: 70ms">
+      <div class="janela">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="url">besttensor.tech/en/faq</span>
+      </div>
+      <div class="corpo corpo-tight">
+        <div class="linha-titulo">
+          <h2>FAQ</h2>
+          <span class="selo">Plain answers</span>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button class="faq-trigger" type="button" aria-expanded="true" data-faq-trigger>
+              <span>Who owns the code and cloud accounts?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p>You do. Every change ships via pull requests into your GitHub repository and runs on your own cloud, database, and Stripe accounts.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" data-faq-trigger>
+              <span>What stacks do you harden?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p>Lovable, Cursor, Replit, n8n, Next.js, TypeScript, Python, Supabase/PostgreSQL, Stripe, and custom document, RAG, or RevOps AI pipelines.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" data-faq-trigger>
+              <span>How does the $390 Audit credit work?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p>If you start with the 48-hour Production Audit and proceed to an MVP Hardening Sprint or Custom AI &amp; Internal App Build, the full $390 USD is credited toward your sprint.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" data-faq-trigger>
+              <span>How do payments and the 14-day warranty work?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p>Sprints run on 50/50 milestones (50% on written scope sign-off, 50% on production deploy). For 14 calendar days after launch, we fix any bug or regression within shipped scope at zero additional cost.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" data-faq-trigger>
+              <span>How do time zones and NDAs work?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <p>Our engineers work from Colombia (UTC-5, aligned with US Eastern Time) with daily async PR updates. We sign NDAs before accessing your repository.</p>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 3b. Scroll-Scrubbed Editorial Manifesto -->
-  <section class="band-cream" style="padding: 16px 0 92px;" aria-label="Tensor engineering standard">
-    <div class="container">
-      <div class="manifesto-card" data-reveal>
-        <div class="art-bg-layer" style="background-image: url('../assets/art-metrics.jpg?v=2');" aria-hidden="true"></div>
-        <div class="manifesto-inner">
-          <span class="visual-chip">TENSOR ENGINEERING · PRODUCTION STANDARD</span>
-          <p class="manifesto-quote" data-word-reveal>Shipping AI software to paying users requires locked database policies, idempotent billing, and <span class="is-accent">deterministic code you own,</span> merged cleanly inside your repository in seven days.</p>
-          <div class="manifesto-meta">
-            <span>Audited Supabase RLS</span>
-            <span>Signed Stripe webhooks</span>
-            <span>100% GitHub code ownership</span>
-          </div>
-        </div>
+    <!-- FULL-SPAN CONTACT WINDOW (#contact) -->
+    <section id="contact" class="cartao full" data-reveal>
+      <div class="janela">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="url">besttensor.tech/en/book-sprint</span>
       </div>
-    </div>
-  </section>
-
-  <!-- 4. Sticky 3-Step Timeline -->
-  <section id="process" class="band-ivory">
-    <div class="container">
-      <div class="timeline-split">
-        <div class="timeline-sticky" data-reveal>
-          <span class="section-pill"><span class="pill-dot" aria-hidden="true"></span>How we work</span>
-          <h2>Production results <span class="muted">without the complexity.</span></h2>
-          <p>We work inside your GitHub repository in US Eastern hours (UTC-5) with concise daily pull-request updates and 50/50 milestone payments.</p>
-          <div class="hero-actions" style="justify-content: flex-start;">
-            <a class="btn btn-primary" href="#contact" data-topic="MVP Hardening Sprint ($1,250 USD)">Book 7-Day Sprint</a>
-            <a class="btn btn-secondary" href="#pricing">Compare USD tiers</a>
-          </div>
+      <div class="corpo corpo-tight">
+        <div class="linha-titulo">
+          <h2>Turn prototype risk into launch clarity</h2>
+          <span class="selo selo-emerald">Reply &lt; 24h · NDA friendly</span>
         </div>
-
-        <div class="timeline-cards">
-          <article class="step-card" data-reveal>
-            <div class="step-card-top">
-              <span class="step-circle">01</span>
-              <span class="step-pill">Day 1</span>
-            </div>
-            <h3>Repo inspection &amp; locked checklist</h3>
-            <p>We inspect your codebase, database schema, and billing flow, then lock a written deliverable list before shipping a single line of code.</p>
-          </article>
-          <article class="step-card" data-reveal style="--reveal-delay: 80ms">
-            <div class="step-card-top">
-              <span class="step-circle">02</span>
-              <span class="step-pill">Days 2–6</span>
-            </div>
-            <h3>Hardening &amp; end-to-end verification</h3>
-            <p>We merge clean PRs covering auth/RLS, Stripe webhooks, and core user journeys tested against realistic edge cases.</p>
-          </article>
-          <article class="step-card" data-reveal style="--reveal-delay: 140ms">
-            <div class="step-card-top">
-              <span class="step-circle">03</span>
-              <span class="step-pill">Day 7 + 14 days</span>
-            </div>
-            <h3>Production deploy &amp; warranty</h3>
-            <p>We deploy to your own cloud accounts with handoff notes and cover bug fixes on shipped scope for 14 calendar days.</p>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Visual Comparison Cards with Marquees -->
-  <section id="comparison" class="band-ivory">
-    <div class="container">
-      <div class="section-center" data-reveal>
-        <span class="section-pill"><span class="pill-dot" aria-hidden="true"></span>Why Tensor</span>
-        <h2>Fixed engineering over <span class="muted">endless prompt loops.</span></h2>
-      </div>
-
-      <div class="compare-cards" data-reveal>
-        <div class="compare-visual-card is-muted" style="background-image: url('../assets/art-hero.jpg?v=2');">
-          <h3>Patching prompts yourself</h3>
-          <div class="marquee" aria-hidden="true">
-            <div class="marquee-track">
-              <span class="m-pill">Open Supabase tables</span>
-              <span class="m-pill">Broken Stripe upgrades</span>
-              <span class="m-pill">Silent screen regressions</span>
-              <span class="m-pill">$15k+ agency rebuilds</span>
-              <span class="m-pill">Open Supabase tables</span>
-              <span class="m-pill">Broken Stripe upgrades</span>
-              <span class="m-pill">Silent screen regressions</span>
-              <span class="m-pill">$15k+ agency rebuilds</span>
-            </div>
-            <div class="marquee-track is-reverse">
-              <span class="m-pill">Surprise API bills</span>
-              <span class="m-pill">Exposed secrets</span>
-              <span class="m-pill">Weeks stuck in beta</span>
-              <span class="m-pill">Tangly generated files</span>
-              <span class="m-pill">Surprise API bills</span>
-              <span class="m-pill">Exposed secrets</span>
-              <span class="m-pill">Weeks stuck in beta</span>
-              <span class="m-pill">Tangly generated files</span>
-            </div>
-          </div>
-          <p>Prompting around auth, RLS, and billing bugs breaks adjacent screens and delays revenue for weeks.</p>
-        </div>
-
-        <div class="compare-visual-card is-warm" style="background-image: url('../assets/art-cta.jpg?v=2');">
-          <h3>With Tensor Solutions</h3>
-          <div class="marquee" aria-hidden="true">
-            <div class="marquee-track">
-              <span class="m-pill">Audited Supabase RLS</span>
-              <span class="m-pill">Idempotent Stripe webhooks</span>
-              <span class="m-pill">Clean GitHub PRs</span>
-              <span class="m-pill">50/50 milestone payment</span>
-              <span class="m-pill">Audited Supabase RLS</span>
-              <span class="m-pill">Idempotent Stripe webhooks</span>
-              <span class="m-pill">Clean GitHub PRs</span>
-              <span class="m-pill">50/50 milestone payment</span>
-            </div>
-            <div class="marquee-track is-reverse">
-              <span class="m-pill">Fixed 7-day delivery</span>
-              <span class="m-pill">14-day bug-fix warranty</span>
-              <span class="m-pill">US Eastern UTC-5</span>
-              <span class="m-pill">NDA before repo access</span>
-              <span class="m-pill">Fixed 7-day delivery</span>
-              <span class="m-pill">14-day bug-fix warranty</span>
-              <span class="m-pill">US Eastern UTC-5</span>
-              <span class="m-pill">NDA before repo access</span>
-            </div>
-          </div>
-          <p>Senior production engineering at fixed launch pricing, shipped directly into your own repository and cloud accounts.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. Launch USD Pricing -->
-  <section id="pricing" class="band-cream">
-    <div class="container">
-      <div class="section-center" data-reveal>
-        <span class="section-pill"><span class="pill-dot" aria-hidden="true"></span>Fixed USD Pricing</span>
-        <h2>Clear launch sprints, <span class="muted">zero hourly surprises.</span></h2>
-        <p>Know the exact price, written deliverable checklist, and launch date upfront. 50/50 milestones on builds.</p>
-      </div>
-
-      <div class="pricing-grid" data-reveal>
-        <article class="p-card">
-          <div>
-            <span class="p-tag">ENTRY · 48 HOURS</span>
-            <h3>Production Audit</h3>
-            <p class="p-for">Best for founders who want a full risk map before touching production code.</p>
-            <div class="p-price">$390 USD</div>
-            <div class="p-sub">Fixed fee · 48-hour turnaround</div>
-            <ul>
-              <li>Architecture, auth, and Supabase RLS security scan</li>
-              <li>SQL schema and Stripe webhook failure review</li>
-              <li>Prioritized launch remediation roadmap</li>
-              <li><strong>100% credited</strong> if you book a Sprint</li>
-            </ul>
-          </div>
-          <a class="btn btn-secondary" href="#contact" data-topic="Production Audit ($390 USD)">Request 48h Audit</a>
-        </article>
-
-        <article class="p-card featured">
-          <div>
-            <span class="p-tag">RECOMMENDED · 7 DAYS</span>
-            <h3>MVP Hardening Sprint</h3>
-            <p class="p-for">Best for Lovable, Cursor, or Replit apps preparing to onboard paying users.</p>
-            <div class="p-price">$1,250 USD</div>
-            <div class="p-sub">Fixed 7-day delivery · 50/50 milestones</div>
-            <div class="p-anchor">Launch pricing · Fraction of a $15k+ US agency rebuild</div>
-            <ul>
-              <li>Auth, tenant isolation, and Supabase RLS locked down</li>
-              <li>Stripe checkout, upgrades, and webhooks synced end-to-end</li>
-              <li>Critical user paths verified before production deploy</li>
-              <li>14-day post-launch bug-fix warranty included</li>
-            </ul>
-          </div>
-          <a class="btn btn-light" href="#contact" data-topic="MVP Hardening Sprint ($1,250 USD)">Book Hardening Sprint</a>
-        </article>
-
-        <article class="p-card">
-          <div>
-            <span class="p-tag">PRODUCTION AI &amp; APPS · 10–14 DAYS</span>
-            <h3>Custom AI &amp; Internal App</h3>
-            <p class="p-for">Best for teams shipping document/RAG pipelines or custom internal tools at scale.</p>
-            <div class="p-price">$2,600 USD</div>
-            <div class="p-sub">Fixed build · 50/50 milestones</div>
-            <ul>
-              <li>Multi-step document, RAG, or internal operational app in your repo</li>
-              <li>Schema-validated JSON outputs and fallback routing</li>
-              <li>Automated evals, token caching, and cost ceilings</li>
-              <li>100% repo ownership and documentation handoff</li>
-            </ul>
-          </div>
-          <a class="btn btn-secondary" href="#contact" data-topic="Custom AI &amp; Internal App Build ($2,600 USD)">Scope Custom Build</a>
-        </article>
-      </div>
-
-      <div class="retainer-banner" data-reveal>
-        <div>
-          <span class="g-kicker">OPTIONAL POST-SPRINT MAINTENANCE · NO LONG-TERM LOCK-IN</span>
-          <h3>Production Reliability Retainer — $690 USD / month</h3>
-          <p>Continuous monitoring, eval regression checks, model and dependency upgrades, and SLA bug fixes pushed directly to your GitHub repository.</p>
-        </div>
-        <a class="btn btn-primary" href="#contact" data-topic="Production Reliability Retainer ($690/mo)">Add Retainer</a>
-      </div>
-
-      <div class="offer-guarantees" data-reveal>
-        <div class="guarantee-item">
-          <span class="g-kicker">50 / 50 MILESTONES</span>
-          <p>Pay 50% upon locking the written deliverable checklist and 50% when deployed to production.</p>
-        </div>
-        <div class="guarantee-item">
-          <span class="g-kicker">100% REPO OWNERSHIP</span>
-          <p>Every fix ships via clean pull requests inside your GitHub repository on your own Supabase, Stripe, and cloud accounts.</p>
-        </div>
-        <div class="guarantee-item">
-          <span class="g-kicker">14-DAY WARRANTY + NDA</span>
-          <p>We sign NDAs before accessing your codebase and fix any regression in delivered scope for 14 days at zero extra cost.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. FAQ Accordion -->
-  <section id="faq" class="band-ivory">
-    <div class="container">
-      <div class="section-center" data-reveal>
-        <span class="section-pill"><span class="pill-dot" aria-hidden="true"></span>FAQ</span>
-        <h2>Your questions, <span class="muted">answered plainly.</span></h2>
-      </div>
-
-      <div class="faq-accordion" data-reveal>
-        <div class="faq-item is-open">
-          <button class="faq-trigger" type="button" aria-expanded="true" data-faq-trigger>
-            <span>Who owns the code and cloud accounts?</span>
-            <span class="faq-plus" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-answer-wrap">
-            <div class="faq-answer-inner">
-              <p>You do. Every change ships via pull requests into your GitHub repository and runs on your own cloud, database, and Stripe accounts.</p>
-            </div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-trigger" type="button" aria-expanded="false" data-faq-trigger>
-            <span>What stacks do you harden?</span>
-            <span class="faq-plus" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-answer-wrap">
-            <div class="faq-answer-inner">
-              <p>Lovable, Cursor, Replit, n8n, Next.js, TypeScript, Python, Supabase/PostgreSQL, Stripe, and custom document, RAG, or RevOps AI pipelines.</p>
-            </div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-trigger" type="button" aria-expanded="false" data-faq-trigger>
-            <span>How does the $390 Audit credit work?</span>
-            <span class="faq-plus" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-answer-wrap">
-            <div class="faq-answer-inner">
-              <p>If you start with the 48-hour Production Audit and proceed to an MVP Hardening Sprint or Custom AI &amp; Internal App Build, the full $390 USD is credited toward your sprint.</p>
-            </div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-trigger" type="button" aria-expanded="false" data-faq-trigger>
-            <span>How do payments and the 14-day warranty work?</span>
-            <span class="faq-plus" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-answer-wrap">
-            <div class="faq-answer-inner">
-              <p>Sprints run on 50/50 milestones (50% on written scope sign-off, 50% on production deploy). For 14 calendar days after launch, we fix any bug or regression within shipped scope at zero additional cost.</p>
-            </div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-trigger" type="button" aria-expanded="false" data-faq-trigger>
-            <span>How do time zones and NDAs work?</span>
-            <span class="faq-plus" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-answer-wrap">
-            <div class="faq-answer-inner">
-              <p>Our engineers work from Colombia (UTC-5, aligned with US Eastern Time) with daily async PR updates. We sign NDAs before accessing your repository.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. Split Contact Form -->
-  <section id="contact" class="band-ivory">
-    <div class="container">
-      <div class="contact-split" data-reveal>
-        <div class="contact-art-card" style="background-image: url('../assets/art-cta.jpg?v=2');">
-          <span class="visual-chip">REPLY IN &lt; 24H · NDA FRIENDLY</span>
-          <h2>Turn prototype risk into launch clarity, today.</h2>
-          <p>Share your stack and main launch blocker. Within 24 hours we reply with a concrete sprint checklist and fixed timeline.</p>
-        </div>
+        <p class="desc">Share your stack and main launch blocker. Within 24 hours we reply with a concrete sprint checklist and fixed timeline.</p>
 
         <form class="contact-form" id="en-form" data-lead-form>
           <div>
-            <label class="field-lbl" for="en-name">Your name &amp; company *</label>
-            <input id="en-name" data-lead-name type="text" placeholder="e.g. Alex Rivera · Acme AI" required>
-          </div>
-          <div>
-            <label class="field-lbl" for="en-contact">Reply email or app URL (optional)</label>
-            <input id="en-contact" data-lead-contact type="text" placeholder="e.g. alex@acme.ai or https://app.acme.ai">
-          </div>
-          <div>
-            <span class="field-lbl">Sprint or retainer</span>
             <input type="hidden" data-lead-topic value="MVP Hardening Sprint ($1,250 USD)">
             <div class="chip-group" role="group" aria-label="Select sprint type">
               <button class="radio-chip" type="button" aria-pressed="false" data-topic-chip="Production Audit ($390 USD)"><span class="chip-dot" aria-hidden="true"></span>Production Audit ($390)</button>
@@ -629,87 +557,58 @@
               <button class="radio-chip" type="button" aria-pressed="false" data-topic-chip="Production Reliability Retainer ($690/mo)"><span class="chip-dot" aria-hidden="true"></span>Retainer ($690/mo)</button>
             </div>
           </div>
-          <div>
-            <label class="field-lbl" for="en-msg">What is blocking your launch right now?</label>
-            <textarea id="en-msg" data-lead-msg rows="3" placeholder="e.g. Built in Lovable + Supabase, Stripe upgrades break and we want to launch next week"></textarea>
+
+          <div class="campos">
+            <div class="campo">
+              <label for="en-name">Your name &amp; company *</label>
+              <input id="en-name" data-lead-name type="text" placeholder="e.g. Alex Rivera · Acme AI" required>
+            </div>
+            <div class="campo">
+              <label for="en-contact">Reply email or app URL</label>
+              <input id="en-contact" data-lead-contact type="text" placeholder="e.g. alex@acme.ai">
+            </div>
+            <div class="campo">
+              <label for="en-msg">Main launch blocker</label>
+              <input id="en-msg" data-lead-msg type="text" placeholder="e.g. Lovable + Supabase RLS &amp; Stripe upgrades">
+            </div>
           </div>
+
           <div class="form-actions">
-            <button class="btn btn-primary" type="submit">Prepare sprint email</button>
-            <a class="btn btn-secondary" data-whatsapp-cta href="#" target="_blank" rel="noopener noreferrer" hidden>Message on WhatsApp</a>
-            <button class="btn btn-secondary" type="button" data-copy-email>Copy email</button>
+            <button class="acao" type="submit">Prepare sprint email</button>
+            <a class="acao acao-ghost" data-whatsapp-cta href="#" target="_blank" rel="noopener noreferrer" hidden>Message on WhatsApp</a>
+            <button class="acao acao-ghost" type="button" data-copy-email>Copy email</button>
           </div>
+
           <div class="form-fallback" data-form-fallback role="status" aria-live="polite" hidden>
             <strong>Your inquiry is ready for hello@besttensor.tech</strong>
             <p>If your local mail app did not open, send it directly via Gmail Web or copy the full message below:</p>
             <div class="form-actions">
-              <a class="btn btn-primary" data-gmail-link href="#" target="_blank" rel="noopener noreferrer">Open in Gmail Web</a>
-              <button class="btn btn-secondary" type="button" data-copy-draft>Copy full message</button>
+              <a class="acao acao-sm" data-gmail-link href="#" target="_blank" rel="noopener noreferrer">Open in Gmail Web</a>
+              <button class="acao acao-sm acao-ghost" type="button" data-copy-draft>Copy full message</button>
             </div>
           </div>
+
           <div class="direct-mail">
             Or email directly at <a href="mailto:hello@besttensor.tech?subject=Sprint%20Inquiry%20Tensor%20Solutions">hello@besttensor.tech</a>
           </div>
         </form>
       </div>
-    </div>
-  </section>
-</main>
+    </section>
 
-<footer>
-  <div class="container">
-    <div class="footer-top">
-      <div class="footer-wordmark">Tensor Solutions</div>
-      <p class="footer-tagline">Production AI engineering and MVP hardening in US Eastern hours.</p>
-      <div class="footer-socials">
-        <a class="social-btn" href="https://www.instagram.com/tensor.sol/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @tensor.sol">IG</a>
-        <a class="social-btn" href="mailto:hello@besttensor.tech" aria-label="Email hello@besttensor.tech">@</a>
-      </div>
-      <div class="footer-vignette" style="background-image: url('../assets/art-hero.jpg?v=2');" aria-hidden="true"></div>
-    </div>
+  </main>
 
-    <div class="footer-cols">
-      <div class="footer-col">
-        <h4>Navigate</h4>
-        <ul>
-          <li><a href="#scope">Services</a></li>
-          <li><a href="#process">7-Day Process</a></li>
-          <li><a href="#pricing">USD Pricing</a></li>
-          <li><a href="#faq">FAQ</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Sprints</h4>
-        <ul>
-          <li><a href="#pricing">Production Audit ($390)</a></li>
-          <li><a href="#pricing">MVP Hardening ($1,250)</a></li>
-          <li><a href="#pricing">Custom AI &amp; Apps ($2,600)</a></li>
-          <li><a href="#pricing">Reliability Retainer ($690/mo)</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Markets</h4>
-        <ul>
-          <li><a href="./">Global / US (USD)</a></li>
-          <li><a href="../">Español · Colombia (COP)</a></li>
-          <li><a href="../llms.txt">AI Agent Index (llms.txt)</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Legal &amp; Contact</h4>
-        <ul>
-          <li><a href="../privacidad.html">Privacy &amp; 14-Day Warranty</a></li>
-          <li><a href="mailto:hello@besttensor.tech">hello@besttensor.tech</a></li>
-        </ul>
-      </div>
+  <footer class="fim">
+    <span>© 2026 Tensor Solutions S.A.S. · US Eastern Aligned (UTC&#8209;5)</span>
+    <div class="fim-links">
+      <a href="../">Español (COP)</a>
+      <a href="../privacidad.html">Privacy &amp; 14-Day Warranty</a>
+      <a href="../llms.txt">llms.txt</a>
+      <a href="https://www.instagram.com/tensor.sol/" target="_blank" rel="noopener noreferrer">@tensor.sol</a>
+      <a href="mailto:hello@besttensor.tech">hello@besttensor.tech</a>
     </div>
+  </footer>
+</div>
 
-    <div class="footer-bottom">
-      <span>© 2026 Tensor Solutions S.A.S. All rights reserved.</span>
-      <span>US Eastern Aligned (UTC-5)</span>
-    </div>
-  </div>
-</footer>
-
-<script src="../js/app.js?v=9" defer></script>
+<script src="../js/app.js?v=10" defer></script>
 </body>
 </html>
