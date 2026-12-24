@@ -1,4 +1,4 @@
-/* Tensor Solutions S.A.S. — Shared Interactive & Motion Controller */
+/* Tensor Solutions S.A.S. — Editorial Interactive & Motion Controller */
 (() => {
   'use strict';
 
@@ -16,7 +16,7 @@
     es: {
       mailSubjectPrefix: 'Diagnóstico Tensor Solutions: ',
       mailBody: (name, contact, topic, msg) =>
-        `Hola equipo de Tensor Solutions,\n\nNombre / Empresa: ${name}\nContacto: ${contact || 'Responder a este correo'}\nPrioridad: ${topic}\nSituación actual: ${msg || 'Por definir en diagnóstico'}\n`,
+        `Hola equipo de Tensor Solutions,\n\nNombre / Empresa: ${name}\nContacto: ${contact || 'Responder a este correo'}\nInterés principal: ${topic}\nSituación actual: ${msg || 'Por definir en diagnóstico'}\n`,
       copiedLabel: 'Correo copiado',
       copyLabel: 'Copiar correo',
       copiedDraftLabel: 'Mensaje copiado',
@@ -42,7 +42,7 @@
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fmtCOP = (n) => '$' + Math.round(n).toLocaleString('es-CO') + ' COP';
 
-  // Helper: smooth numeric counter interpolation (instant when reduced-motion)
+  // Smooth numeric interpolation helper
   const activeRolls = new WeakMap();
   function animateCOP(el, targetValue) {
     const prev = activeRolls.get(el);
@@ -70,7 +70,6 @@
     activeRolls.set(el, { current: startValue, raf: requestAnimationFrame(step) });
   }
 
-  // Helper: sliding tab underline indicator
   function syncTabIndicator(tablist, activeBtn) {
     const indicator = tablist ? tablist.querySelector('.tab-indicator') : null;
     if (!indicator || !activeBtn) return;
@@ -78,7 +77,7 @@
     indicator.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
   }
 
-  // 0. Scroll Progress Hairline, Sticky Header Elevation & Active Nav Spy
+  // 0. Scroll Progress, Sticky Header & Active Section Nav
   const headerEl = document.querySelector('header');
   const progressBar = document.querySelector('[data-scroll-progress]');
   const navAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"], .mobile-strip a[href^="#"]'));
@@ -86,7 +85,7 @@
 
   const updateScrollChrome = () => {
     const y = window.scrollY || 0;
-    if (headerEl) headerEl.classList.toggle('is-scrolled', y > 12);
+    if (headerEl) headerEl.classList.toggle('is-scrolled', y > 16);
     if (progressBar) {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const ratio = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
@@ -105,12 +104,12 @@
           navAnchors.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === id));
         });
       },
-      { rootMargin: '-32% 0px -56% 0px', threshold: 0 }
+      { rootMargin: '-30% 0px -58% 0px', threshold: 0 }
     );
     observedSections.forEach((s) => navObserver.observe(s));
   }
 
-  // Progressive Scroll-Reveal Choreography (capped stagger, safe fallback)
+  // Progressive Scroll Reveal
   const revealNodes = Array.from(document.querySelectorAll('[data-reveal]'));
   if (!prefersReducedMotion && 'IntersectionObserver' in window && revealNodes.length) {
     document.documentElement.classList.add('js-motion');
@@ -122,11 +121,11 @@
           obs.unobserve(entry.target);
         });
       },
-      { rootMargin: '0px 0px -6% 0px', threshold: 0.08 }
+      { rootMargin: '0px 0px -5% 0px', threshold: 0.06 }
     );
     revealNodes.forEach((node) => {
       const rect = node.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.92) {
+      if (rect.top < window.innerHeight * 0.94) {
         node.classList.add('is-visible');
       } else {
         revealObs.observe(node);
@@ -134,35 +133,52 @@
     });
   }
 
-  // 1. Hero Before / After Outcome Tabs + Sliding Indicator
-  const specTablist = document.querySelector('.spec-tabs');
-  const tabs = Array.from(document.querySelectorAll('.spec-tab'));
-  const panels = Array.from(document.querySelectorAll('[data-panel]'));
-  function selectTab(btn) {
-    const target = btn.dataset.tab;
-    tabs.forEach((b) => {
-      const active = b === btn;
-      b.setAttribute('aria-selected', String(active));
-      b.setAttribute('tabindex', active ? '0' : '-1');
-    });
-    panels.forEach((p) => {
-      p.hidden = p.dataset.panel !== target;
-    });
-    syncTabIndicator(specTablist, btn);
-  }
-  tabs.forEach((btn, idx) => {
-    btn.addEventListener('click', () => selectTab(btn));
+  // 1. Claura Interactive 01-05 Products / Services Showcase Tabs
+  const showcaseTabs = Array.from(document.querySelectorAll('[data-showcase-tab]'));
+  const showcasePanels = Array.from(document.querySelectorAll('[data-showcase-panel]'));
+  showcaseTabs.forEach((btn, idx) => {
+    const activate = (targetBtn) => {
+      const key = targetBtn.getAttribute('data-showcase-tab');
+      showcaseTabs.forEach((b) => {
+        const active = b === targetBtn;
+        b.setAttribute('aria-selected', String(active));
+        b.setAttribute('tabindex', active ? '0' : '-1');
+      });
+      showcasePanels.forEach((p) => {
+        p.hidden = p.getAttribute('data-showcase-panel') !== key;
+      });
+    };
+    btn.addEventListener('click', () => activate(btn));
     btn.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
-        const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
-        selectTab(next);
+        const next = showcaseTabs[(idx + (e.key === 'ArrowDown' ? 1 : -1) + showcaseTabs.length) % showcaseTabs.length];
+        activate(next);
         next.focus();
       }
     });
   });
 
-  // 2. ROI Estimator with Dynamic Emerald Slider Track Fill & Number Roll
+  // 2. Claura Interactive FAQ Accordion (+ rotating 45deg to ×)
+  document.querySelectorAll('[data-faq-trigger]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      if (!item) return;
+      const willOpen = !item.classList.contains('is-open');
+      const parent = item.parentElement;
+      if (parent) {
+        parent.querySelectorAll('.faq-item.is-open').forEach((openItem) => {
+          openItem.classList.remove('is-open');
+          const t = openItem.querySelector('[data-faq-trigger]');
+          if (t) t.setAttribute('aria-expanded', 'false');
+        });
+      }
+      item.classList.toggle('is-open', willOpen);
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
+  });
+
+  // 3. ROI Calculator (Warm Espresso Slider Track + Big Halant Cards)
   const hoursInput = document.getElementById('hours-week');
   const ticketInput = document.getElementById('ticket-cop');
   const paintRangeTrack = (input) => {
@@ -170,12 +186,13 @@
     const max = Number(input.max) || 100;
     const val = Number(input.value) || 0;
     const pct = ((val - min) / (max - min)) * 100;
-    input.style.background = `linear-gradient(to right, #007A5B 0%, #00C896 ${pct}%, #CBD5E1 ${pct}%, #CBD5E1 100%)`;
+    input.style.background = `linear-gradient(to right, #2B180A 0%, #2B180A ${pct}%, #EFE7DD ${pct}%, #EFE7DD 100%)`;
   };
   if (hoursInput && ticketInput) {
     const hoursVal = document.getElementById('hours-val');
     const ticketVal = document.getElementById('ticket-val');
     const roiOutput = document.getElementById('roi-output');
+    const roiMultiple = document.getElementById('roi-multiple');
     const roiPayback = document.getElementById('roi-payback');
 
     const updateROI = (instant = false) => {
@@ -192,10 +209,11 @@
       } else {
         animateCOP(roiOutput, monthlyImpact);
       }
+      const multStarter = (monthlyImpact / CONFIG.STARTER_MONTHLY_COP).toFixed(1).replace('.', ',');
+      const multSystem = (monthlyImpact / CONFIG.SYSTEM_MONTHLY_COP).toFixed(1).replace('.', ',');
+      if (roiMultiple) roiMultiple.textContent = `${multSystem}×`;
       if (roiPayback) {
-        const multStarter = (monthlyImpact / CONFIG.STARTER_MONTHLY_COP).toFixed(1).replace('.', ',');
-        const multSystem = (monthlyImpact / CONFIG.SYSTEM_MONTHLY_COP).toFixed(1).replace('.', ',');
-        roiPayback.textContent = `Equivale a ${multStarter}× Arranque Rápido ($350k/mes) o ${multSystem}× Sistema Operativo ($590k/mes).`;
+        roiPayback.textContent = `Frente a Sistema Operativo ($590k/mes) o ${multStarter}× frente a Arranque Rápido ($350k/mes).`;
       }
     };
     hoursInput.addEventListener('input', () => updateROI(false));
@@ -203,34 +221,42 @@
     updateROI(true);
   }
 
-  // 3. Topic Pre-Selection from CTAs + External wa.me Link Sync
-  const topicSelect = document.querySelector('[data-lead-topic]');
+  // 4. Claura Radio Pill Chips + CTA Topic Pre-Selection + External wa.me Hook
+  const topicField = document.querySelector('[data-lead-topic]');
+  const topicChips = Array.from(document.querySelectorAll('[data-topic-chip]'));
   const waLinks = Array.from(document.querySelectorAll('[data-whatsapp-cta]'));
+
   const syncWhatsAppLinks = () => {
     const num = (CONFIG.WHATSAPP_NUMBER || '').replace(/\D/g, '');
     if (!num) return;
-    const topic = topicSelect ? topicSelect.value : '';
+    const topic = topicField ? topicField.value : '';
     const url = `https://wa.me/${num}?text=${encodeURIComponent(cfg.waText(topic))}`;
     waLinks.forEach((a) => {
       a.href = url;
       a.hidden = false;
     });
   };
-  if (topicSelect) {
-    topicSelect.addEventListener('change', syncWhatsAppLinks);
-    document.querySelectorAll('[data-topic]').forEach((el) => {
-      el.addEventListener('click', () => {
-        const val = el.getAttribute('data-topic');
-        if (val) {
-          topicSelect.value = val;
-          syncWhatsAppLinks();
-        }
-      });
+
+  const setSelectedTopic = (val) => {
+    if (!val) return;
+    if (topicField) topicField.value = val;
+    topicChips.forEach((chip) => {
+      const match = chip.getAttribute('data-topic-chip') === val;
+      chip.classList.toggle('is-selected', match);
+      chip.setAttribute('aria-pressed', String(match));
     });
-  }
+    syncWhatsAppLinks();
+  };
+
+  topicChips.forEach((chip) => {
+    chip.addEventListener('click', () => setSelectedTopic(chip.getAttribute('data-topic-chip')));
+  });
+  document.querySelectorAll('[data-topic]').forEach((el) => {
+    el.addEventListener('click', () => setSelectedTopic(el.getAttribute('data-topic')));
+  });
   syncWhatsAppLinks();
 
-  // 4. Lead Form mailto + Gmail Web & Copy-Message Fallback
+  // 5. Contact Form mailto + Gmail Web & Copy-Message Fallback
   const form = document.querySelector('[data-lead-form]');
   if (form) {
     const fallbackBox = form.querySelector('[data-form-fallback]');
@@ -243,7 +269,7 @@
       const name = form.querySelector('[data-lead-name]').value.trim();
       const contactEl = form.querySelector('[data-lead-contact]');
       const contact = contactEl ? contactEl.value.trim() : '';
-      const topic = topicSelect ? topicSelect.value : '';
+      const topic = topicField ? topicField.value : '';
       const msg = form.querySelector('[data-lead-msg]').value.trim();
 
       const rawSubject = cfg.mailSubjectPrefix + topic;
@@ -274,7 +300,7 @@
     }
   }
 
-  // 5. Copy Email Button
+  // 6. Copy Email Button
   const copyBtn = document.querySelector('[data-copy-email]');
   if (copyBtn) {
     copyBtn.addEventListener('click', async () => {
@@ -288,7 +314,7 @@
     });
   }
 
-  // 6. Interactive Live Product Demos (Dark Workbench)
+  // 7. Interactive Frosted-Glass Live Workbench Demos
   const demoTablist = document.querySelector('.demo-tabs');
   const demoTabs = Array.from(document.querySelectorAll('[data-demo-tab]'));
   const demoPanels = Array.from(document.querySelectorAll('[data-demo-panel]'));
@@ -307,17 +333,14 @@
     });
   });
 
-  // Sync sliding tab indicators on initial paint & resize
-  const syncAllIndicators = () => {
-    const activeSpec = tabs.find((b) => b.getAttribute('aria-selected') === 'true');
-    if (activeSpec) syncTabIndicator(specTablist, activeSpec);
+  const syncDemoIndicator = () => {
     const activeDemo = demoTabs.find((b) => b.getAttribute('aria-selected') === 'true');
     if (activeDemo) syncTabIndicator(demoTablist, activeDemo);
   };
-  window.addEventListener('resize', syncAllIndicators, { passive: true });
-  requestAnimationFrame(syncAllIndicators);
+  window.addEventListener('resize', syncDemoIndicator, { passive: true });
+  requestAnimationFrame(syncDemoIndicator);
 
-  // Demo 1: Sequential Deterministic Scan Choreography (interrupt-safe)
+  // Demo 1: Sequential Deterministic Scan Choreography
   const reconcileBody = document.querySelector('[data-reconcile-body]');
   const reconcileSummary = document.querySelector('[data-reconcile-summary]');
   const runReconcileBtn = document.querySelector('[data-run-reconcile]');
@@ -410,7 +433,7 @@
     resetReconcileBtn.addEventListener('click', resetReconcile);
   }
 
-  // Demo 2: Interactive B2B Quoter + Smooth Number Roll & Pulse Feedback
+  // Demo 2: Interactive B2B Quoter + Smooth Number Roll
   const tierSelect = document.querySelector('[data-quote-tier]');
   const skuInputs = Array.from(document.querySelectorAll('[data-sku-qty]'));
   const quoteTotalEl = document.querySelector('[data-quote-total]');
