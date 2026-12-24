@@ -133,7 +133,83 @@
     });
   }
 
-  // 1. Claura Interactive 01-05 Products / Services Showcase Tabs
+  // 0b. Scroll-Scrubbed Word-by-Word Manifesto Reveal & Subtle Organic Parallax
+  const wordRevealEls = Array.from(document.querySelectorAll('[data-word-reveal]'));
+  const wordGroups = wordRevealEls.map((el) => {
+    const words = [];
+    const wrapTextNode = (textNode, extraClass) => {
+      const parts = textNode.textContent.split(/(\s+)/);
+      const frag = document.createDocumentFragment();
+      parts.forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          frag.appendChild(document.createTextNode(part));
+        } else {
+          const span = document.createElement('span');
+          span.className = extraClass ? `w ${extraClass}` : 'w';
+          span.textContent = part;
+          if (prefersReducedMotion) span.classList.add('is-lit');
+          words.push(span);
+          frag.appendChild(span);
+        }
+      });
+      return frag;
+    };
+    Array.from(el.childNodes).forEach((node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        node.replaceWith(wrapTextNode(node, ''));
+      } else if (node.nodeType === Node.ELEMENT_NODE) {
+        const cls = node.classList.contains('is-accent') ? 'is-accent' : '';
+        node.replaceWith(wrapTextNode(node, cls));
+      }
+    });
+    return { el, words };
+  });
+
+  const parallaxLayers = prefersReducedMotion
+    ? []
+    : Array.from(document.querySelectorAll('.art-bg-layer'));
+
+  if (!prefersReducedMotion && (wordGroups.length || parallaxLayers.length)) {
+    let rafPending = false;
+    const syncScrollMotion = () => {
+      rafPending = false;
+      const vh = window.innerHeight || 800;
+
+      wordGroups.forEach(({ el, words }) => {
+        if (!words.length) return;
+        const rect = el.getBoundingClientRect();
+        const start = vh * 0.90;
+        const end = vh * 0.34;
+        const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
+        const litCount = Math.round(progress * words.length);
+        for (let i = 0; i < words.length; i += 1) {
+          words[i].classList.toggle('is-lit', i < litCount);
+        }
+      });
+
+      parallaxLayers.forEach((layer) => {
+        const host = layer.parentElement;
+        if (!host) return;
+        const rect = host.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > vh) return;
+        const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+        const py = Math.max(-22, Math.min(22, centerOffset * -28));
+        layer.style.setProperty('--py', `${py.toFixed(1)}px`);
+      });
+    };
+
+    const scheduleMotion = () => {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(syncScrollMotion);
+    };
+    window.addEventListener('scroll', scheduleMotion, { passive: true });
+    window.addEventListener('resize', scheduleMotion, { passive: true });
+    syncScrollMotion();
+  }
+
+  // 1. Interactive 01-05 Products / Services Showcase Tabs
   const showcaseTabs = Array.from(document.querySelectorAll('[data-showcase-tab]'));
   const showcasePanels = Array.from(document.querySelectorAll('[data-showcase-panel]'));
   showcaseTabs.forEach((btn, idx) => {
@@ -178,7 +254,7 @@
     });
   });
 
-  // 3. ROI Calculator (Warm Espresso Slider Track + Big Halant Cards)
+  // 3. ROI Calculator (Tensor Carbon -> Quantum Emerald Slider Track)
   const hoursInput = document.getElementById('hours-week');
   const ticketInput = document.getElementById('ticket-cop');
   const paintRangeTrack = (input) => {
@@ -186,7 +262,7 @@
     const max = Number(input.max) || 100;
     const val = Number(input.value) || 0;
     const pct = ((val - min) / (max - min)) * 100;
-    input.style.background = `linear-gradient(to right, #2B180A 0%, #2B180A ${pct}%, #EFE7DD ${pct}%, #EFE7DD 100%)`;
+    input.style.background = `linear-gradient(to right, #090B0E 0%, #00C896 ${pct}%, #E8EEEC ${pct}%, #E8EEEC 100%)`;
   };
   if (hoursInput && ticketInput) {
     const hoursVal = document.getElementById('hours-val');

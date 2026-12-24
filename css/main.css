@@ -1,4 +1,4 @@
-/* Tensor Solutions S.A.S. — Editorial Warm Design System (Claura-Inspired)
+/* Tensor Solutions S.A.S. — Organic Editorial Design System (Mineral / Carbon / Quantum Emerald)
  * Shared across / (ES Colombia), /en/ (Global USD), and /privacidad.html
  */
 
@@ -58,19 +58,19 @@ h3 {
   letter-spacing: -0.03em;
 }
 
-/* Top Navigation — 3-Zone Claura Layout */
+/* Top Navigation — 3-Zone Organic Layout */
 header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(246, 240, 233, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(244, 246, 245, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   transition: background-color var(--dur-mid) var(--ease-out), border-color var(--dur-mid) var(--ease-out);
   border-bottom: 1px solid transparent;
 }
 header.is-scrolled {
-  background: rgba(246, 240, 233, 0.96);
+  background: rgba(255, 255, 255, 0.92);
   border-bottom-color: var(--rule);
 }
 .scroll-progress {
@@ -79,8 +79,7 @@ header.is-scrolled {
   bottom: -1px;
   height: 2px;
   width: 100%;
-  background: var(--ink);
-  opacity: 0.35;
+  background: var(--emerald-quantum);
   transform-origin: left center;
   transform: scaleX(0);
   pointer-events: none;
@@ -225,8 +224,21 @@ header.is-scrolled {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--ink);
-  opacity: 0.7;
+  background: var(--emerald-quantum);
+  position: relative;
+}
+.pill-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid var(--emerald-quantum);
+  opacity: 0;
+  animation: organic-pulse 2.8s var(--ease-out) infinite;
+}
+@keyframes organic-pulse {
+  0% { transform: scale(0.7); opacity: 0.65; }
+  75%, 100% { transform: scale(1.9); opacity: 0; }
 }
 
 /* Section Rhythm — Alternating Warm Cream & Light Ivory */
@@ -314,20 +326,32 @@ html.js-motion [data-reveal].is-visible {
   position: relative;
   border-radius: var(--radius-xl);
   overflow: hidden;
-  min-height: 460px;
+  min-height: 470px;
   display: flex;
   align-items: flex-end;
   padding: 32px;
-  background-color: #203742;
+  background-color: #0B1917;
+}
+.art-bg-layer {
+  position: absolute;
+  inset: -6%;
   background-size: cover;
   background-position: center;
+  translate: 0 var(--py, 0px);
+  will-change: transform, translate;
+  animation: organic-breathe 18s ease-in-out infinite alternate;
+}
+@keyframes organic-breathe {
+  from { transform: scale(1.0) translate3d(0, 0, 0); }
+  to { transform: scale(1.055) translate3d(0, -1%, 0); }
 }
 .hero-art-frame::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(20, 12, 8, 0.42) 0%, rgba(20, 12, 8, 0.08) 55%, transparent 100%);
+  background: linear-gradient(to top, rgba(9, 11, 14, 0.56) 0%, rgba(9, 11, 14, 0.14) 55%, transparent 100%);
   pointer-events: none;
+  z-index: 1;
 }
 .glass-metrics-grid {
   position: relative;
@@ -467,7 +491,7 @@ html.js-motion [data-reveal].is-visible {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(160deg, rgba(20, 12, 7, 0.25) 0%, rgba(20, 12, 7, 0.62) 100%);
+  background: linear-gradient(160deg, rgba(9, 11, 14, 0.24) 0%, rgba(9, 11, 14, 0.68) 100%);
   pointer-events: none;
 }
 .showcase-visual > * { position: relative; z-index: 2; }
@@ -507,13 +531,67 @@ html.js-motion [data-reveal].is-visible {
 }
 .showcase-price { font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 600; color: var(--ink-muted); }
 
+/* Editorial Scroll-Scrubbed Word-Reveal Manifesto (Claura Organic Focus) */
+.manifesto-card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  padding: clamp(44px, 7vw, 84px) clamp(26px, 5vw, 68px);
+  background-color: #090B0E;
+  color: var(--bg-white);
+}
+.manifesto-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(150deg, rgba(9, 11, 14, 0.56) 0%, rgba(9, 11, 14, 0.78) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+.manifesto-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+  display: grid;
+  gap: 24px;
+}
+.manifesto-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3.6vw, 3.05rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  color: var(--bg-white);
+}
+.manifesto-quote .w {
+  display: inline-block;
+  opacity: 0.22;
+  transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out);
+  transform: translateY(3px);
+}
+.manifesto-quote .w.is-lit {
+  opacity: 1;
+  transform: translateY(0);
+}
+.manifesto-quote .w.is-accent.is-lit {
+  color: var(--emerald-bright);
+}
+.manifesto-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  font-size: var(--fs-xs);
+  color: rgba(255, 255, 255, 0.74);
+  font-family: var(--font-mono);
+}
+
 /* 4. Live Interactive Frosted-Glass Workbench over Film-Grain Artwork */
 .workbench-frame {
   position: relative;
   border-radius: var(--radius-xl);
   overflow: hidden;
   padding: 28px;
-  background-color: #182328;
+  background-color: #090B0E;
   background-size: cover;
   background-position: center;
 }
@@ -521,7 +599,7 @@ html.js-motion [data-reveal].is-visible {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(18, 12, 8, 0.44);
+  background: rgba(9, 11, 14, 0.42);
   pointer-events: none;
 }
 .demo-shell {
@@ -776,7 +854,7 @@ html.js-motion [data-reveal].is-visible {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(28, 25, 23, 0.72);
+  background: rgba(15, 23, 42, 0.74);
   backdrop-filter: grayscale(100%);
   -webkit-backdrop-filter: grayscale(100%);
   pointer-events: none;
@@ -785,7 +863,7 @@ html.js-motion [data-reveal].is-visible {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(160deg, rgba(24, 14, 8, 0.36) 0%, rgba(24, 14, 8, 0.72) 100%);
+  background: linear-gradient(160deg, rgba(0, 122, 91, 0.34) 0%, rgba(9, 11, 14, 0.76) 100%);
   pointer-events: none;
 }
 .compare-visual-card > * { position: relative; z-index: 2; }
@@ -912,7 +990,7 @@ html.js-motion [data-reveal].is-visible {
 }
 .p-card:hover { transform: translateY(-3px); }
 .p-card.featured {
-  background: var(--ink);
+  background: radial-gradient(460px 260px at 50% 0%, rgba(0, 200, 150, 0.14), transparent 72%), var(--ink);
   color: var(--bg-white);
 }
 .p-tag {
@@ -920,12 +998,12 @@ html.js-motion [data-reveal].is-visible {
   padding: 5px 11px;
   border-radius: 8px;
   background: var(--bg-sand);
-  color: var(--ink);
+  color: var(--emerald-action);
   font-size: 0.76rem;
   font-weight: 600;
   margin-bottom: 14px;
 }
-.p-card.featured .p-tag { background: rgba(255, 255, 255, 0.14); color: var(--tan); }
+.p-card.featured .p-tag { background: rgba(0, 200, 150, 0.16); color: var(--emerald-bright); }
 .p-card h3 { font-size: 2rem; margin-bottom: 8px; }
 .p-card.featured h3 { color: var(--bg-white); }
 .p-for { font-size: var(--fs-xs); color: var(--ink-muted); margin-bottom: 18px; line-height: 1.45; }
@@ -939,20 +1017,21 @@ html.js-motion [data-reveal].is-visible {
 }
 .p-card.featured .p-price { color: var(--bg-white); }
 .p-sub { font-size: var(--fs-xs); font-weight: 500; color: var(--ink-muted); margin: 4px 0 16px; }
-.p-card.featured .p-sub { color: var(--tan); }
+.p-card.featured .p-sub { color: var(--emerald-bright); }
 .p-anchor {
   padding: 10px 12px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.09);
-  color: var(--tan);
+  background: rgba(0, 200, 150, 0.10);
+  border: 1px solid rgba(0, 200, 150, 0.22);
+  color: var(--emerald-bright);
   font-size: 0.78rem;
   margin-bottom: 18px;
   line-height: 1.4;
 }
 .p-card ul { list-style: none; display: grid; gap: 10px; font-size: var(--fs-xs); line-height: 1.45; }
 .p-card li { position: relative; padding-left: 18px; }
-.p-card li::before { content: "✓"; position: absolute; left: 0; color: var(--ink); font-weight: 700; }
-.p-card.featured li::before { color: var(--tan); }
+.p-card li::before { content: "✓"; position: absolute; left: 0; color: var(--emerald-action); font-weight: 700; }
+.p-card.featured li::before { color: var(--emerald-bright); }
 .p-card .btn { width: 100%; }
 
 /* Optional Post-Sprint Retainer Banner (/en/) */
@@ -1083,7 +1162,7 @@ html.js-motion [data-reveal].is-visible {
   flex-direction: column;
   justify-content: flex-end;
   gap: 16px;
-  background-color: #241C16;
+  background-color: #090B0E;
   background-size: cover;
   background-position: center;
   color: var(--bg-white);
@@ -1092,7 +1171,7 @@ html.js-motion [data-reveal].is-visible {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(20, 12, 8, 0.78) 0%, rgba(20, 12, 8, 0.25) 60%, transparent 100%);
+  background: linear-gradient(to top, rgba(9, 11, 14, 0.82) 0%, rgba(9, 11, 14, 0.28) 60%, transparent 100%);
   pointer-events: none;
 }
 .contact-art-card > * { position: relative; z-index: 2; }
@@ -1290,7 +1369,8 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   html.js-motion [data-reveal] { opacity: 1; transform: none; transition: none; }
-  .marquee-track { animation: none; }
+  .marquee-track, .art-bg-layer, .pill-dot::after { animation: none; }
+  .manifesto-quote .w { opacity: 1; transform: none; }
   .showcase-panel, .demo-panel, .form-fallback { animation: none; }
   .glass-stat:hover, .p-card:hover, .btn:active { transform: none; }
 }

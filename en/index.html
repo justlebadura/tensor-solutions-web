@@ -26,8 +26,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Halant:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css?v=8">
-  <link rel="stylesheet" href="../css/main.css?v=8">
+  <link rel="stylesheet" href="../css/tokens.css?v=9">
+  <link rel="stylesheet" href="../css/main.css?v=9">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -154,8 +154,8 @@
       <a href="#faq">FAQ</a>
     </nav>
     <a class="brand-wordmark" href="#top" aria-label="Tensor Solutions">
-      <img class="brand-mark" src="../assets/icon-color.svg" alt="" width="22" height="22">
-      <span>Tensor</span>
+      <img class="brand-mark" src="../assets/icon-color.svg" alt="" width="24" height="24">
+      <span>Tensor<span class="market-detail"> Solutions</span></span>
     </a>
     <div class="nav-right">
       <a class="market-switch" href="../" aria-label="Sitio en español para Colombia">ES<span class="market-detail"> · COP</span></a>
@@ -177,7 +177,7 @@
   <section class="hero band-cream">
     <div class="container">
       <div class="hero-center" data-reveal>
-        <div class="hero-kicker">AI Production Engineering &amp; Internal Apps · UTC-5</div>
+        <div class="hero-kicker">AI Production Engineering &amp; Internal Apps · UTC&#8209;5</div>
         <h1>From AI prototype <span class="muted">to paying users.</span></h1>
         <p class="hero-sub">
           Built your MVP in Lovable, Cursor, or Replit? We lock down Supabase RLS, fix Stripe subscription webhooks, and ship deterministic AI pipelines directly inside your Git repository.
@@ -193,7 +193,8 @@
         <p class="hero-micro">100% of the $390 Audit credited to your Sprint · 50/50 milestones · 100% Git code ownership</p>
       </div>
 
-      <div class="hero-art-frame" style="background-image: url('../assets/art-hero.jpg');" data-reveal>
+      <div class="hero-art-frame" style="--reveal-delay: 80ms;" data-reveal>
+        <div class="art-bg-layer" style="background-image: url('../assets/art-hero.jpg?v=2');" aria-hidden="true"></div>
         <div class="glass-metrics-grid">
           <div class="glass-stat">
             <div class="glass-stat-num">7 days</div>
@@ -257,7 +258,7 @@
 
         <div class="showcase-stage">
           <div class="showcase-panel" id="epanel-01" role="tabpanel" aria-labelledby="etab-01" data-showcase-panel="e01">
-            <div class="showcase-visual" style="background-image: url('../assets/art-metrics.jpg');">
+            <div class="showcase-visual" style="background-image: url('../assets/art-metrics.jpg?v=2');">
               <span class="visual-chip">01 · 48H ARCHITECTURE AUDIT</span>
               <div class="visual-headline">Find every security and billing gap before users do</div>
             </div>
@@ -275,7 +276,7 @@
           </div>
 
           <div class="showcase-panel" id="epanel-02" role="tabpanel" aria-labelledby="etab-02" data-showcase-panel="e02" hidden>
-            <div class="showcase-visual" style="background-image: url('../assets/art-hero.jpg');">
+            <div class="showcase-visual" style="background-image: url('../assets/art-hero.jpg?v=2');">
               <span class="visual-chip">02 · 7-DAY HARDENING SPRINT</span>
               <div class="visual-headline">Turn your prototype into a reliable paying product</div>
             </div>
@@ -293,7 +294,7 @@
           </div>
 
           <div class="showcase-panel" id="epanel-03" role="tabpanel" aria-labelledby="etab-03" data-showcase-panel="e03" hidden>
-            <div class="showcase-visual" style="background-image: url('../assets/art-cta.jpg');">
+            <div class="showcase-visual" style="background-image: url('../assets/art-cta.jpg?v=2');">
               <span class="visual-chip">03 · 10–14 DAY PRODUCTION BUILD</span>
               <div class="visual-headline">Deterministic AI pipelines and custom internal tools</div>
             </div>
@@ -308,6 +309,24 @@
                 <a class="btn btn-primary" href="#contact" data-topic="Custom AI &amp; Internal App Build ($2,600 USD)">↳ Scope Custom Build</a>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3b. Scroll-Scrubbed Editorial Manifesto -->
+  <section class="band-cream" style="padding: 16px 0 92px;" aria-label="Tensor engineering standard">
+    <div class="container">
+      <div class="manifesto-card" data-reveal>
+        <div class="art-bg-layer" style="background-image: url('../assets/art-metrics.jpg?v=2');" aria-hidden="true"></div>
+        <div class="manifesto-inner">
+          <span class="visual-chip">TENSOR ENGINEERING · PRODUCTION STANDARD</span>
+          <p class="manifesto-quote" data-word-reveal>Shipping AI software to paying users requires locked database policies, idempotent billing, and <span class="is-accent">deterministic code you own,</span> merged cleanly inside your repository in seven days.</p>
+          <div class="manifesto-meta">
+            <span>Audited Supabase RLS</span>
+            <span>Signed Stripe webhooks</span>
+            <span>100% GitHub code ownership</span>
           </div>
         </div>
       </div>
@@ -367,7 +386,7 @@
       </div>
 
       <div class="compare-cards" data-reveal>
-        <div class="compare-visual-card is-muted" style="background-image: url('../assets/art-hero.jpg');">
+        <div class="compare-visual-card is-muted" style="background-image: url('../assets/art-hero.jpg?v=2');">
           <h3>Patching prompts yourself</h3>
           <div class="marquee" aria-hidden="true">
             <div class="marquee-track">
@@ -394,7 +413,7 @@
           <p>Prompting around auth, RLS, and billing bugs breaks adjacent screens and delays revenue for weeks.</p>
         </div>
 
-        <div class="compare-visual-card is-warm" style="background-image: url('../assets/art-cta.jpg');">
+        <div class="compare-visual-card is-warm" style="background-image: url('../assets/art-cta.jpg?v=2');">
           <h3>With Tensor Solutions</h3>
           <div class="marquee" aria-hidden="true">
             <div class="marquee-track">
@@ -585,7 +604,7 @@
   <section id="contact" class="band-ivory">
     <div class="container">
       <div class="contact-split" data-reveal>
-        <div class="contact-art-card" style="background-image: url('../assets/art-cta.jpg');">
+        <div class="contact-art-card" style="background-image: url('../assets/art-cta.jpg?v=2');">
           <span class="visual-chip">REPLY IN &lt; 24H · NDA FRIENDLY</span>
           <h2>Turn prototype risk into launch clarity, today.</h2>
           <p>Share your stack and main launch blocker. Within 24 hours we reply with a concrete sprint checklist and fixed timeline.</p>
@@ -645,7 +664,7 @@
         <a class="social-btn" href="https://www.instagram.com/tensor.sol/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @tensor.sol">IG</a>
         <a class="social-btn" href="mailto:hello@besttensor.tech" aria-label="Email hello@besttensor.tech">@</a>
       </div>
-      <div class="footer-vignette" style="background-image: url('../assets/art-hero.jpg');" aria-hidden="true"></div>
+      <div class="footer-vignette" style="background-image: url('../assets/art-hero.jpg?v=2');" aria-hidden="true"></div>
     </div>
 
     <div class="footer-cols">
@@ -691,6 +710,6 @@
   </div>
 </footer>
 
-<script src="../js/app.js?v=8" defer></script>
+<script src="../js/app.js?v=9" defer></script>
 </body>
 </html>

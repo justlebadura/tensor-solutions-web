@@ -26,8 +26,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Halant:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=8">
-  <link rel="stylesheet" href="css/main.css?v=8">
+  <link rel="stylesheet" href="css/tokens.css?v=9">
+  <link rel="stylesheet" href="css/main.css?v=9">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -164,8 +164,8 @@
       <a href="#faq">FAQ</a>
     </nav>
     <a class="brand-wordmark" href="#inicio" aria-label="Tensor Solutions">
-      <img class="brand-mark" src="assets/icon-color.svg" alt="" width="22" height="22">
-      <span>Tensor</span>
+      <img class="brand-mark" src="assets/icon-color.svg" alt="" width="24" height="24">
+      <span>Tensor<span class="market-detail"> Solutions</span></span>
     </a>
     <div class="nav-right">
       <a class="market-switch" href="en/" aria-label="English site for USD engineering sprints">EN<span class="market-detail"> · USD</span></a>
@@ -203,7 +203,8 @@
         <p class="hero-micro">Desde $1.100.000 COP · Pago 50/50 por hitos · 100% acreditable al escalar en 30 días</p>
       </div>
 
-      <div class="hero-art-frame" style="background-image: url('assets/art-hero.jpg'); --reveal-delay: 80ms;" data-reveal>
+      <div class="hero-art-frame" style="--reveal-delay: 80ms;" data-reveal>
+        <div class="art-bg-layer" style="background-image: url('assets/art-hero.jpg?v=2');" aria-hidden="true"></div>
         <div class="glass-metrics-grid">
           <div class="glass-stat">
             <div class="glass-stat-num">7 días</div>
@@ -275,7 +276,7 @@
 
         <div class="showcase-stage">
           <div class="showcase-panel" id="spanel-01" role="tabpanel" aria-labelledby="stab-01" data-showcase-panel="01">
-            <div class="showcase-visual" style="background-image: url('assets/art-metrics.jpg');">
+            <div class="showcase-visual" style="background-image: url('assets/art-metrics.jpg?v=2');">
               <span class="visual-chip">01 · FINANZAS Y ERP</span>
               <div class="visual-headline">Extractos, pasarelas y XML cuadrados sin digitar</div>
             </div>
@@ -293,7 +294,7 @@
           </div>
 
           <div class="showcase-panel" id="spanel-02" role="tabpanel" aria-labelledby="stab-02" data-showcase-panel="02" hidden>
-            <div class="showcase-visual" style="background-image: url('assets/art-hero.jpg');">
+            <div class="showcase-visual" style="background-image: url('assets/art-hero.jpg?v=2');">
               <span class="visual-chip">02 · VENTAS B2B</span>
               <div class="visual-headline">Cotizaciones y pedidos validados contra stock en minutos</div>
             </div>
@@ -311,7 +312,7 @@
           </div>
 
           <div class="showcase-panel" id="spanel-03" role="tabpanel" aria-labelledby="stab-03" data-showcase-panel="03" hidden>
-            <div class="showcase-visual" style="background-image: url('assets/art-cta.jpg');">
+            <div class="showcase-visual" style="background-image: url('assets/art-cta.jpg?v=2');">
               <span class="visual-chip">03 · CANAL OFICIAL + CRM</span>
               <div class="visual-headline">Calificación 24/7 en API oficial con pase limpio a humano</div>
             </div>
@@ -329,7 +330,7 @@
           </div>
 
           <div class="showcase-panel" id="spanel-04" role="tabpanel" aria-labelledby="stab-04" data-showcase-panel="04" hidden>
-            <div class="showcase-visual" style="background-image: url('assets/art-metrics.jpg');">
+            <div class="showcase-visual" style="background-image: url('assets/art-metrics.jpg?v=2');">
               <span class="visual-chip">04 · VISIBILIDAD GERENCIAL</span>
               <div class="visual-headline">Caja, cartera y ventas en vivo sin reportes manuales</div>
             </div>
@@ -347,7 +348,7 @@
           </div>
 
           <div class="showcase-panel" id="spanel-05" role="tabpanel" aria-labelledby="stab-05" data-showcase-panel="05" hidden>
-            <div class="showcase-visual" style="background-image: url('assets/art-cta.jpg');">
+            <div class="showcase-visual" style="background-image: url('assets/art-cta.jpg?v=2');">
               <span class="visual-chip">05 · SOFTWARE A MEDIDA</span>
               <div class="visual-headline">Apps internas y portales con 100% propiedad del código</div>
             </div>
@@ -368,6 +369,24 @@
     </div>
   </section>
 
+  <!-- 3b. Scroll-Scrubbed Editorial Manifesto (Organic Focus) -->
+  <section class="band-cream" style="padding: 16px 0 92px;" aria-label="Principio de ingeniería Tensor">
+    <div class="container">
+      <div class="manifesto-card" data-reveal>
+        <div class="art-bg-layer" style="background-image: url('assets/art-metrics.jpg?v=2');" aria-hidden="true"></div>
+        <div class="manifesto-inner">
+          <span class="visual-chip">ARQUITECTURA TENSOR · INGENIERÍA DETERMINISTA</span>
+          <p class="manifesto-quote" data-word-reveal>Automatizar una empresa seria exige reglas verificables en código, trazabilidad auditable y <span class="is-accent">control total sobre tus datos,</span> para que tu equipo decida en segundos sobre excepciones reales.</p>
+          <div class="manifesto-meta">
+            <span>Validación determinista + IA</span>
+            <span>100% en tus cuentas y ERP</span>
+            <span>Precio fijo sin comisiones</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 4. Live Interactive Frosted-Glass Workbench -->
   <section id="demo" class="band-ivory">
     <div class="container">
@@ -377,7 +396,7 @@
         <p>Demo interactiva con datos de muestra (sin registro). Ejecuta una conciliación bancaria con excepción de Wompi o valida un pedido B2B contra stock y cupo.</p>
       </div>
 
-      <div class="workbench-frame" style="background-image: url('assets/art-metrics.jpg');" data-reveal>
+      <div class="workbench-frame" style="background-image: url('assets/art-metrics.jpg?v=2');" data-reveal>
         <div class="demo-shell">
           <div class="demo-tabs" role="tablist" aria-label="Demos interactivas de producto">
             <span class="tab-indicator" aria-hidden="true"></span>
@@ -563,7 +582,7 @@
       </div>
 
       <div class="compare-cards" data-reveal>
-        <div class="compare-visual-card is-muted" style="background-image: url('assets/art-hero.jpg');">
+        <div class="compare-visual-card is-muted" style="background-image: url('assets/art-hero.jpg?v=2');">
           <h3>Operación manual y Excel</h3>
           <div class="marquee" aria-hidden="true">
             <div class="marquee-track">
@@ -592,7 +611,7 @@
           <p>Sumar nómina para tareas repetitivas sube tus costos fijos todos los meses y deja tus cierres y ventas dependiendo de hojas de cálculo frágiles.</p>
         </div>
 
-        <div class="compare-visual-card is-warm" style="background-image: url('assets/art-cta.jpg');">
+        <div class="compare-visual-card is-warm" style="background-image: url('assets/art-cta.jpg?v=2');">
           <h3>Con Tensor Solutions</h3>
           <div class="marquee" aria-hidden="true">
             <div class="marquee-track">
@@ -882,7 +901,7 @@
   <section id="contacto" class="band-ivory">
     <div class="container">
       <div class="contact-split" data-reveal>
-        <div class="contact-art-card" style="background-image: url('assets/art-cta.jpg');">
+        <div class="contact-art-card" style="background-image: url('assets/art-cta.jpg?v=2');">
           <span class="visual-chip">DIAGNÓSTICO SIN COSTO · &lt; 24 H</span>
           <h2>Convierte el Excel en claridad operativa, hoy.</h2>
           <p>Cuéntanos qué ERP o proceso quieres ordenar primero. Te respondemos en menos de 24 horas hábiles con alcance concreto y precio fijo cerrado.</p>
@@ -947,7 +966,7 @@
         <a class="social-btn" href="https://www.instagram.com/tensor.sol/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @tensor.sol">IG</a>
         <a class="social-btn" href="mailto:hello@besttensor.tech" aria-label="Correo hello@besttensor.tech">@</a>
       </div>
-      <div class="footer-vignette" style="background-image: url('assets/art-hero.jpg');" aria-hidden="true"></div>
+      <div class="footer-vignette" style="background-image: url('assets/art-hero.jpg?v=2');" aria-hidden="true"></div>
     </div>
 
     <div class="footer-cols">
@@ -994,6 +1013,6 @@
   </div>
 </footer>
 
-<script src="js/app.js?v=8" defer></script>
+<script src="js/app.js?v=9" defer></script>
 </body>
 </html>
