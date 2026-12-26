@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es-CO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sapere · Plataforma para colegios</title>
+<meta name="description" content="Sapere muestra qué error se repite en cada curso, propone el refuerzo y arma un examen a la medida de cada estudiante. Para colegios de Colombia.">
+<link rel="canonical" href="https://besttensor.tech/sapere/"><link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta property="og:title" content="Sapere · Plataforma para colegios"><meta property="og:description" content="Del examen a la clase que sigue."><meta property="og:image" content="https://besttensor.tech/sapere/tarjeta.jpg"><meta property="og:url" content="https://besttensor.tech/sapere/"><meta property="og:type" content="website">
+<style>
+@font-face{font-family:Geist;src:url(geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--azul:#1a56b8;--noche:#0f2f69;--tiza:#fffdf8;--tinta:#131a28;--sol:#ffd05a;--gris:#56607a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--tiza);color:var(--tinta);font:400 18px/1.55 Geist,system-ui,sans-serif}
+a{color:inherit}a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sol);outline-offset:4px;border-radius:8px}
+.w{width:min(1120px,100% - 40px);margin:auto}
+.top{background:var(--azul);color:#fff;overflow:hidden}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}nav b{display:flex;gap:10px;align-items:center;font-size:21px}nav img{border-radius:9px;outline:2px solid #ffffff40}
+.b{display:inline-block;background:var(--sol);color:var(--tinta);font-weight:700;text-decoration:none;padding:14px 24px;border-radius:14px;transition:transform .2s}.b:hover{transform:translateY(-2px)}nav .b{padding:9px 16px;font-size:16px}
+h1{font-size:clamp(42px,7vw,84px);line-height:1;letter-spacing:-.04em;margin:44px 0 20px;max-width:13ch;text-wrap:balance}
+.top p{max-width:46ch;font-size:20px;margin:0 0 28px;color:#e3ecfb}
+h2{font-size:clamp(32px,4.4vw,52px);line-height:1.06;letter-spacing:-.03em;margin:0 0 16px;text-wrap:balance}h3{font-size:22px;line-height:1.2;margin:0 0 6px}p{margin:0 0 14px}
+#juego{display:block;width:100%;margin-top:30px;touch-action:none;user-select:none}#mano{cursor:grab}#mano:active{cursor:grabbing}#juego text{font-family:Geist,sans-serif;font-weight:700}
+section{padding:clamp(64px,9vw,112px) 0}.dos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,84px);align-items:center}
+.cap{width:100%;height:auto;border-radius:24px;border:1px solid #dfe4ee;box-shadow:0 24px 60px -24px #0f2f6960}
+small{color:var(--gris);font-size:15px}
+.para{background:#e9f0fc}.para dl{margin:36px 0 0}.para dl div{display:grid;grid-template-columns:200px 1fr;gap:8px 32px;padding:24px 0;border-top:2px solid #1a56b826}.para dt{font-weight:750;font-size:22px;color:var(--azul)}.para dd{margin:0;max-width:58ch}
+.fin{background:var(--noche);color:#fff}.fin p{color:#d5e0f5;max-width:46ch}.fin .o{margin-left:18px;font-weight:600}
+footer{background:var(--noche);color:#b9c8e6;padding:0 0 32px;font-size:16px}
+@media(max-width:760px){.dos{grid-template-columns:1fr}.para dl div{grid-template-columns:1fr}.fin .o{display:inline-block;margin:18px 0 0}h1{margin-top:28px}#juego{overflow:visible;margin-top:44px}#t1{font-size:74px}#t2{font-size:41px;transform:translateY(24px)}#mano circle:first-child{r:80px}#mano circle:nth-child(2){r:40px}#balon{r:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div class="top"><div class="w">
+<nav><b><img src="logo.svg" width="38" height="38" alt="">Sapere</b><a class="b" href="#hablemos">Escríbenos</a></nav>
+<main><h1>Que entiendan, no que memoricen.</h1>
+<p>Sapere es una plataforma para colegios. Muestra qué error se repite en cada curso, propone el refuerzo y prepara a cada estudiante para el Icfes y para inglés.</p>
+<svg id="juego" viewBox="0 0 1000 400" role="group" aria-label="Tiro parabólico: mueve la dirección y mira hasta dónde llega el balón">
+<path d="M0 340H1000" stroke="#fff" stroke-width="4" opacity=".55"/><path id="meta" d="M870 340v-74l44 16-44 16" fill="#ffd05a" stroke="#ffd05a" stroke-width="5" stroke-linejoin="round"/>
+<path id="curva" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/><path id="flecha" stroke="#ffd05a" stroke-width="9" stroke-linecap="round"/>
+<circle id="balon" r="17" fill="#fff" stroke="#131a28" stroke-width="4"/>
+<g id="mano" tabindex="0" role="slider" aria-label="Ángulo del tiro" aria-valuemin="10" aria-valuemax="80"><circle r="46" fill="#ffffff22"/><circle r="25" fill="#ffd05a"/><path d="M-9 0H9M0-9V9" stroke="#131a28" stroke-width="4" stroke-linecap="round"/></g>
+<text id="t1" x="500" y="42" text-anchor="middle" font-size="36" fill="#fff"></text><text id="t2" x="500" y="78" text-anchor="middle" font-size="23" fill="#dbe6f8"></text></svg></main></div></div>
+<section><div class="w dos"><div><h2>Un examen debería decirte qué clase falta.</h2>
+<p>El profesor escoge los temas de su plan de estudios. Sapere arma el examen con unas preguntas iguales para todos y otras según lo que falla cada estudiante.</p>
+<p>Al cerrar, muestra las fortalezas y las debilidades del salón, y propone el refuerzo para la clase siguiente. El profesor decide si lo usa, lo cambia o lo deja.</p></div>
+<figure style="margin:0"><img class="cap" src="dofa.webp" width="860" height="1090" loading="lazy" alt="Pantalla de Sapere con las fortalezas, debilidades y oportunidades de un salón en el tema seno y coseno"><figcaption style="margin-top:12px"><small>Pantalla de Sapere con datos de ejemplo.</small></figcaption></figure></div></section>
+<section class="para"><div class="w"><h2>Cada quien ve lo que necesita.</h2><dl>
+<div><dt>Estudiante</dt><dd>Explora el tema, deduce la fórmula y la usa en ejercicios. Si falla, practica justo eso antes de seguir. También entrena para el Icfes en sesiones cortas.</dd></div>
+<div><dt>Profesor</dt><dd>Recibe propuestas con su porqué: cuántas respuestas fallaron, en qué tema y qué actividad ayuda.</dd></div>
+<div><dt>Rectoría</dt><dd>Ve el acierto por área del Icfes, los temas corregidos, la asistencia y qué planes de estudio funcionaron.</dd></div></dl></div></section>
+<section class="fin" id="hablemos"><div class="w"><h2>Escríbenos lo que quieras.</h2><p>La demo y la reunión son gratis. Cuéntanos cómo es tu colegio y te mostramos Sapere funcionando.</p>
+<a class="b" href="https://www.instagram.com/sapere_edu/">Escribir a @sapere_edu</a><a class="o" href="mailto:hello@besttensor.tech?subject=Sapere">hello@besttensor.tech</a></div></section>
+<footer><div class="w">Un producto de <a href="https://besttensor.tech/">Tensor Solutions</a> · <a href="https://besttensor.tech/privacidad.html">Privacidad</a><br>Sapere no pertenece al Icfes ni tiene relación con él.</div></footer>
+<script>
+const $=i=>document.getElementById(i),s=$('juego'),X=90,Y=323,R=780,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;let g=25,k=1,id=0;
+const en=(g,u)=>{const a=g*Math.PI/180,x=R*Math.sin(2*a)*u;return[X+x,Y-(x*Math.tan(a)-x*x/(2*R*Math.cos(a)**2))]};
+function pinta(){const a=g*Math.PI/180,A=X+150*Math.cos(a),B=Y-150*Math.sin(a);$('flecha').setAttribute('d',`M${X} ${Y}L${A} ${B}`);$('mano').setAttribute('transform',`translate(${A} ${B})`);$('mano').setAttribute('aria-valuenow',g);$('mano').setAttribute('aria-valuetext',g+' grados');
+let d='';for(let i=0;i<=40;i++)d+=(i?'L':'M')+en(g,i/40*k).join(' ');$('curva').setAttribute('d',d);const[x,y]=en(g,k);$('balon').setAttribute('cx',x);$('balon').setAttribute('cy',y);
+$('t1').textContent=g+'°';$('t2').textContent=k<1?'':g>=43&&g<=47?'¡Llegó! Con menos no sube y con más no avanza.':g<43?'Cae pronto. Mueve el punto amarillo.':'Sube mucho y casi no avanza.'}
+function tira(){cancelAnimationFrame(id);if(quieto){k=1;return pinta()}const t0=performance.now();(function f(t){k=Math.max(0,Math.min(1,(t-t0)/900));pinta();if(k<1)id=requestAnimationFrame(f)})(t0)}
+let m=false;$('mano').onpointerdown=e=>{m=true;$('mano').setPointerCapture(e.pointerId);cancelAnimationFrame(id)};
+$('mano').onpointermove=e=>{if(!m)return;const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse());g=Math.round(Math.max(10,Math.min(80,Math.atan2(Y-q.y,q.x-X)*180/Math.PI)));k=1;pinta()};
+$('mano').onpointerup=$('mano').onpointercancel=()=>{if(m){m=false;tira()}};
+$('mano').onkeydown=e=>{const v={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(v){e.preventDefault();g=Math.max(10,Math.min(80,g+v));k=1;pinta()}};
+tira();
+</script></body></html>

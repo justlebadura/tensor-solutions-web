@@ -8,6 +8,7 @@
 - Website (Global / USD): https://besttensor.tech/en/
 - Contact email: hello@besttensor.tech
 - Instagram: https://www.instagram.com/tensor.sol/
+- Own products: Sapere, a platform for schools (https://besttensor.tech/sapere/); auscultra, market listening (https://auscultra.besttensor.tech/)
 - Time zone: UTC-5 (Bogota / US Eastern aligned)
 
 ## Colombia Operational Software & AI Automation (COP) — https://besttensor.tech/

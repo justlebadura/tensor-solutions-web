@@ -1424,3 +1424,9 @@ footer {
   .field label { flex-direction: column; align-items: flex-start; gap: 4px; }
   .footer-cols { grid-template-columns: 1fr; }
 }
+
+/* Apps propias */
+.apps-propias{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:28px}
+.apps-propias a{color:#fff;text-decoration:none;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:12px;min-height:240px;transition:transform .2s}
+.apps-propias a:hover{transform:translateY(-4px)}.apps-propias strong{font-size:36px;line-height:1;letter-spacing:-.03em}.apps-propias span{font-size:18px;line-height:1.45;max-width:36ch}.apps-propias em{font-style:normal;font-weight:600;margin-top:auto}
+@media(prefers-reduced-motion:reduce){.apps-propias a{transition:none}}
