@@ -22,6 +22,7 @@ Six tangible products:
 Commercial model: starting prices, final quote depends on scope; setup + monthly maintenance (no revenue-share percentages). 50/50 milestone payment. 14 calendar days of post-launch adjustments included.
 
 ### Launch Pricing (COP — starting prices + monthly maintenance)
+- **Launch offer**: first 5 clients pay half the setup on Arranque Rápido ($145.000 COP) and Sistema Operativo ($295.000 COP), until 2027-01-31 or until the 5 slots are filled. Monthly fees unchanged.
 - **Arranque Rápido** (7 business days): from $290.000 COP setup + $89.000 COP/month — 1 product in production + team training + monthly monitoring. 100% of setup credited if upgrading to Sistema Operativo within 30 days.
 - **Sistema Operativo (Recommended)** (7–12 business days): from $590.000 COP setup + $159.000 COP/month — 2 integrated products + exception approval dashboard + priority support + 14-day fine-tuning.
 - **App & Multi-ERP a Medida** (14–21 business days): From $1.900.000 COP setup + $290.000 COP/month — Custom internal app/client portal + World Office/SAP/NetSuite/custom ERP integrations + monthly evolution hours + direct SLA.
