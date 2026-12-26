@@ -11,19 +11,21 @@
 - Time zone: UTC-5 (Bogota / US Eastern aligned)
 
 ## Colombia Operational Software & AI Automation (COP) — https://besttensor.tech/
-Five tangible products:
+Six tangible products:
 1. Bank & Payment Gateway Reconciliation + ERP Exceptions (Bancolombia, Davivienda, BBVA, Wompi, PayU -> Siigo, Alegra, World Office, Excel)
 2. Interactive B2B Quoter & Order Portal connected to ERP stock, client price lists, and credit limits
 3. Official WhatsApp Business API Commercial Agent + Lightweight SQL CRM (Ley 1581 & Ley 2300 compliant, instant human handoff)
 4. Real-Time Executive & Financial Dashboard (cash flow, overdue AR, order status, sales KPIs)
 5. Custom Internal App / Client Portal (approvals, inventory, delivery tracking, client invoice downloads)
+6. Social media content + market analysis (competitor study, 4 animated reels and 4 carousels/images per month, client-approved, monthly report)
 
-Commercial model: 100% fixed setup + monthly maintenance (no revenue-share percentages). 50/50 milestone payment. 14 calendar days of post-launch adjustments included.
+Commercial model: starting prices, final quote depends on scope; setup + monthly maintenance (no revenue-share percentages). 50/50 milestone payment. 14 calendar days of post-launch adjustments included.
 
-### Launch Pricing (COP — Fixed Setup + Monthly Maintenance)
-- **Arranque Rápido** (7 business days): $1.100.000 COP setup + $350.000 COP/month — 1 product in production + team training + monthly monitoring. 100% of setup credited if upgrading to Sistema Operativo within 30 days.
-- **Sistema Operativo (Recommended)** (7–12 business days): $2.400.000 COP setup + $590.000 COP/month — 2 integrated products + exception approval dashboard + priority support + 14-day fine-tuning.
-- **App & Multi-ERP a Medida** (14–21 business days): From $4.800.000 COP setup + $1.100.000 COP/month — Custom internal app/client portal + World Office/SAP/NetSuite/custom ERP integrations + monthly evolution hours + direct SLA.
+### Launch Pricing (COP — starting prices + monthly maintenance)
+- **Arranque Rápido** (7 business days): from $290.000 COP setup + $89.000 COP/month — 1 product in production + team training + monthly monitoring. 100% of setup credited if upgrading to Sistema Operativo within 30 days.
+- **Sistema Operativo (Recommended)** (7–12 business days): from $590.000 COP setup + $159.000 COP/month — 2 integrated products + exception approval dashboard + priority support + 14-day fine-tuning.
+- **App & Multi-ERP a Medida** (14–21 business days): From $1.900.000 COP setup + $290.000 COP/month — Custom internal app/client portal + World Office/SAP/NetSuite/custom ERP integrations + monthly evolution hours + direct SLA.
+- **Contenido & Mercado**: from $390.000 COP/month, no setup. Market analysis alone: $190.000 COP one-time.
 
 ## Global AI Production & Internal Apps (USD) — https://besttensor.tech/en/
 Commercial model: Fixed USD sprints (50/50 milestones on builds) + optional monthly reliability retainer. Direct PRs into client GitHub repo, 100% code ownership, 14-day post-launch bug-fix warranty.

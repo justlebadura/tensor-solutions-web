@@ -8,8 +8,8 @@
     WHATSAPP_NUMBER: '',
     HOURLY_COST_COP: 18000,
     RECOVERED_CLOSES_MONTHLY: 3,
-    STARTER_MONTHLY_COP: 350000,
-    SYSTEM_MONTHLY_COP: 590000
+    STARTER_MONTHLY_COP: 89000,
+    SYSTEM_MONTHLY_COP: 159000
   };
 
   const I18N = {
@@ -289,7 +289,7 @@
       const multSystem = (monthlyImpact / CONFIG.SYSTEM_MONTHLY_COP).toFixed(1).replace('.', ',');
       if (roiMultiple) roiMultiple.textContent = `${multSystem}×`;
       if (roiPayback) {
-        roiPayback.textContent = `Frente a Sistema Operativo ($590k/mes) o ${multStarter}× frente a Arranque Rápido ($350k/mes).`;
+        roiPayback.textContent = `Frente a Sistema Operativo ($159k/mes) o ${multStarter}× frente a Arranque Rápido ($89k/mes).`;
       }
     };
     hoursInput.addEventListener('input', () => updateROI(false));
